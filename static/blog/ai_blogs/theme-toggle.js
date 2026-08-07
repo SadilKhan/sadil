@@ -271,13 +271,51 @@ html.light .tensor-label {
 html.light .hero p { color: var(--text2) !important; }
 `;
 
-  /* ─── Icon SVGs ─────────────────────────────────────────────────────────── */
-  const SUN = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/></svg>`;
-  const MOON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+  /* ─── Icon SVG ──────────────────────────────────────────────────────────────
+   * One persistent icon that morphs, rather than two SVGs swapped on click.
+   * The disc is drawn inside a masked <g>: the mask's black "bite" circle parks
+   * off-canvas at cx=24 (sun), then slides to cx=17 to carve the crescent (moon).
+   * Because the mask lives on the parent <g>, scaling the disc inside it grows
+   * the sun into a moon without dragging the bite along.
+   * ────────────────────────────────────────────────────────────────────────── */
+  const ICON = `<svg class="tt-svg" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <mask id="tt-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <rect x="0" y="0" width="24" height="24" fill="#fff"/>
+    <circle class="tt-bite" cx="24" cy="10" r="6" fill="#000"/>
+  </mask>
+  <g mask="url(#tt-mask)">
+    <circle class="tt-core" cx="12" cy="12" r="6" fill="currentColor"/>
+  </g>
+  <g class="tt-rays" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+    <line x1="12" y1="0.6" x2="12" y2="3.4"/>
+    <line x1="20.06" y1="3.94" x2="18.08" y2="5.92"/>
+    <line x1="23.4" y1="12" x2="20.6" y2="12"/>
+    <line x1="20.06" y1="20.06" x2="18.08" y2="18.08"/>
+    <line x1="12" y1="23.4" x2="12" y2="20.6"/>
+    <line x1="3.94" y1="20.06" x2="5.92" y2="18.08"/>
+    <line x1="0.6" y1="12" x2="3.4" y2="12"/>
+    <line x1="3.94" y1="3.94" x2="5.92" y2="5.92"/>
+  </g>
+</svg>`;
 
   /* ─── Button styles (injected once) ────────────────────────────────────── */
   const BTN_CSS = `
+/* ═══ Page-wide colour cross-fade ═══════════════════════════════════════════
+ * Added to <html> for the duration of a toggle only. Fading every colour at
+ * once is what stops a theme switch reading as a hard repaint; it is removed
+ * again straight after so nothing carries a permanent wildcard transition.
+ * ══════════════════════════════════════════════════════════════════════════ */
+html.tt-animating,
+html.tt-animating *,
+html.tt-animating *::before,
+html.tt-animating *::after {
+  transition: background-color .45s ease, background-image .45s ease,
+              border-color .45s ease, color .45s ease,
+              fill .45s ease, stroke .45s ease, box-shadow .45s ease !important;
+}
+
 #tt-btn {
+  position: relative;
   display: inline-flex; align-items: center; justify-content: center;
   width: 28px; height: 28px; flex-shrink: 0;
   background: transparent;
@@ -285,13 +323,22 @@ html.light .hero p { color: var(--text2) !important; }
   border-radius: 7px;
   color: var(--text3, #8a9bb8);
   cursor: pointer; padding: 0;
-  transition: color .15s, background .15s, border-color .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+/* keep the button's own springiness during the page cross-fade */
+#tt-btn,
+html.tt-animating #tt-btn {
+  transition: color .2s ease, background .2s ease, border-color .2s ease,
+              transform .35s cubic-bezier(.34,1.56,.64,1) !important;
 }
 #tt-btn:hover {
   color: var(--blue2, #8ab4f8);
   border-color: var(--blue2, #8ab4f8);
   background: rgba(138,180,248,.08);
+  transform: translateY(-1px);
 }
+#tt-btn:active { transform: scale(.86); transition-duration: .09s !important; }
+#tt-btn:focus-visible { outline: 2px solid var(--blue2, #8ab4f8); outline-offset: 2px; }
 html.light #tt-btn {
   border-color: rgba(21,88,192,.22);
   color: var(--text3, #365070);
@@ -300,6 +347,103 @@ html.light #tt-btn:hover {
   color: var(--blue, #1558c0);
   border-color: var(--blue, #1558c0);
   background: rgba(21,88,192,.06);
+}
+
+/* ── ripple ring on click ── */
+#tt-btn::after {
+  content: ''; position: absolute; inset: -3px;
+  border-radius: 10px; border: 1.2px solid currentColor;
+  opacity: 0; pointer-events: none;
+}
+#tt-btn.tt-pulse::after { animation: tt-ring .6s cubic-bezier(.2,.8,.3,1); }
+@keyframes tt-ring {
+  0%   { opacity: .55; transform: scale(.7);   }
+  100% { opacity: 0;   transform: scale(1.45); }
+}
+
+/* ── the sun ⇄ moon morph ── */
+#tt-btn .tt-svg { display: block; overflow: visible; }
+#tt-btn .tt-core,
+#tt-btn .tt-bite,
+#tt-btn .tt-rays,
+#tt-btn .tt-rays line {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+/* .tt-ready is set one frame after injection so the initial theme does not
+   animate in from the opposite icon on page load */
+html.tt-ready #tt-btn .tt-core {
+  transition: transform .5s cubic-bezier(.34,1.4,.5,1) !important;
+}
+html.tt-ready #tt-btn .tt-bite {
+  transition: transform .5s cubic-bezier(.5,0,.2,1) !important;
+}
+html.tt-ready #tt-btn .tt-rays {
+  transition: transform .55s cubic-bezier(.34,1.4,.5,1) !important;
+}
+html.tt-ready #tt-btn .tt-rays line {
+  transition: opacity .2s ease, transform .34s cubic-bezier(.4,0,.2,1) !important;
+}
+
+/* light state: rays retract first, then the disc swells and the bite slides in.
+   The 90ms head start keeps the rays from reading as nubs on the moon's edge. */
+html.light #tt-btn .tt-core  { transform: scale(1.667); }
+html.light #tt-btn .tt-bite  { transform: translateX(-7px); }
+html.light #tt-btn .tt-rays  { transform: rotate(-45deg); }
+html.light #tt-btn .tt-rays line { opacity: 0; transform: scale(.3); }
+
+/* ── Stagger ───────────────────────────────────────────────────────────────
+ * Runs opposite ways in each state: rays fold away in sequence on the way to
+ * moon, and spring back out in sequence on the way to sun.
+ *
+ * Two cascade traps live here, both of which silently flatten every delay to
+ * 0 and kill the stagger without erroring:
+ *   1. the transition shorthand above resets transition-delay, so these need
+ *      !important to survive it, and
+ *   2. that shorthand's selector carries an extra type selector (html + line),
+ *      so these must match its .tt-ready prefix to out-specify it.
+ * Keep both properties on any new rule added here.
+ * ────────────────────────────────────────────────────────────────────────── */
+html.light.tt-ready #tt-btn .tt-core { transition-delay: 90ms !important; }
+html.light.tt-ready #tt-btn .tt-bite { transition-delay: 90ms !important; }
+
+html.light.tt-ready #tt-btn .tt-rays line:nth-child(1) { transition-delay: 0ms  !important; }
+html.light.tt-ready #tt-btn .tt-rays line:nth-child(2) { transition-delay: 10ms !important; }
+html.light.tt-ready #tt-btn .tt-rays line:nth-child(3) { transition-delay: 20ms !important; }
+html.light.tt-ready #tt-btn .tt-rays line:nth-child(4) { transition-delay: 30ms !important; }
+html.light.tt-ready #tt-btn .tt-rays line:nth-child(5) { transition-delay: 40ms !important; }
+html.light.tt-ready #tt-btn .tt-rays line:nth-child(6) { transition-delay: 50ms !important; }
+html.light.tt-ready #tt-btn .tt-rays line:nth-child(7) { transition-delay: 60ms !important; }
+html.light.tt-ready #tt-btn .tt-rays line:nth-child(8) { transition-delay: 70ms !important; }
+
+html.tt-ready #tt-btn .tt-rays line:nth-child(8) { transition-delay: 150ms !important; }
+html.tt-ready #tt-btn .tt-rays line:nth-child(7) { transition-delay: 170ms !important; }
+html.tt-ready #tt-btn .tt-rays line:nth-child(6) { transition-delay: 190ms !important; }
+html.tt-ready #tt-btn .tt-rays line:nth-child(5) { transition-delay: 210ms !important; }
+html.tt-ready #tt-btn .tt-rays line:nth-child(4) { transition-delay: 230ms !important; }
+html.tt-ready #tt-btn .tt-rays line:nth-child(3) { transition-delay: 250ms !important; }
+html.tt-ready #tt-btn .tt-rays line:nth-child(2) { transition-delay: 270ms !important; }
+html.tt-ready #tt-btn .tt-rays line:nth-child(1) { transition-delay: 290ms !important; }
+
+/* ── button entrance ── */
+@keyframes tt-in {
+  from { opacity: 0; transform: scale(.7) rotate(-35deg); }
+  to   { opacity: 1; transform: none; }
+}
+#tt-btn.tt-enter { animation: tt-in .45s cubic-bezier(.34,1.56,.64,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.tt-animating, html.tt-animating *,
+  html.tt-animating *::before, html.tt-animating *::after,
+  html.tt-ready #tt-btn .tt-core,
+  html.tt-ready #tt-btn .tt-bite,
+  html.tt-ready #tt-btn .tt-rays,
+  html.tt-ready #tt-btn .tt-rays line,
+  #tt-btn, html.tt-animating #tt-btn {
+    transition: none !important;
+  }
+  #tt-btn .tt-rays line { transition-delay: 0ms !important; }
+  #tt-btn.tt-pulse::after, #tt-btn.tt-enter { animation: none !important; }
 }
 `;
 
@@ -317,13 +461,27 @@ html.light #tt-btn:hover {
     } catch { return 'dark'; }
   }
 
+  // The icon is built once and morphs via CSS, so this only flips the state
+  // class and keeps the accessible name in sync.
   function apply(theme) {
     document.documentElement.classList.toggle('light', theme === 'light');
     const btn = document.getElementById('tt-btn');
     if (!btn) return;
-    btn.innerHTML = theme === 'light' ? MOON : SUN;
-    btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-    btn.title = btn.getAttribute('aria-label');
+    const label = theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('aria-pressed', String(theme === 'dark'));
+    btn.title = label;
+  }
+
+  // Turns the wildcard colour transition on for one toggle, then off again.
+  let fadeTimer = null;
+  function crossfade() {
+    const root = document.documentElement;
+    root.classList.add('tt-animating');
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(function () {
+      root.classList.remove('tt-animating');
+    }, 520);
   }
 
   function toggle() {
@@ -335,6 +493,15 @@ html.light #tt-btn:hover {
         localStorage.removeItem(KEY); // mirrors Hugo apero behavior
       }
     } catch {}
+
+    const btn = document.getElementById('tt-btn');
+    if (btn) {
+      btn.classList.remove('tt-pulse');
+      void btn.offsetWidth;          // restart the ripple on rapid clicks
+      btn.classList.add('tt-pulse');
+    }
+
+    crossfade();
     apply(next);
   }
 
@@ -360,7 +527,13 @@ html.light #tt-btn:hover {
     const btn = document.createElement('button');
     btn.id = 'tt-btn';
     btn.type = 'button';
+    btn.innerHTML = ICON;
+    btn.classList.add('tt-enter');
     btn.addEventListener('click', toggle);
+    btn.addEventListener('animationend', function (e) {
+      if (e.animationName === 'tt-in') btn.classList.remove('tt-enter');
+      if (e.animationName === 'tt-ring') btn.classList.remove('tt-pulse');
+    });
 
     // 4. Inject into nav — pages use either .nav-inner or .nav-in
     const navInner = document.querySelector('.nav-inner, .nav-in');
@@ -371,12 +544,22 @@ html.light #tt-btn:hover {
       document.body.appendChild(btn);
     }
 
-    // 5. Apply saved preference (reads Hugo's darkMode key)
+    // 5. Apply saved preference (reads Hugo's darkMode key). This runs before
+    //    .tt-ready, so the icon starts in its final pose instead of morphing
+    //    across from the wrong one while the page paints.
     apply(savedTheme());
+    function markReady() { document.documentElement.classList.add('tt-ready'); }
+    // Normally we wait for the frame after first paint. A nested rAF can be
+    // starved outright (background tab, no compositor), which would leave the
+    // toggle permanently un-animated, so a short timer backs it up. Both are
+    // idempotent, whichever lands first wins.
+    requestAnimationFrame(function () { requestAnimationFrame(markReady); });
+    setTimeout(markReady, 90);
 
     // 6. React to Hugo theme changes in other tabs (StorageEvent)
     window.addEventListener('storage', function (e) {
       if (e.key === KEY) {
+        crossfade();
         apply(e.newValue === 'true' ? 'dark' : 'light');
       }
     });

@@ -2,24 +2,24 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Series on Home</title>
-    <link>//localhost:1314/series/</link>
+    <link>/series/</link>
     <description>Recent content in Series on Home</description>
     <generator>Hugo</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 17 Jun 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="//localhost:1314/series/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 06 Aug 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="/series/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AI Notebook</title>
-      <link>//localhost:1314/series/ai-notebook/</link>
-      <pubDate>Wed, 17 Jun 2026 00:00:00 +0000</pubDate>
-      <guid>//localhost:1314/series/ai-notebook/</guid>
+      <link>/series/ai-notebook/</link>
+      <pubDate>Thu, 06 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>/series/ai-notebook/</guid>
       <description></description>
     </item>
     <item>
       <title>Adventure</title>
-      <link>//localhost:1314/series/adventure/</link>
+      <link>/series/adventure/</link>
       <pubDate>Sun, 24 Aug 2025 00:00:00 +0000</pubDate>
-      <guid>//localhost:1314/series/adventure/</guid>
+      <guid>/series/adventure/</guid>
       <description></description>
     </item>
   </channel>

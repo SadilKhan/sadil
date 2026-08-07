@@ -2,45 +2,45 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Tags on Home</title>
-    <link>//localhost:1314/tags/</link>
+    <link>/tags/</link>
     <description>Recent content in Tags on Home</description>
     <generator>Hugo</generator>
     <language>en</language>
     <lastBuildDate>Fri, 12 Aug 2022 00:00:00 +0000</lastBuildDate>
-    <atom:link href="//localhost:1314/tags/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Inheritance</title>
-      <link>//localhost:1314/tags/inheritance/</link>
+      <link>/tags/inheritance/</link>
       <pubDate>Fri, 12 Aug 2022 00:00:00 +0000</pubDate>
-      <guid>//localhost:1314/tags/inheritance/</guid>
+      <guid>/tags/inheritance/</guid>
       <description></description>
     </item>
     <item>
       <title>Java</title>
-      <link>//localhost:1314/tags/java/</link>
+      <link>/tags/java/</link>
       <pubDate>Fri, 12 Aug 2022 00:00:00 +0000</pubDate>
-      <guid>//localhost:1314/tags/java/</guid>
+      <guid>/tags/java/</guid>
       <description></description>
     </item>
     <item>
       <title>OOP</title>
-      <link>//localhost:1314/tags/oop/</link>
+      <link>/tags/oop/</link>
       <pubDate>Fri, 12 Aug 2022 00:00:00 +0000</pubDate>
-      <guid>//localhost:1314/tags/oop/</guid>
+      <guid>/tags/oop/</guid>
       <description></description>
     </item>
     <item>
       <title>Polymorphism</title>
-      <link>//localhost:1314/tags/polymorphism/</link>
+      <link>/tags/polymorphism/</link>
       <pubDate>Fri, 12 Aug 2022 00:00:00 +0000</pubDate>
-      <guid>//localhost:1314/tags/polymorphism/</guid>
+      <guid>/tags/polymorphism/</guid>
       <description></description>
     </item>
     <item>
       <title>Swing</title>
-      <link>//localhost:1314/tags/swing/</link>
+      <link>/tags/swing/</link>
       <pubDate>Fri, 12 Aug 2022 00:00:00 +0000</pubDate>
-      <guid>//localhost:1314/tags/swing/</guid>
+      <guid>/tags/swing/</guid>
       <description></description>
     </item>
   </channel>

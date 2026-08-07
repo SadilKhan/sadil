@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1314&amp;path=livereload" data-no-instant defer></script>
+  <head>
     <head>
   
                            
@@ -32,24 +32,24 @@
 <meta property="og:description" content="Blogs on Computer Vision, Deep Learning and Programming.
 " />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="//localhost:1314/blog/" />
+<meta property="og:url" content="/blog/" />
 <meta property="og:locale" content="en">
 
 
 
 
     
-        <meta property="og:image" content="//localhost:1314/blog/featured-light.svg" >
+        <meta property="og:image" content="/blog/featured-light.svg" >
         <meta property="twitter:card" content="summary_large_image">
-        <meta name="twitter:image" content="//localhost:1314/blog/featured-light.svg" >
+        <meta name="twitter:image" content="/blog/featured-light.svg" >
     
     
   
   <meta itemprop="name" content="My Blogs">
   <meta itemprop="description" content="Blogs on Computer Vision, Deep Learning and Programming.">
-  <meta itemprop="datePublished" content="2026-06-17T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2026-06-17T00:00:00+00:00">
-  <meta itemprop="image" content="//localhost:1314/blog/featured-light.svg">
+  <meta itemprop="datePublished" content="2026-08-06T00:00:00+00:00">
+  <meta itemprop="dateModified" content="2026-08-06T00:00:00+00:00">
+  <meta itemprop="image" content="/blog/featured-light.svg">
   
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-WSFM8WQJW6"></script>
       <script>
@@ -69,7 +69,7 @@
   <link rel="shortcut icon" href="" type="image/x-icon">
   <link rel="icon" href="" type="image/x-icon">
   
-    <link rel="alternate" type="application/rss+xml" href="//localhost:1314/blog/index.xml" title="Home" />
+    <link rel="alternate" type="application/rss+xml" href="/blog/index.xml" title="Home" />
   
   
   <link rel="stylesheet" href="/style.main.min.3ee55ceb7976273d766b69d202a4440e91410424254694418b2835b1a3aa4ba7.css" integrity="sha256-PuVc63l2Jz12a2nSAqREDpFBBCQlRpRBiyg1saOqS6c=" media="screen">
@@ -100,15 +100,43 @@
 
       
       <div class="sk-toggle-night" aria-hidden="true">
-        <span class="sk-toggle-star"></span>
-        <span class="sk-toggle-star"></span>
-        <span class="sk-toggle-star"></span>
-        <span class="sk-toggle-star"></span>
-        <span class="sk-toggle-star"></span>
-        <span class="sk-toggle-star"></span>
-        <span class="sk-toggle-star"></span>
-        <span class="sk-toggle-star"></span>
+        
+        <div class="sk-toggle-aurora">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="sk-toggle-star-in"><span class="sk-toggle-star"></span></span>
+        <span class="sk-toggle-star-in"><span class="sk-toggle-star"></span></span>
+        <span class="sk-toggle-star-in"><span class="sk-toggle-star"></span></span>
+        <span class="sk-toggle-star-in"><span class="sk-toggle-star"></span></span>
+        <span class="sk-toggle-star-in"><span class="sk-toggle-star"></span></span>
+        <span class="sk-toggle-star-in"><span class="sk-toggle-star"></span></span>
+        <span class="sk-toggle-star-in"><span class="sk-toggle-star"></span></span>
+        <span class="sk-toggle-star-in"><span class="sk-toggle-star"></span></span>
+        <span class="sk-toggle-shoot"></span>
       </div>
+
+      
+      <div class="sk-toggle-rain" aria-hidden="true">
+        <span class="sk-toggle-drop" style="--x:4px;  --d:0ms;   --t:780ms"></span>
+        <span class="sk-toggle-drop" style="--x:11px; --d:260ms; --t:860ms"></span>
+        <span class="sk-toggle-drop" style="--x:18px; --d:520ms; --t:720ms"></span>
+        <span class="sk-toggle-drop" style="--x:25px; --d:120ms; --t:900ms"></span>
+        <span class="sk-toggle-drop" style="--x:32px; --d:640ms; --t:800ms"></span>
+        <span class="sk-toggle-drop" style="--x:39px; --d:380ms; --t:760ms"></span>
+        <span class="sk-toggle-drop" style="--x:46px; --d:80ms;  --t:880ms"></span>
+        <span class="sk-toggle-drop" style="--x:53px; --d:560ms; --t:740ms"></span>
+        <span class="sk-toggle-drop" style="--x:60px; --d:300ms; --t:820ms"></span>
+        <span class="sk-toggle-drop" style="--x:67px; --d:700ms; --t:780ms"></span>
+        <span class="sk-toggle-drop" style="--x:8px;  --d:460ms; --t:920ms"></span>
+        <span class="sk-toggle-drop" style="--x:22px; --d:820ms; --t:700ms"></span>
+        <span class="sk-toggle-drop" style="--x:36px; --d:180ms; --t:840ms"></span>
+        <span class="sk-toggle-drop" style="--x:50px; --d:900ms; --t:760ms"></span>
+        <span class="sk-toggle-drop" style="--x:64px; --d:420ms; --t:880ms"></span>
+        <span class="sk-toggle-drop" style="--x:71px; --d:160ms; --t:800ms"></span>
+      </div>
+
+      
+      <span class="sk-toggle-horizon" aria-hidden="true"></span>
     </div>
 
     
@@ -292,30 +320,75 @@
 
    
    
-  .sk-toggle-star {
+  .sk-toggle-star-in {
     position: absolute;
-    background: #ffffff;
-    border-radius: 50%;
     opacity: 0;
-    transition: opacity 520ms ease;
-    animation: skTwinkle 2.4s ease-in-out infinite;
+    transform: translateY(4px) scale(0.3);
+    transition: opacity 520ms ease,
+                transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity, transform;
   }
-  .js-toggle--checked .sk-toggle-star { opacity: 1; }
+  .js-toggle--checked .sk-toggle-star-in {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .sk-toggle-star {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 50%;
+    animation: skTwinkle 2.4s ease-in-out infinite;
+    will-change: transform;
+  }
 
    
-  .sk-toggle-star:nth-child(1) { top: 5px;  left: 8px;  width: 2px;   height: 2px;   animation-delay: 0.0s; transition-delay: 0.30s; }
-  .sk-toggle-star:nth-child(2) { top: 16px; left: 16px; width: 1.5px; height: 1.5px; animation-delay: 0.4s; transition-delay: 0.45s; }
-  .sk-toggle-star:nth-child(3) { top: 8px;  left: 22px; width: 2.5px; height: 2.5px; animation-delay: 0.8s; transition-delay: 0.55s; }
-  .sk-toggle-star:nth-child(4) { top: 22px; left: 10px; width: 1.5px; height: 1.5px; animation-delay: 1.2s; transition-delay: 0.38s; }
-  .sk-toggle-star:nth-child(5) { top: 12px; left: 30px; width: 1px;   height: 1px;   animation-delay: 1.6s; transition-delay: 0.62s; }
-  .sk-toggle-star:nth-child(6) { top: 6px;  left: 38px; width: 1.5px; height: 1.5px; animation-delay: 0.6s; transition-delay: 0.50s; }
-  .sk-toggle-star:nth-child(7) { top: 23px; left: 36px; width: 1.5px; height: 1.5px; animation-delay: 1.8s; transition-delay: 0.66s; }
-  .sk-toggle-star:nth-child(8) { top: 18px; left: 6px;  width: 1px;   height: 1px;   animation-delay: 2.1s; transition-delay: 0.42s; }
+  .sk-toggle-star-in:nth-child(1) { top: 5px;  left: 8px;  width: 2px;   height: 2px;   transition-delay: 0.30s; }
+  .sk-toggle-star-in:nth-child(2) { top: 16px; left: 16px; width: 1.5px; height: 1.5px; transition-delay: 0.45s; }
+  .sk-toggle-star-in:nth-child(3) { top: 8px;  left: 22px; width: 2.5px; height: 2.5px; transition-delay: 0.55s; }
+  .sk-toggle-star-in:nth-child(4) { top: 22px; left: 10px; width: 1.5px; height: 1.5px; transition-delay: 0.38s; }
+  .sk-toggle-star-in:nth-child(5) { top: 12px; left: 30px; width: 1px;   height: 1px;   transition-delay: 0.62s; }
+  .sk-toggle-star-in:nth-child(6) { top: 6px;  left: 38px; width: 1.5px; height: 1.5px; transition-delay: 0.50s; }
+  .sk-toggle-star-in:nth-child(7) { top: 23px; left: 36px; width: 1.5px; height: 1.5px; transition-delay: 0.66s; }
+  .sk-toggle-star-in:nth-child(8) { top: 18px; left: 6px;  width: 1px;   height: 1px;   transition-delay: 0.42s; }
+
+   
+  .sk-toggle-star-in:nth-child(1) .sk-toggle-star { animation-delay: 0.0s; }
+  .sk-toggle-star-in:nth-child(2) .sk-toggle-star { animation-delay: 0.4s; }
+  .sk-toggle-star-in:nth-child(3) .sk-toggle-star { animation-delay: 0.8s; }
+  .sk-toggle-star-in:nth-child(4) .sk-toggle-star { animation-delay: 1.2s; }
+  .sk-toggle-star-in:nth-child(5) .sk-toggle-star { animation-delay: 1.6s; }
+  .sk-toggle-star-in:nth-child(6) .sk-toggle-star { animation-delay: 0.6s; }
+  .sk-toggle-star-in:nth-child(7) .sk-toggle-star { animation-delay: 1.8s; }
+  .sk-toggle-star-in:nth-child(8) .sk-toggle-star { animation-delay: 2.1s; }
 
   @keyframes skTwinkle {
     0%, 100% { transform: scale(0.75); box-shadow: 0 0 2px rgba(255, 255, 255, 0.55); }
     50%      { transform: scale(1.30); box-shadow: 0 0 6px rgba(255, 255, 255, 0.95); }
+  }
+
+   
+  .sk-toggle-shoot {
+    position: absolute;
+    top: 2px;
+    left: -16px;
+    width: 15px;
+    height: 1.4px;
+    border-radius: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.95) 100%);
+    opacity: 0;
+    pointer-events: none;
+    transform: rotate(16deg);
+    will-change: transform, opacity;
+  }
+  .js-toggle--checked .sk-toggle-shoot {
+    animation: skShoot 11s ease-in-out 3s infinite;
+  }
+  @keyframes skShoot {
+    0%, 89%  { opacity: 0; transform: translate(0, 0) rotate(16deg); }
+    92%      { opacity: 1; }
+    100%     { opacity: 0; transform: translate(96px, 26px) rotate(16deg); }
   }
 
    
@@ -580,6 +653,58 @@
   }
 
    
+  .js-toggle--sunset .sk-toggle-cloud-shift {
+    animation: skCloudOut 740ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  .js-toggle--sunrise .sk-toggle-cloud-shift {
+    animation: skCloudIn 740ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .js-toggle--sunset  .sk-toggle-cloud-shift--b { animation-delay: 70ms; }
+  .js-toggle--sunrise .sk-toggle-cloud-shift--b { animation-delay: 110ms; }
+  @keyframes skCloudOut {
+    0%   { transform: translateX(0);    opacity: 1; }
+    100% { transform: translateX(30px); opacity: 0; }
+  }
+  @keyframes skCloudIn {
+    0%   { transform: translateX(30px); opacity: 0; }
+    100% { transform: translateX(0);    opacity: 1; }
+  }
+
+   
+  .sk-toggle-horizon {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 1;
+    background: linear-gradient(0deg,
+      rgba(255, 140, 50, 0.90) 0%,
+      rgba(255, 185, 105, 0.40) 34%,
+      rgba(255, 200, 130, 0.00) 64%);
+  }
+  .js-toggle--sunset .sk-toggle-horizon,
+  .js-toggle--sunrise .sk-toggle-horizon {
+    animation: skHorizon 740ms ease-out forwards;
+  }
+  @keyframes skHorizon {
+    0%   { opacity: 0; }
+    42%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+   
+  .js-toggle--sunset .sk-toggle-halo,
+  .js-toggle--sunrise .sk-toggle-halo {
+    animation: skHaloSweep 740ms ease-out forwards;
+  }
+  @keyframes skHaloSweep {
+    0%   { opacity: 0.50; transform: scale(0.90); }
+    45%  { opacity: 1;    transform: scale(1.55); }
+    100% { opacity: 0.55; transform: scale(1.00); }
+  }
+
+   
   .sk-toggle-burst {
     position: absolute;
     top: 50%;
@@ -610,7 +735,139 @@
   }
 
    
+
+   
+  .sk-toggle-rain {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 460ms ease;
+  }
+  .sk-weather--rain .sk-toggle-rain { opacity: 1; }
+
+   
+  .sk-toggle-rain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(84, 98, 118, 0.46), rgba(84, 98, 118, 0.16));
+    transition: background 560ms ease;
+  }
+  .js-toggle--checked .sk-toggle-rain::before {
+    background: linear-gradient(180deg, rgba(8, 14, 32, 0.50), rgba(8, 14, 32, 0.18));
+  }
+
+  .sk-toggle-drop {
+    position: absolute;
+    top: -8px;
+    left: var(--x, 10px);
+    width: 1.1px;
+    height: 6px;
+    border-radius: 1px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85));
+    opacity: 0;
+    transform: rotate(13deg);
+    animation: skRain var(--t, 800ms) linear var(--d, 0ms) infinite;
+    will-change: transform, opacity;
+  }
+  .js-toggle--checked .sk-toggle-drop {
+    background: linear-gradient(180deg, rgba(200, 222, 255, 0), rgba(200, 222, 255, 0.80));
+  }
+  @keyframes skRain {
+    0%   { opacity: 0;    transform: translate(0, 0)      rotate(13deg); }
+    14%  { opacity: 0.85; }
+    82%  { opacity: 0.85; }
+    100% { opacity: 0;    transform: translate(10px, 42px) rotate(13deg); }
+  }
+
+   
+  .sk-weather--rain .sk-toggle-cloud path { fill: #c6d0dd; }
+
+   
+  .sk-toggle-aurora {
+    position: absolute;
+    top: -3px;
+    left: 0;
+    right: 0;
+    height: 21px;
+    pointer-events: none;
+    opacity: 0;
+    filter: blur(3px);
+    transition: opacity 680ms ease;
+    will-change: opacity;
+  }
+  .sk-weather--aurora .sk-toggle-aurora { opacity: 0.95; }
+
+  .sk-toggle-aurora span {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    border-radius: 46% 46% 50% 50%;
+    transform-origin: 50% 0;
+    mix-blend-mode: screen;
+  }
+  .sk-toggle-aurora span:nth-child(1) {
+    left: 2px;  width: 30px;
+    background: linear-gradient(180deg, rgba(74, 255, 190, 0.90), rgba(56, 214, 255, 0.28) 56%, transparent 86%);
+    animation: skAurora1 7.2s ease-in-out infinite;
+  }
+  .sk-toggle-aurora span:nth-child(2) {
+    left: 24px; width: 34px;
+    background: linear-gradient(180deg, rgba(126, 236, 255, 0.80), rgba(150, 130, 255, 0.24) 58%, transparent 88%);
+    animation: skAurora2 9.4s ease-in-out 0.8s infinite;
+  }
+  .sk-toggle-aurora span:nth-child(3) {
+    left: 48px; width: 28px;
+    background: linear-gradient(180deg, rgba(170, 130, 255, 0.78), rgba(80, 240, 200, 0.22) 60%, transparent 88%);
+    animation: skAurora3 8.1s ease-in-out 1.6s infinite;
+  }
+  @keyframes skAurora1 {
+    0%, 100% { transform: translateX(0)     scaleY(1);    opacity: 0.75; }
+    34%      { transform: translateX(5px)   scaleY(1.24); opacity: 1;    }
+    68%      { transform: translateX(-4px)  scaleY(0.84); opacity: 0.58; }
+  }
+  @keyframes skAurora2 {
+    0%, 100% { transform: translateX(0)     scaleY(0.92); opacity: 0.62; }
+    40%      { transform: translateX(-6px)  scaleY(1.30); opacity: 0.98; }
+    72%      { transform: translateX(4px)   scaleY(0.88); opacity: 0.70; }
+  }
+  @keyframes skAurora3 {
+    0%, 100% { transform: translateX(0)     scaleY(1.06); opacity: 0.70; }
+    45%      { transform: translateX(5px)   scaleY(0.82); opacity: 0.95; }
+    76%      { transform: translateX(-3px)  scaleY(1.18); opacity: 0.60; }
+  }
+
+   
+  html.sk-theming,
+  html.sk-theming *:not(.js-toggle-wrapper):not(.js-toggle-wrapper *) {
+    transition: background-color 520ms ease,
+                background-image 520ms ease,
+                border-color 520ms ease,
+                color 520ms ease,
+                fill 520ms ease,
+                stroke 520ms ease,
+                box-shadow 520ms ease !important;
+  }
+
+   
   @media (prefers-reduced-motion: reduce) {
+    html.sk-theming,
+    html.sk-theming *:not(.js-toggle-wrapper):not(.js-toggle-wrapper *) {
+      transition: none !important;
+    }
+     
+    .sk-toggle-rain,
+    .sk-toggle-aurora { display: none !important; }
+
+    .sk-toggle-drop,
+    .sk-toggle-aurora span,
+    .sk-toggle-star-in,
+    .sk-toggle-shoot,
+    .sk-toggle-horizon,
     .sk-toggle-cloud,
     .sk-toggle-star,
     .sk-toggle-halo,
@@ -646,11 +903,26 @@
     if (!switcher) return;
 
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var themeFadeTimer = null;
+
+    
+
+    var WEATHER = ['sk-weather--rain', 'sk-weather--aurora'];
+
+    function rollWeather() {
+      switcher.classList.remove(WEATHER[0], WEATHER[1]);
+      if (reduceMotion) return;
+      if (Math.random() < 0.5) return;                 
+      switcher.classList.add(WEATHER[Math.random() < 0.5 ? 0 : 1]);
+    }
 
      
     switcher.addEventListener('click', function () {
       var wasChecked = this.classList.contains('js-toggle--checked');
       this.classList.toggle('js-toggle--checked');
+
+      
+      rollWeather();
 
       if (!reduceMotion) {
         
@@ -667,6 +939,17 @@
           t.classList.remove('js-toggle--sunset');
           t.classList.remove('js-toggle--sunrise');
         }, 760);
+      }
+
+      
+
+      if (!reduceMotion) {
+        var root = document.documentElement;
+        root.classList.add('sk-theming');
+        window.clearTimeout(themeFadeTimer);
+        themeFadeTimer = window.setTimeout(function () {
+          root.classList.remove('sk-theming');
+        }, 560);
       }
 
       if (this.classList.contains('js-toggle--checked')) {
@@ -691,6 +974,9 @@
       switcher.classList.add('js-toggle--checked');
       body.classList.add('dark-mode');
     }
+
+     
+    rollWeather();
 
      
     if (!reduceMotion) {
@@ -1022,7 +1308,7 @@ body.dark-mode .sk-drawer,
   <div class="sk-nav-inner">
 
     
-    <a class="sk-brand" href="//localhost:1314/" title="Home">
+    <a class="sk-brand" href="/" title="Home">
       
         <span class="sk-brand-dot"></span>
         <i class="fa-solid fa-house" style="font-size:0.72rem;"></i>
@@ -1745,7 +2031,7 @@ body.dark-mode .sk-drawer,
           <span class="bs-stat__lbl">Topics</span>
         </div>
         <div class="bs-stat">
-          <span class="bs-stat__num">17</span>
+          <span class="bs-stat__num">18</span>
           <span class="bs-stat__lbl">Posts</span>
         </div>
         
@@ -1758,7 +2044,7 @@ body.dark-mode .sk-drawer,
         
         
         <div class="bs-stat">
-          <span class="bs-stat__num">~379m</span>
+          <span class="bs-stat__num">~397m</span>
           <span class="bs-stat__lbl">Total Read</span>
         </div>
         
@@ -1800,7 +2086,7 @@ body.dark-mode .sk-drawer,
             <p class="series-card__desc">I prepared these notes for myself to understand core AI concepts easily. I find it easier when maths is …</p>
           
           <div class="series-card__meta">
-            16 posts
+            17 posts
             
           </div>
         </div>

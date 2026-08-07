@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlphaGo: Everything You Have Learned, Assembled</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{
+  --bg:#07090d;--s1:#0f1318;--s2:#151a22;--s3:#1b2230;
+  --bdr:#1e2a3a;--bdr2:#2a3a50;
+  --blue:#4285f4;--blue2:#8ab4f8;--green:#34a853;--green2:#81c995;
+  --red:#ea4335;--red2:#f28b82;--yellow:#fbbc04;--yellow2:#fdd663;
+  --purple:#a142f4;--purple2:#c58af9;--teal:#24c1e0;--teal2:#78d9ec;
+  --orange:#ff6d00;--orange2:#ffab40;
+  --text:#e0e8f4;--text2:#a9c6e0;--text3:#7e9cbb;
+  --mono:'JetBrains Mono',monospace;--sans:'Plus Jakarta Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{color:var(--text);font-family:var(--sans);line-height:1.75;overflow-x:hidden;font-size:16px}
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--purple),var(--orange));z-index:999;transition:width .05s}
+nav{position:sticky;top:0;background:rgba(7,9,13,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr);z-index:900;padding:.55rem 1.5rem}
+.nav-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:1.2rem}
+.nav-brand{font-size:.85rem;font-weight:700;background:linear-gradient(90deg,var(--blue2),var(--orange2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap}
+.nav-links{display:flex;gap:.1rem;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{color:var(--text3);text-decoration:none;font-size:.7rem;white-space:nowrap;padding:.25rem .5rem;border-radius:6px;font-weight:500;transition:all .12s}
+.nav-links a:hover{color:var(--teal2);background:rgba(0,212,255,.08)}
+.hero{text-align:center;padding:4rem 1.5rem 2.5rem;max-width:860px;margin:0 auto}
+.hero h1{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;background:linear-gradient(135deg,#8ab4f8,#c58af9,#ffab40);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.9rem}
+.hero p{color:var(--text2);font-size:1rem;max-width:680px;margin:0 auto}
+main{max-width:980px;margin:0 auto;padding:0 1.5rem 6rem}
+section{padding:2.8rem 0 .5rem;border-top:1px solid var(--bdr);margin-top:2.2rem}
+section:first-of-type{border-top:none;margin-top:0}
+.sec-hdr{display:flex;align-items:center;gap:.9rem;margin-bottom:1rem}
+.sec-num{font-family:var(--mono);font-size:.72rem;font-weight:700;padding:.3rem .65rem;border-radius:7px;letter-spacing:.05em}
+h2{font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+h3{font-size:1.12rem;font-weight:700;margin:1.8rem 0 .6rem}
+p{color:var(--text);margin-bottom:.85rem;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+p.note{color:var(--text2);font-size:.92rem}
+.fig{background:var(--s1);border:1px solid var(--bdr);border-radius:14px;padding:1.3rem;margin:1.6rem 0}
+.fig-title{text-align:center;font-size:.74rem;font-weight:700;color:var(--text2);margin-bottom:1rem;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.6rem}
+.fig-title::before,.fig-title::after{content:'';flex:1;height:1px;background:var(--bdr)}
+canvas.anim{display:block;width:100%;height:auto;border-radius:8px}
+.fig-cap{text-align:center;font-size:.78rem;color:var(--text3);margin-top:.8rem;font-style:italic;line-height:1.6}
+.mb{background:var(--s2);border:1px solid var(--bdr);border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:1rem 1.3rem;margin:1.3rem 0;overflow-x:auto}
+.mb .katex-display{margin:.15rem 0!important}
+.mb-label{font-size:.7rem;color:var(--text3);text-align:right;margin-top:.4rem;font-family:var(--mono)}
+.co{border-radius:10px;padding:.95rem 1.2rem;margin:1.3rem 0;border-left:3px solid;font-size:.9rem}
+.co-title{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.3rem}
+.co p{margin:0;font-size:.87rem;line-height:1.65}
+.co.t{background:rgba(36,193,224,.05);border-color:var(--teal)}.co.t .co-title{color:var(--teal2)}
+.co.y{background:rgba(251,188,4,.05);border-color:var(--yellow)}.co.y .co-title{color:var(--yellow2)}
+.co.o{background:rgba(255,109,0,.05);border-color:var(--orange)}.co.o .co-title{color:var(--orange2)}
+.co.g{background:rgba(52,168,83,.05);border-color:var(--green)}.co.g .co-title{color:var(--green2)}
+.co.r{background:rgba(234,67,53,.05);border-color:var(--red)}.co.r .co-title{color:var(--red2)}
+.co.p{background:rgba(161,66,244,.05);border-color:var(--purple)}.co.p .co-title{color:var(--purple2)}
+table.cmp{width:100%;border-collapse:collapse;font-size:.82rem;margin:1.3rem 0;border-radius:10px;overflow:hidden;border:1px solid var(--bdr)}
+table.cmp th{background:var(--s3);color:var(--text2);padding:.6rem .9rem;text-align:left;font-weight:600;border-bottom:1px solid var(--bdr2)}
+table.cmp td{padding:.55rem .9rem;border-bottom:1px solid var(--bdr);vertical-align:middle}
+table.cmp tr:last-child td{border-bottom:none}
+table.cmp tr:nth-child(even) td{background:rgba(15,19,24,.5)}
+.ic{background:rgba(66,133,244,.1);border:1px solid rgba(66,133,244,.15);border-radius:4px;padding:.02rem .35rem;font-family:var(--mono);font-size:.84em;color:var(--blue2)}
+.tag{display:inline-block;padding:.1rem .45rem;border-radius:4px;font-size:.7rem;font-family:var(--mono);font-weight:600}
+details.qa{background:var(--s2);border:1px solid rgba(252,198,40,.3);border-radius:12px;margin:1.6rem 0;overflow:hidden}
+details.qa summary{cursor:pointer;padding:.95rem 1.2rem;list-style:none;display:flex;align-items:center;gap:.8rem;user-select:none;transition:background .15s}
+details.qa summary:hover{background:rgba(252,198,40,.05)}
+details.qa summary::-webkit-details-marker{display:none}
+.qa-badge{font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.07em;padding:.25rem .6rem;border-radius:6px;background:rgba(252,198,40,.15);color:var(--yellow2);white-space:nowrap}
+.qa-q{font-weight:600;font-size:.93rem;color:var(--text);flex:1}
+.qa-chev{color:var(--yellow2);font-size:.8rem;transition:transform .2s}
+details.qa[open] .qa-chev{transform:rotate(90deg)}
+.qa-body{padding:.4rem 1.3rem 1.2rem;border-top:1px solid var(--bdr)}
+.qa-body p{font-size:.91rem}
+@media(max-width:640px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav><div class="nav-in">
+  <div class="nav-brand">AlphaGo</div>
+  <div class="nav-links">
+    <a href="#s1">The Impossible Game</a><a href="#s2">Two Instincts</a><a href="#s3">Four Networks</a>
+    <a href="#s4">MCTS</a><a href="#s5">Move 37</a><a href="#s6">Zero</a>
+    <a href="#s7">The Lineage</a><a href="#s8">Your World</a><a href="#s9">Cheat Sheet</a>
+  </div>
+</div></nav>
+
+<div class="hero">
+  <h1>AlphaGo: Everything You Have Learned, Assembled</h1>
+  <p>A policy network trained with REINFORCE. A value network as the critic. Monte Carlo rollouts blended with bootstrapped estimates. Search guided by learned priors. AlphaGo is not a new topic for you: it is every blog in this series bolted together into one machine, and the machine beat the world champion. This is how the pieces fit.</p>
+</div>
+
+<main>
+
+<!-- ════════ S1: THE IMPOSSIBLE GAME ════════ -->
+<section id="s1">
+  <div class="sec-hdr"><span class="sec-num" style="background:rgba(66,133,244,.15);color:var(--blue2)">01</span><h2>Why Go Was Called Impossible</h2></div>
+  <p>By 1997 chess had fallen to brute force: Deep Blue searched millions of positions per second, scored each with a handcrafted evaluation function, and outcalculated Kasparov. Everyone assumed Go was next. It took nineteen more years, and the reason is two separate walls, each fatal on its own.</p>
+  <p><strong>Wall 1: the tree is too big to search.</strong> Chess offers about 35 legal moves per turn over roughly 80 turns, a game tree near 10<sup>123</sup>. Go offers about 250 moves per turn over roughly 150 turns: near 10<sup>360</sup>. The number of legal board positions alone is about 2 × 10<sup>170</sup>, dwarfing the 10<sup>80</sup> atoms in the observable universe. No conceivable brute force touches this. You met this wall before: it is the curse that killed the Q-table in the Q-learning blog, at planetary scale.</p>
+  <p><strong>Wall 2: no one can write the evaluation function.</strong> Deep Blue's search worked because a human could hand it a scoring rule: count material, add positional bonuses. Go has no material. A stone's worth depends on subtle whole-board relationships that even top professionals describe as intuition, not calculation. Cutting the search short is useless if you cannot score the position where you stopped.</p>
+  <p>AlphaGo's thesis, in one sentence: <strong>replace both impossible ingredients with learned neural networks</strong>. Learn where to look (a policy) so the tree gets narrow, and learn who is winning (a value) so the tree can be cut short. Search still happens, but guided and truncated by intuition that was trained, not written.</p>
+  <div class="fig">
+    <div class="fig-title">Two Walls: Breadth and the Missing Evaluation</div>
+    <canvas id="c-a1" class="anim" width="880" height="330"></canvas>
+    <div class="fig-cap">Left: the search explosion on a log scale. Go's game tree is not merely bigger than chess, it is bigger by 237 orders of magnitude, and its position count alone exceeds the atoms in the universe. Right: even a shallow search needs a way to score where it stopped. Chess had a formula a human could write. Go's evaluation was pure professional intuition, which is precisely the kind of function a deep network can learn and a programmer cannot.</div>
+  </div>
+</section>
+
+<!-- ════════ S2: TWO INSTINCTS ════════ -->
+<section id="s2">
+  <div class="sec-hdr"><span class="sec-num" style="background:rgba(52,168,83,.12);color:var(--green2)">02</span><h2>The Two Instincts: Policy and Value, Reunited</h2></div>
+  <p>Watch a Go professional study a position and two instincts fire at once. First: of the hundreds of legal moves, only a handful even deserve a glance. Second: a felt sense of who is ahead, before reading a single sequence. Name these in the vocabulary of this series and they are old friends:</p>
+  <div class="mb">
+    <div class="math-d">p(a \mid s):\ \text{which moves deserve attention}\qquad\qquad v(s):\ \text{who is winning from here}</div>
+    <div class="mb-label">The policy and the value function. The two branches of the RL map from the Q-learning blog, and AlphaGo is the place they reunite inside one system.</div>
+  </div>
+  <p>The policy tames <strong>breadth</strong>: instead of 250 candidate moves, search only the dozen the policy rates plausible. The value tames <strong>depth</strong>: instead of playing every line to the end, stop anywhere and ask the value network who stands better. Wall 1 falls to the policy, wall 2 falls to the value, and what remains between them is a search small enough to run in match time.</p>
+  <div class="fig">
+    <div class="fig-title">One Position, Two Learned Answers</div>
+    <canvas id="c-a2" class="anim" width="880" height="350"></canvas>
+    <div class="fig-cap">A stylized board mid-game. The glowing intersections are the policy's probability mass: nearly all of the 250 legal moves get essentially zero, a handful get everything, and the search will only ever visit the glow. On the right, the value head compresses the entire position into a single number, the estimated probability that the player to move wins. Breadth handled by the left instinct, depth by the right.</div>
+  </div>
+</section>
+
+<!-- ════════ S3: FOUR NETWORKS ════════ -->
+<section id="s3">
+  <div class="sec-hdr"><span class="sec-num" style="background:rgba(251,188,4,.12);color:var(--yellow2)">03</span><h2>The 2016 Pipeline: Four Networks, Built in Order</h2></div>
+  <p>The original AlphaGo built its instincts in an assembly line of four networks, and every stage is a technique you already own.</p>
+  <h3>Stage 1: the SL policy, learned from humans</h3>
+  <p>A 13-layer convolutional network p<sub>σ</sub> trained by supervised learning on about 30 million positions from strong human games on the KGS server, predicting the expert's next move. It reached about 57 percent accuracy, and that modest-sounding number already encodes a lifetime of Go pattern knowledge. In modern language this is exactly <strong>pretraining on human data</strong>, the SFT stage of the LLM recipe:</p>
+  <div class="mb">
+    <div class="math-d">\Delta\sigma \propto \frac{\partial \log p_\sigma(a_{\text{human}} \mid s)}{\partial \sigma}</div>
+    <div class="mb-label">Maximize the log probability of the move the human actually played. Plain cross-entropy imitation.</div>
+  </div>
+  <h3>Stage 2: a fast rollout policy, for speed</h3>
+  <p>A tiny linear policy p<sub>π</sub>, only about 24 percent accurate but roughly a thousand times faster (microseconds instead of milliseconds per move). Its job comes later: playing entire games to the end inside the search, where volume matters more than precision.</p>
+  <h3>Stage 3: the RL policy, sharpened by self-play REINFORCE</h3>
+  <p>Predicting human moves is not the same as winning. So AlphaGo initialized a new policy p<sub>ρ</sub> from the SL weights and improved it with <strong>exactly the REINFORCE you know from the PPO guide</strong>: play full games against randomly sampled previous versions of itself, and push up the probability of every move in won games, down in lost ones:</p>
+  <div class="mb">
+    <div class="math-d">\Delta\rho \propto \frac{\partial \log p_\rho(a_t \mid s_t)}{\partial \rho}\; z_t,\qquad z = +1 \text{ (win)},\ -1 \text{ (loss)}</div>
+    <div class="mb-label">The policy gradient with the game outcome as the return. Playing a pool of past selves prevents overfitting to a single opponent. The result beat the SL policy 80 percent of the time, and beat the strongest classical Go programs 85 percent of the time with no search at all.</div>
+  </div>
+  <h3>Stage 4: the value network, a critic for Go</h3>
+  <p>Finally, a value network v<sub>θ</sub> was trained by regression to predict the winner from a single position, using games the RL policy played against itself. One crucial detail worth remembering: training on many positions from the same game overfits badly, because consecutive positions are nearly identical with the same label, so DeepMind generated 30 million <em>separate</em> self-play games and sampled <strong>one position from each</strong>. Correlated data breaking a value learner is the same disease the replay buffer treats in DQN.</p>
+  <div class="fig">
+    <div class="fig-title">The Assembly Line of Instincts</div>
+    <canvas id="c-a3" class="anim" width="880" height="360"></canvas>
+    <div class="fig-cap">Human games teach the SL policy to imitate. The SL policy seeds the RL policy, which sharpens itself with REINFORCE self-play against a pool of past versions. The RL policy then generates the de-correlated self-play dataset that trains the value network. Off to the side, the fast rollout policy trades accuracy for a thousandfold speedup. Imitation, policy gradient, critic: three blogs of this series, laid end to end.</div>
+  </div>
+</section>
+
+<!-- ════════ S4: MCTS ════════ -->
+<section id="s4">
+  <div class="sec-hdr"><span class="sec-num" style="background:rgba(161,66,244,.15);color:var(--purple2)">04</span><h2>MCTS: Where the Networks Meet the Tree</h2></div>
+  <p>The networks alone play strong amateur Go. The leap to superhuman comes from wiring them into <strong>Monte Carlo Tree Search</strong>, the same search you met guiding reasoning models in the PRM blog. Each move in a real game triggers thousands of simulated look-aheads, and every simulation walks four phases.</p>
+  <p><strong>Select.</strong> From the root, repeatedly pick the child that maximizes value plus an exploration bonus shaped by the policy prior:</p>
+  <div class="mb">
+    <div class="math-d">a_t = \arg\max_a\Big(\,Q(s,a) + \underbrace{c \cdot P(s,a)\,\frac{\sqrt{\sum_b N(s,b)}}{1 + N(s,a)}}_{u(s,a):\ \text{prior-guided exploration}}\Big)</div>
+    <div class="mb-label">Q is the running average value of taking a here. P is the policy network's prior. N counts visits. High prior and few visits inflate the bonus; every visit deflates it, handing control back to measured Q.</div>
+  </div>
+  <p>Run the selection rule on real numbers. A node has been visited 100 times (√100 = 10), c = 1.5, three candidates:</p>
+  <div class="mb">
+    <div class="math-d">\begin{aligned}&\text{move A: } Q=.52,\ P=.5,\ N=60 \Rightarrow u = 1.5\cdot .5\cdot\tfrac{10}{61}=.12 \Rightarrow \text{total } .64\\&\text{move B: } Q=.55,\ P=.3,\ N=30 \Rightarrow u = 1.5\cdot .3\cdot\tfrac{10}{31}=.15 \Rightarrow \text{total } .70\\&\text{move C: } Q=.48,\ P=.2,\ N=9\ \ \Rightarrow u = 1.5\cdot .2\cdot\tfrac{10}{10}=.30 \Rightarrow \text{total } .78\ \checkmark\end{aligned}</div>
+    <div class="mb-label">C wins the argmax despite the worst Q, because it is under-visited relative to its prior. Ten visits later its bonus will have decayed and the measured Q values will decide. This is the ε-greedy lesson from Q-learning, upgraded: exploration steered by a learned prior instead of blind randomness.</div>
+  </div>
+  <p><strong>Expand.</strong> Reaching a leaf, add its children with priors from the policy network. <strong>Evaluate.</strong> Score the leaf twice: ask the value network, and also play one fast game to the end with the rollout policy, then blend:</p>
+  <div class="mb">
+    <div class="math-d">V(s_L) = (1-\lambda)\, v_\theta(s_L) + \lambda\, z_{\text{rollout}},\qquad \lambda = 0.5</div>
+    <div class="mb-label">Example: the value net says +0.62, the rollout ends in a win (+1); the leaf scores 0.81. Recognize this blend: the rollout is a Monte Carlo estimate, the value net is a bootstrapped one. AlphaGo sits mid-dial on the exact MC-versus-TD spectrum from the foundations blog, unbiased-but-noisy averaged with biased-but-steady.</div>
+  </div>
+  <p><strong>Backup.</strong> The leaf's score flows up the path it came from, updating every ancestor's N and Q. After thousands of simulations, AlphaGo plays the root move with the <strong>most visits</strong>, the most robust statistic the search produced.</p>
+  <div class="fig">
+    <div class="fig-title">One Simulation Through the Four Phases</div>
+    <canvas id="c-a4" class="anim" width="880" height="380"></canvas>
+    <div class="fig-cap">Select walks down by the PUCT rule, priors pulling toward promising unexplored branches. Expand adds children where the walk ends. Evaluate scores the leaf with the value network blended with one fast rollout to the end of the game. Backup carries the score to every node on the path. Thousands of these loops per move, and the visit counts at the root become the decision.</div>
+  </div>
+
+  <details class="qa">
+    <summary>
+      <span class="qa-badge">BUT WAIT</span>
+      <span class="qa-q">The raw policy network already beats strong classical programs without any search. Why bother with MCTS at all instead of just playing the network's favorite move?</span>
+      <span class="qa-chev">▶</span>
+    </summary>
+    <div class="qa-body">
+      <p>Because a single forward pass is a reflex, and reflexes have blind spots that verification catches.</p>
+      <p>First, <strong>search is an error corrector</strong>. The policy's probabilities encode pattern intuition, not reading. A move can look shapely and lose to a forced ten-move sequence; only rolling the position forward exposes it. The search evaluates thousands of concrete futures, and the averaged Q values quietly overrule the prior wherever the prior is wrong.</p>
+      <p>Second, <strong>averaging beats a point estimate</strong>. The value network is imperfect, but the backup phase averages its evaluations over thousands of distinct leaves. Uncorrelated errors partially cancel, so the search's aggregate judgment is sharply better calibrated than any single network call.</p>
+      <p>Third, and deepest: search converts <strong>compute into strength at play time</strong>. The same trained network plays markedly stronger with more simulations per move, no retraining involved. You know this phenomenon by its modern name: test-time compute scaling, the exact effect behind PRM-guided search and long-thinking reasoning models. AlphaGo is where the field first demonstrated it at scale, and section 6 turns it into a training principle.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ════════ S5: MOVE 37 ════════ -->
+<section id="s5">
+  <div class="sec-hdr"><span class="sec-num" style="background:rgba(234,67,53,.12);color:var(--red2)">05</span><h2>March 2016, and Move 37</h2></div>
+  <p>First blood came quietly: in October 2015 AlphaGo beat the European champion Fan Hui 5 to 0, the first time a program defeated a professional on the full board without handicap. The world match came five months later: Lee Sedol, holder of 18 international titles, one million dollars, tens of millions watching live. AlphaGo won 4 to 1.</p>
+  <p>The moment everyone remembers is <strong>move 37 of game 2</strong>: a shoulder hit on the fifth line, a move that violates centuries of orthodox joseki instinct. Commentators assumed a bug. Lee Sedol left the room. The telling number came from AlphaGo itself: its own policy network, trained on human play, assigned the move a prior of roughly <strong>1 in 10,000</strong>. The pattern instinct said humans almost never play this; the search played thousands of futures through it anyway, and the value network kept insisting those futures were winning. The move was not in the training data. It was <em>discovered</em>, by exploration overruling the prior, the PUCT bonus doing exactly what the worked example in section 4 showed at small scale.</p>
+  <p>Honesty requires game 4 too: Lee's move 78, a wedge his own peers called divine, pushed AlphaGo into positions so far outside its self-play distribution that its evaluations broke down and it played a string of amateurish moves before resigning. Out-of-distribution collapse in a value function: a failure mode this series has met before, and one that search alone does not fix.</p>
+  <div class="fig">
+    <div class="fig-title">The Move the Prior Hated and the Search Loved</div>
+    <canvas id="c-a5" class="anim" width="880" height="330"></canvas>
+    <div class="fig-cap">A stylized board (not the exact game position). Orthodox instinct plays shoulder hits on the fourth line; move 37 landed on the fifth, a location the human-trained prior rated near 1 in 10,000. The search visited it anyway, the value network scored its futures as winning, and the visit counts crowned it. Right: the match ledger, including the game 4 loss that exposed the value network's out-of-distribution blind spot.</div>
+  </div>
+</section>
+
+<!-- ════════ S6: ZERO ════════ -->
+<section id="s6">
+  <div class="sec-hdr"><span class="sec-num" style="background:rgba(36,193,224,.12);color:var(--teal2)">06</span><h2>AlphaGo Zero: Remove the Humans</h2></div>
+  <p>Eighteen months later DeepMind published the version that matters most for everything that came after. AlphaGo Zero threw away the assembly line: <strong>no human games, no separate networks, no rollout policy, no handcrafted features</strong>. One residual network with two heads, policy p and value v, starting from random weights, learning entirely from games against itself. Within 72 hours it beat the version that defeated Lee Sedol by 100 games to 0.</p>
+  <p>The engine of it is one beautiful realization: <strong>MCTS is a policy improvement operator</strong>. Feed the network's raw policy into a search, and the visit counts that come out are a strictly better policy than what went in, because the search verified and corrected the prior against thousands of concrete futures. So make the search's output the training target:</p>
+  <div class="mb">
+    <div class="math-d">\pi(a) \propto N(s,a)^{1/\tau} \qquad\qquad \mathcal{L} = (z - v)^2 \;-\; \pi^{\top}\log p \;+\; c\,\|\theta\|^2</div>
+    <div class="mb-label">π is the search's visit distribution (τ a temperature). The loss teaches the value head to predict the true game outcome z, and teaches the policy head to imitate the search. The student imitates its own verified thinking.</div>
+  </div>
+  <p>Now close the loop. A better policy makes a stronger search (better priors focus the tree). A stronger search makes better training targets. Better targets make a better policy. Around and around, from random weights to superhuman, powered by nothing but the rules of the game: 4.9 million self-play games with just 1,600 simulations per move, and along the way Zero rediscovered centuries of human joseki, kept the ones it liked, and discarded the rest for lines of its own.</p>
+  <p>Two simplifications inside the loop deserve a highlight. The rollouts are <strong>gone</strong>: the value head alone evaluates leaves, the network having grown trustworthy enough to drop the Monte Carlo half of the λ blend, sliding fully to the bootstrapped end of the MC-TD dial. And the dual heads share one body: position understanding is one representation with two read-outs, policy and value as two views of the same knowledge.</p>
+  <div class="fig">
+    <div class="fig-title">The Flywheel: Search Teaches the Network That Powers the Search</div>
+    <canvas id="c-a6" class="anim" width="880" height="360"></canvas>
+    <div class="fig-cap">Self-play generates positions. At each one, MCTS turns the network's raw policy into sharper visit counts. Those counts, plus the eventual game result, become the training targets (s, π, z). Gradient steps make the network stronger, which makes the next search sharper, which makes the next targets better. Expert iteration: the model is perpetually distilling its own search back into its reflexes.</div>
+  </div>
+
+  <details class="qa">
+    <summary>
+      <span class="qa-badge">BUT WAIT</span>
+      <span class="qa-q">Zero starts from random weights and only ever plays itself. Where does new information enter? This sounds like garbage teaching garbage again.</span>
+      <span class="qa-chev">▶</span>
+    </summary>
+    <div class="qa-body">
+      <p>Same question you asked about Q-learning and TD, and the answer has the same skeleton: there is a source of ground truth, and there is an amplifier that spreads it.</p>
+      <p><strong>The ground truth is the game itself.</strong> Every self-play game ends, and the rules declare a winner. That z = ±1 is not a network's opinion, it is reality, exactly like the terminal reward that anchored the Q-table. The value head is regressed onto real outcomes from move one, so truth enters the system thousands of times per training batch, no human required.</p>
+      <p><strong>The amplifier is the search.</strong> At any skill level, search-with-the-network beats the raw network, provably improving on its own prior by verification. So the training target is always <em>slightly stronger</em> than the current student. The gap between student and target is the new information, manufactured fresh at every iteration by spending compute.</p>
+      <p><strong>And the curriculum is automatic.</strong> The opponent is always exactly at the learner's level, because it is the learner. No wasted games against too-strong or too-weak opposition; the difficulty ratchets in lockstep with ability, from random flailing to superhuman, with every intermediate lesson arriving exactly when the student can absorb it.</p>
+      <p>Garbage in, yes, on day one. But reality leaks in at every game's end, the search amplifies it, and the loop compounds. Seventy-two hours later the garbage was the strongest Go player that had ever existed.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ════════ S7: THE LINEAGE ════════ -->
+<section id="s7">
+  <div class="sec-hdr"><span class="sec-num" style="background:rgba(255,109,0,.12);color:var(--orange2)">07</span><h2>The Lineage: a Story of Removal</h2></div>
+  <p>You have seen this narrative shape before: the Beyond-PPO story was a sequence of removals, each version deleting a component and getting stronger. AlphaGo's family tree is the same story, and each deletion taught the field something permanent.</p>
+  <p><strong>AlphaGo (2016)</strong> proved learned intuition plus search beats humans, using human data, four networks, and rollouts. <strong>AlphaGo Zero (2017)</strong> removed the human data, the rollouts, and the separate networks: self-play with search-as-teacher was enough, and stronger. <strong>AlphaZero (late 2017)</strong> removed the Go-specific design: the identical algorithm, with zero game-specific tuning beyond the rules, mastered chess and shogi as well, crushing the strongest conventional engines. <strong>MuZero (2019)</strong> removed the rules themselves: it learns an internal model of the environment's dynamics and runs its search entirely inside that learned latent model, matching AlphaZero at board games while also conquering Atari from pixels, planning in a world it imagined.</p>
+  <div class="fig">
+    <div class="fig-title">Four Generations, Each Defined by What It Deleted</div>
+    <canvas id="c-a7" class="anim" width="880" height="300"></canvas>
+    <div class="fig-cap">Left to right, each generation removes a dependency: human games, then game-specific design, then the rules themselves. The direction of travel is toward a general recipe: a network proposing, a search verifying, the verified result distilled back into the network. That recipe outlived Go entirely.</div>
+  </div>
+</section>
+
+<!-- ════════ S8: YOUR WORLD ════════ -->
+<section id="s8">
+  <div class="sec-hdr"><span class="sec-num" style="background:rgba(66,133,244,.15);color:var(--blue2)">08</span><h2>The Same Ideas in Your World</h2></div>
+  <p>Line AlphaGo's components up against this series and the mapping is nearly one to one:</p>
+  <table class="cmp">
+    <thead><tr><th>AlphaGo component</th><th>What you know it as</th><th>The modern LLM echo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>SL policy on human games</strong></td><td>imitation learning</td><td>pretraining + SFT on human text</td></tr>
+      <tr><td><strong>RL policy via self-play</strong></td><td>REINFORCE from the PPO guide</td><td>the RL stage: PPO, GRPO on model outputs</td></tr>
+      <tr><td><strong>Value network</strong></td><td>the critic, V(s)</td><td>reward and value models, PRMs scoring partial work</td></tr>
+      <tr><td><strong>λ blend of rollout and v_θ</strong></td><td>the MC-versus-TD dial, GAE's spirit</td><td>blending sampled outcomes with learned scores</td></tr>
+      <tr><td><strong>PUCT exploration bonus</strong></td><td>ε-greedy, clip-higher: keep rare moves alive</td><td>sampling temperature and entropy in RL rollouts</td></tr>
+      <tr><td><strong>MCTS with priors</strong></td><td>PRM-guided search from the PRM blog</td><td>best-of-N, step beam search, test-time compute</td></tr>
+      <tr><td><strong>Zero's search-to-target distillation</strong></td><td>expert iteration</td><td>reasoning training: generate with heavy compute, verify, retrain on the survivors</td></tr>
+      <tr><td><strong>The game's win signal z</strong></td><td>truth entering at terminals</td><td>RLVR: rule-based verifiable rewards, the R1 recipe</td></tr>
+    </tbody>
+  </table>
+  <p>The last two rows are the ones to sit with. AlphaGo Zero's loop, <em>spend compute searching, keep what verification approves, distill it back into the model, repeat</em>, is structurally the recipe training today's reasoning models: sample many chains of thought, keep the ones a verifier confirms, train on those. And Zero's reliance on the game's built-in win signal rather than a learned judge is the same design choice DeepSeek-R1 made when it picked rule-based rewards over neural reward models. The board changed from 19 by 19 to a token sequence; the loop survived intact.</p>
+</section>
+
+<!-- ════════ S9: CHEAT SHEET ════════ -->
+<section id="s9">
+  <div class="sec-hdr"><span class="sec-num" style="background:rgba(52,168,83,.12);color:var(--green2)">09</span><h2>The Cheat Sheet</h2></div>
+  <table class="cmp">
+    <thead><tr><th>Question</th><th>The crisp answer</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Why was Go hard</strong></td><td>10³⁶⁰ game tree kills search, and no human-writable evaluation function exists to truncate it</td></tr>
+      <tr><td><strong>The core idea</strong></td><td>learn a policy to narrow the tree and a value to cut it short, then search the little that remains</td></tr>
+      <tr><td><strong>The 2016 networks</strong></td><td>SL policy (imitate humans), fast rollout policy (speed), RL policy (REINFORCE self-play), value net (predict winner, de-correlated data)</td></tr>
+      <tr><td><strong>The search</strong></td><td>MCTS with PUCT: argmax of Q plus a prior-scaled bonus that decays with visits; leaf scored by value net blended λ = 0.5 with a fast rollout; play the most-visited root move</td></tr>
+      <tr><td><strong>Move 37</strong></td><td>prior said 1 in 10,000, search and value said winning: discovery by exploration overruling imitation</td></tr>
+      <tr><td><strong>Zero's twist</strong></td><td>MCTS is a policy improvement operator, so train the network to imitate its own search: (z − v)² − π log p, no human data, rollouts gone</td></tr>
+      <tr><td><strong>The lineage</strong></td><td>AlphaGo → Zero (drop human data) → AlphaZero (drop game-specific design) → MuZero (drop the rules, learn the model)</td></tr>
+      <tr><td><strong>Why it still matters</strong></td><td>propose with a model, verify with search, distill the verified result back: the template of test-time compute and reasoning-model training</td></tr>
+    </tbody>
+  </table>
+  <div class="co g"><div class="co-title">The one paragraph summary</div>
+    <p>Go defeated brute force with a 10³⁶⁰ tree and an evaluation no programmer could write, so AlphaGo learned both missing pieces: a policy network for where to look and a value network for who is winning, then wired them into Monte Carlo Tree Search, priors steering exploration, values truncating depth, rollouts and bootstraps blended on the MC-TD dial. Trained by imitation, sharpened by REINFORCE self-play, it beat Lee Sedol and produced move 37, a move its own human-trained prior rated one in ten thousand. AlphaGo Zero then closed the deeper loop: search improves on the policy that guides it, so let the network imitate its own search, and from random weights and pure self-play it surpassed everything in three days. Strip away the humans, the game-specific design, and finally the rules, and what remains is the recipe that outlived Go: propose with a network, verify by spending compute, distill what survives, repeat.</p>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.math-d').forEach(el=>{
+    try{katex.render(el.textContent.trim(),el,{displayMode:true,throwOnError:false});}catch(e){}
+  });
+});
+window.addEventListener('scroll',()=>{
+  const p=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  document.getElementById('prog').style.width=Math.min(p,100)+'%';
+});
+function gctx(id){const cv=document.getElementById('c-'+id);return cv?cv.getContext('2d'):null;}
+function lbl(ctx,s,x,y,col,sz,w,al){ctx.font=`${w||500} ${sz||10}px "Plus Jakarta Sans",sans-serif`;ctx.fillStyle=col;ctx.textAlign=al||'center';ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+function mlbl(ctx,s,x,y,col,sz,al){ctx.font=`500 ${sz||9}px "JetBrains Mono",monospace`;ctx.fillStyle=col;ctx.textAlign=al||'center';ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+function pill(ctx,x,y,w,h,r,fill,stroke,lw){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke();}}
+function arrow(ctx,x1,y1,x2,y2,col,lw){
+  ctx.strokeStyle=col;ctx.lineWidth=lw||1.4;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  const a=Math.atan2(y2-y1,x2-x1);ctx.fillStyle=col;
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-7*Math.cos(a-.45),y2-7*Math.sin(a-.45));ctx.lineTo(x2-7*Math.cos(a+.45),y2-7*Math.sin(a+.45));ctx.closePath();ctx.fill();
+}
+function curveA(ctx,x1,y1,x2,y2,bend,col,lw,dash){
+  ctx.strokeStyle=col;ctx.lineWidth=lw||1.4;if(dash)ctx.setLineDash(dash);
+  const mx=(x1+x2)/2,my=(y1+y2)/2;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(mx+ (bend||0),my,x2,y2);ctx.stroke();
+  ctx.setLineDash([]);
+  const a=Math.atan2(y2-my,x2-(mx+(bend||0)));ctx.fillStyle=col;
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-7*Math.cos(a-.45),y2-7*Math.sin(a-.45));ctx.lineTo(x2-7*Math.cos(a+.45),y2-7*Math.sin(a+.45));ctx.closePath();ctx.fill();
+}
+function rnd(i){const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v);}
+const STATIC={};
+(function(){
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){const id=e.target.id.replace('c-','');if(STATIC[id]){STATIC[id]();obs.unobserve(e.target);}}
+  }),{threshold:0.05});
+  window.addEventListener('DOMContentLoaded',()=>{
+    Object.keys(STATIC).forEach(id=>{const cv=document.getElementById('c-'+id);if(cv)obs.observe(cv);});
+  });
+})();
+
+/* stylized go board */
+function goBoard(ctx,x0,y0,size,n){
+  n=n||13; const cs=size/(n-1);
+  pill(ctx,x0-14,y0-14,size+28,size+28,8,'rgba(120,90,40,.12)','rgba(200,160,90,.5)',1.2);
+  ctx.strokeStyle='rgba(200,170,110,.4)';ctx.lineWidth=.7;
+  for(let i=0;i<n;i++){
+    ctx.beginPath();ctx.moveTo(x0,y0+i*cs);ctx.lineTo(x0+size,y0+i*cs);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x0+i*cs,y0);ctx.lineTo(x0+i*cs,y0+size);ctx.stroke();
+  }
+  return (c,r)=>[x0+c*cs, y0+r*cs];
+}
+function stone(ctx,x,y,r,black){
+  ctx.beginPath();ctx.arc(x,y,r,0,7);
+  ctx.fillStyle=black?'#1a2028':'#dde6f0';ctx.fill();
+  ctx.strokeStyle=black?'#3a4a60':'#8a9ab0';ctx.lineWidth=1;ctx.stroke();
+}
+
+/* ── A1: two walls ── */
+STATIC.a1=function(){
+  const ctx=gctx('a1');if(!ctx)return;const W=880,H=330;ctx.clearRect(0,0,W,H);
+  // left: log-scale bars
+  lbl(ctx,'the search explosion (log scale)',220,36,'#8ab4f8',10.5,700);
+  const rows=[['chess game tree','10^123',123,'#9fbcd8'],['Go game tree','10^360',360,'#f28b82'],['Go legal positions','10^170',170,'#ffbe6e'],['atoms in the universe','10^80',80,'#a8e6c0']];
+  rows.forEach((r,i)=>{
+    const y=64+i*52;
+    mlbl(ctx,r[0],196,y-12,r[3],8,'right');
+    pill(ctx,60,y-4,340,16,4,'rgba(48,66,96,.45)',null);
+    pill(ctx,60,y-4,340*(r[2]/360),16,4,r[3],null);
+    mlbl(ctx,r[1],60+340*(r[2]/360)+10,y+4,r[3],8.5,'left');
+  });
+  mlbl(ctx,'Go is bigger than chess by 237 orders of magnitude',230,290,'#aac6e2',8.5);
+  // divider
+  ctx.setLineDash([5,5]);ctx.strokeStyle='rgba(150,180,220,.3)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(470,28);ctx.lineTo(470,H-16);ctx.stroke();ctx.setLineDash([]);
+  // right: evaluation function
+  lbl(ctx,'the missing evaluation function',680,36,'#ffbe6e',10.5,700);
+  pill(ctx,510,60,340,74,10,'rgba(72,186,106,.06)','#a8e6c0',1.3);
+  lbl(ctx,'chess (Deep Blue era)',680,80,'#a8e6c0',9.5,700);
+  mlbl(ctx,'score = 9·queens + 5·rooks + position bonuses',680,102,'#9fd4b3',7.8);
+  mlbl(ctx,'a human wrote this formula',680,120,'#9fd4b3',7.8);
+  pill(ctx,510,152,340,74,10,'rgba(234,67,53,.05)','#f28b82',1.3);
+  lbl(ctx,'Go',680,172,'#f28b82',9.5,700);
+  mlbl(ctx,'no material, worth = whole-board intuition',680,194,'#f0b3ac',7.8);
+  mlbl(ctx,'nobody could write the formula',680,212,'#f0b3ac',7.8);
+  arrow(ctx,680,232,680,254,'#78d9ec',1.4);
+  pill(ctx,540,258,280,30,8,'rgba(36,193,224,.08)','#78d9ec',1.3);
+  mlbl(ctx,'so learn it: a deep net as the evaluation',680,273,'#9fdcef',8.2);
+};
+
+/* ── A2: policy heat + value gauge ── */
+STATIC.a2=function(){
+  const ctx=gctx('a2');if(!ctx)return;const W=880,H=350;ctx.clearRect(0,0,W,H);
+  const at=goBoard(ctx,70,60,230,13);
+  // scattered stones
+  const bs=[[3,3],[9,2],[2,8],[10,9],[6,4],[8,6]], ws=[[3,9],[9,3],[4,6],[7,8],[10,5]];
+  bs.forEach(p=>{const [x,y]=at(p[0],p[1]);stone(ctx,x,y,8,true);});
+  ws.forEach(p=>{const [x,y]=at(p[0],p[1]);stone(ctx,x,y,8,false);});
+  // policy heat on empty points
+  const heat=[[5,6,.32],[6,7,.24],[2,4,.15],[8,4,.11],[4,2,.07],[10,7,.04]];
+  heat.forEach(h=>{
+    const [x,y]=at(h[0],h[1]);
+    const r=6+h[2]*26;
+    ctx.beginPath();ctx.arc(x,y,r,0,7);
+    ctx.fillStyle=`rgba(252,198,40,${.16+h[2]*.9})`;ctx.fill();
+    if(h[2]>=0.11)mlbl(ctx,(h[2]*100).toFixed(0)+'%',x,y,'#3a2a10',7.2);
+  });
+  lbl(ctx,'policy p(a|s): the glow',185,36,'#ffe282',10.5,700);
+  mlbl(ctx,'~250 legal moves, a handful get all the mass',185,318,'#eedda0',8);
+  // divider
+  ctx.setLineDash([5,5]);ctx.strokeStyle='rgba(150,180,220,.3)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(440,28);ctx.lineTo(440,H-16);ctx.stroke();ctx.setLineDash([]);
+  // right: value gauge
+  lbl(ctx,'value v(s): one number',660,36,'#78d9ec',10.5,700);
+  pill(ctx,530,120,260,26,13,'rgba(48,66,96,.5)','rgba(150,180,220,.4)',1);
+  const frac=0.68;
+  pill(ctx,532,122,256*frac,22,11,'#48ba6a',null);
+  mlbl(ctx,'win probability 68%',660,166,'#a8e6c0',9);
+  mlbl(ctx,'lose',518,133,'#f0b3ac',8,'right');
+  mlbl(ctx,'win',800,133,'#a8e6c0',8,'left');
+  pill(ctx,540,210,240,64,9,'rgba(36,193,224,.06)','#78d9ec',1.2);
+  mlbl(ctx,'stops the search early:',660,230,'#9fdcef',8.4);
+  mlbl(ctx,'no need to play to the end,',660,246,'#9fdcef',8.4);
+  mlbl(ctx,'just ask who stands better',660,262,'#9fdcef',8.4);
+  mlbl(ctx,'breadth handled by the glow, depth handled by the gauge',440,H-12,'#aac6e2',8.6);
+};
+
+/* ── A3: four network pipeline ── */
+STATIC.a3=function(){
+  const ctx=gctx('a3');if(!ctx)return;const W=880,H=360;ctx.clearRect(0,0,W,H);
+  function card(x,y,w,h,title,l1,l2,col){
+    pill(ctx,x,y,w,h,10,col+'12',col,1.5);
+    lbl(ctx,title,x+w/2,y+18,col,10,700);
+    mlbl(ctx,l1,x+w/2,y+38,'#c8e0f2',7.6);
+    mlbl(ctx,l2,x+w/2,y+53,'#aac6e2',7.4);
+  }
+  // data source
+  pill(ctx,40,50,150,64,10,'rgba(150,180,220,.08)','#9fbcd8',1.3);
+  lbl(ctx,'30M human',115,70,'#c8e0f2',9.5,700);
+  lbl(ctx,'positions (KGS)',115,86,'#c8e0f2',9.5,700);
+  arrow(ctx,192,82,236,82,'#aac6e2',1.5);
+  card(240,50,180,68,'SL policy p_σ','imitate experts','57% move accuracy','#8ab4f8');
+  arrow(ctx,422,84,466,84,'#aac6e2',1.5);
+  mlbl(ctx,'init weights',444,40,'#aac6e2',7.2);
+  card(470,50,190,68,'RL policy p_ρ','REINFORCE self-play','beats SL 80% of games','#a8e6c0');
+  // self-play loop arrow
+  curveA(ctx,660,68,668,104,46,'#a8e6c0',1.3,[4,3]);
+  mlbl(ctx,'vs pool of past selves',760,86,'#9fd4b3',7.4);
+  // value net fed by RL policy
+  arrow(ctx,565,120,565,160,'#aac6e2',1.5);
+  mlbl(ctx,'30M self-play games, one position each',700,140,'#aac6e2',7.4);
+  card(470,164,190,68,'value net v_θ','regress to winner','the critic for Go','#78d9ec');
+  // fast rollout on the side
+  card(240,164,180,68,'fast rollout p_π','24% accurate, 1000x faster','plays leaves to the end','#ffbe6e');
+  mlbl(ctx,'(trained on human games too)',318,247,'#eedda0',7.2,'right');
+  // all feed MCTS
+  arrow(ctx,330,232,330,262,'#ffbe6e',1.3);
+  arrow(ctx,565,232,565,262,'#78d9ec',1.3);
+  arrow(ctx,660,84,760,84,'rgba(0,0,0,0)',0.1);
+  curveA(ctx,470,100,410,268,-60,'#8ab4f8',1.3,[4,3]);
+  pill(ctx,300,266,340,44,10,'rgba(161,66,244,.1)','#d6a8ff',1.6);
+  lbl(ctx,'MCTS (section 4)',470,282,'#d6a8ff',10,700);
+  mlbl(ctx,'priors + leaf values + rollouts',470,300,'#cbb2ee',7.8);
+  mlbl(ctx,'imitation → policy gradient → critic: three blogs of this series, laid end to end',440,H-16,'#aac6e2',8.6);
+};
+
+/* ── A4: MCTS phases ── */
+STATIC.a4=function(){
+  const ctx=gctx('a4');if(!ctx)return;const W=880,H=380;ctx.clearRect(0,0,W,H);
+  function nd(x,y,r,col,txt,hot){
+    ctx.beginPath();ctx.arc(x,y,r,0,7);
+    ctx.fillStyle=col+(hot?'40':'16');ctx.fill();
+    ctx.strokeStyle=col;ctx.lineWidth=hot?2.2:1.2;ctx.stroke();
+    if(txt)mlbl(ctx,txt,x,y,'#e8f2fc',7.4);
+  }
+  // root and tree; selected path highlighted
+  nd(140,60,18,'#8ab4f8','root',true);
+  // level 1
+  const l1=[[70,140],[150,140],[240,140]];
+  l1.forEach((p,i)=>{arrow(ctx,140,78,p[0],p[1]-16,i===1?'#ffe282':'rgba(150,180,220,.45)',i===1?2:1);nd(p[0],p[1],14,i===1?'#ffe282':'#9fbcd8','',i===1);});
+  mlbl(ctx,'argmax Q+u',218,100,'#ffe282',7.4);
+  // level 2 from selected
+  const l2=[[110,220],[190,220]];
+  l2.forEach((p,i)=>{arrow(ctx,150,154,p[0],p[1]-16,i===0?'#ffe282':'rgba(150,180,220,.45)',i===0?2:1);nd(p[0],p[1],14,i===0?'#ffe282':'#9fbcd8','',i===0);});
+  // leaf expand
+  arrow(ctx,110,236,110,268,'#ffe282',2);
+  nd(110,284,14,'#a8e6c0','leaf',true);
+  const kids=[[70,340],[110,344],[150,340]];
+  kids.forEach(p=>{arrow(ctx,110,298,p[0],p[1]-10,'rgba(72,186,106,.5)',1);nd(p[0],p[1],9,'#a8e6c0');});
+  mlbl(ctx,'expand: children get priors P',110,368,'#9fd4b3',7.4);
+  lbl(ctx,'1 select   2 expand',150,30,'#c8e0f2',9.5,700);
+  // phase 3: evaluate
+  lbl(ctx,'3 evaluate the leaf',480,30,'#c8e0f2',9.5,700);
+  arrow(ctx,128,284,336,284,'#78d9ec',1.4);
+  pill(ctx,340,246,290,76,10,'rgba(36,193,224,.07)','#78d9ec',1.4);
+  mlbl(ctx,'value net: v_θ = +0.62',485,266,'#9fdcef',8.4);
+  mlbl(ctx,'fast rollout to the end: z = +1',485,283,'#ffbe6e',8.4);
+  mlbl(ctx,'blend λ=0.5 → leaf value 0.81',485,301,'#a8e6c0',8.4);
+  // MC/TD chip
+  pill(ctx,340,332,290,26,8,'rgba(255,109,0,.07)','#ffbe6e',1.1);
+  mlbl(ctx,'rollout = Monte Carlo, v_θ = bootstrap: the dial',485,345,'#ffbe6e',7.6);
+  // phase 4: backup
+  lbl(ctx,'4 backup',740,30,'#c8e0f2',9.5,700);
+  const chain=[[740,70],[740,130],[740,190],[740,250]];
+  chain.forEach((p,i)=>{
+    nd(p[0],p[1],14,'#d6a8ff','',true);
+    if(i<3)arrow(ctx,740,p[1]+46,740,p[1]+18,'#d6a8ff',1.8);
+  });
+  mlbl(ctx,'0.81 flows up the path',740,288,'#cbb2ee',7.8);
+  mlbl(ctx,'every ancestor: N+1, Q updated',740,304,'#cbb2ee',7.8);
+  pill(ctx,660,324,170,34,8,'rgba(161,66,244,.1)','#d6a8ff',1.3);
+  mlbl(ctx,'play the most-visited',745,335,'#d6a8ff',7.6);
+  mlbl(ctx,'root move',745,348,'#d6a8ff',7.6);
+};
+
+/* ── A5: move 37 ── */
+STATIC.a5=function(){
+  const ctx=gctx('a5');if(!ctx)return;const W=880,H=330;ctx.clearRect(0,0,W,H);
+  const at=goBoard(ctx,70,56,220,13);
+  // some context stones lower right area
+  [[9,9],[8,10],[10,8]].forEach(p=>{const [x,y]=at(p[0],p[1]);stone(ctx,x,y,8,false);});
+  [[9,11],[11,9]].forEach(p=>{const [x,y]=at(p[0],p[1]);stone(ctx,x,y,8,true);});
+  // 4th line vs 5th line guide
+  const [gx4,gy4]=at(0,9), [gx5,gy5]=at(0,8);
+  ctx.setLineDash([3,3]);ctx.strokeStyle='rgba(159,220,239,.5)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(gx4,gy4);ctx.lineTo(at(12,9)[0],gy4);ctx.stroke();
+  ctx.strokeStyle='rgba(252,198,40,.6)';
+  ctx.beginPath();ctx.moveTo(gx5,gy5);ctx.lineTo(at(12,8)[0],gy5);ctx.stroke();
+  ctx.setLineDash([]);
+  mlbl(ctx,'4th line: orthodox',310,gy4,'#9fdcef',7.4,'left');
+  mlbl(ctx,'5th line: move 37',310,gy5,'#ffe282',7.4,'left');
+  // the move
+  const [mx,my]=at(8,8);
+  stone(ctx,mx,my,9,true);
+  ctx.beginPath();ctx.arc(mx,my,14,0,7);ctx.strokeStyle='#ffe282';ctx.lineWidth=2;ctx.stroke();
+  lbl(ctx,'the shoulder hit, stylized',180,36,'#ffe282',10,700);
+  mlbl(ctx,'(not the exact game position)',180,310,'#aac6e2',7.4);
+  // right: numbers and ledger
+  pill(ctx,470,52,370,64,10,'rgba(252,198,40,.08)','#ffe282',1.5);
+  lbl(ctx,'its own prior said: ~1 in 10,000',655,74,'#ffe282',11,700);
+  mlbl(ctx,'humans almost never play this; the search played it anyway',655,98,'#eedda0',7.8);
+  // ledger
+  lbl(ctx,'AlphaGo vs Lee Sedol, March 2016',655,146,'#c8e0f2',9.5,700);
+  const games=[['G1','W','#a8e6c0'],['G2','W · move 37','#ffe282'],['G3','W','#a8e6c0'],['G4','L · move 78','#f28b82'],['G5','W','#a8e6c0']];
+  games.forEach((g,i)=>{
+    const x=490+i*70;
+    pill(ctx,x,166,62,52,8,g[2]+'14',g[2],1.3);
+    mlbl(ctx,g[0],x+31,182,g[2],9);
+    mlbl(ctx,g[1].split(' · ')[0],x+31,200,g[2],8.5);
+  });
+  mlbl(ctx,'game 2: discovery',560,238,'#ffe282',7.6);
+  mlbl(ctx,'game 4: OOD collapse',725,238,'#f0b3ac',7.6);
+  pill(ctx,480,262,360,42,9,'rgba(234,67,53,.05)','#f28b82',1.2);
+  mlbl(ctx,'Lee\u2019s move 78 pushed the position off-distribution;',660,276,'#f0b3ac',7.8);
+  mlbl(ctx,'the value net\u2019s judgment broke down. search cannot fix that',660,292,'#f0b3ac',7.8);
+};
+
+/* ── A6: the flywheel ── */
+STATIC.a6=function(){
+  const ctx=gctx('a6');if(!ctx)return;const W=880,H=360;ctx.clearRect(0,0,W,H);
+  const cx=330,cy=185,R=110;
+  const nodes=[
+    ['self-play','games vs itself','#a8e6c0',-90],
+    ['search','MCTS sharpens π','#ffe282',0],
+    ['targets','(s, π, z) triples','#78d9ec',90],
+    ['train','net gets stronger','#d6a8ff',180]
+  ];
+  nodes.forEach(n=>{
+    const a=n[3]*Math.PI/180;
+    const x=cx+Math.cos(a)*R, y=cy+Math.sin(a)*R;
+    pill(ctx,x-72,y-26,144,52,10,n[2]+'12',n[2],1.5);
+    lbl(ctx,n[0],x,y-8,n[2],10,700);
+    mlbl(ctx,n[1],x,y+11,'#c8e0f2',7.4);
+  });
+  // circular arrows between consecutive nodes
+  for(let i=0;i<4;i++){
+    const a1=(nodes[i][3]+22)*Math.PI/180; let a2=(nodes[(i+1)%4][3]-22)*Math.PI/180;
+    if(a2<a1)a2+=Math.PI*2; // unwrap so the midpoint stays on the outside of the ring
+    const r2=R+4;
+    const x1=cx+Math.cos(a1)*r2, y1=cy+Math.sin(a1)*r2;
+    const x2=cx+Math.cos(a2)*r2, y2=cy+Math.sin(a2)*r2;
+    const mxa=(a1+a2)/2; const bx=cx+Math.cos(mxa)*(r2+34), by=cy+Math.sin(mxa)*(r2+34);
+    ctx.strokeStyle='#aac6e2';ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(bx,by,x2,y2);ctx.stroke();
+    const ang=Math.atan2(y2-by,x2-bx);ctx.fillStyle='#aac6e2';
+    ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-7*Math.cos(ang-.45),y2-7*Math.sin(ang-.45));ctx.lineTo(x2-7*Math.cos(ang+.45),y2-7*Math.sin(ang+.45));ctx.closePath();ctx.fill();
+  }
+  lbl(ctx,'the loop',cx,cy-4,'#c8e0f2',10,700);
+  mlbl(ctx,'every turn',cx,cy+13,'#aac6e2',7.2);
+  mlbl(ctx,'strictly stronger',cx,cy+26,'#aac6e2',7.2);
+  // right: loss anatomy + facts
+  lbl(ctx,'the loss, per position',690,52,'#c8e0f2',10,700);
+  const chips=[
+    ['(z − v)²','value head predicts the real winner','#78d9ec'],
+    ['− π · log p','policy head imitates the search','#ffe282'],
+    ['+ c‖θ‖²','keep the weights sane','#9fbcd8']
+  ];
+  chips.forEach((c2,i)=>{
+    pill(ctx,560,70+i*54,260,42,9,c2[2]+'10',c2[2],1.3);
+    mlbl(ctx,c2[0],620,91+i*54,c2[2],9.5);
+    mlbl(ctx,c2[1],720,91+i*54,'#c8e0f2',7.2);
+  });
+  pill(ctx,560,244,260,74,10,'rgba(72,186,106,.06)','#a8e6c0',1.3);
+  mlbl(ctx,'4.9M self-play games',690,262,'#a8e6c0',8.2);
+  mlbl(ctx,'1,600 simulations per move',690,280,'#a8e6c0',8.2);
+  mlbl(ctx,'72h → beats AlphaGo Lee 100:0',690,298,'#a8e6c0',8.2);
+  mlbl(ctx,'no human data anywhere: truth enters only through the win signal z',440,H-14,'#aac6e2',8.6);
+};
+
+/* ── A7: lineage ── */
+STATIC.a7=function(){
+  const ctx=gctx('a7');if(!ctx)return;const W=880,H=300;ctx.clearRect(0,0,W,H);
+  const gens=[
+    ['AlphaGo','2016','beats Lee Sedol','removed: nothing yet','#8ab4f8'],
+    ['AlphaGo Zero','2017','beats AlphaGo 100:0','removed: human data, rollouts','#a8e6c0'],
+    ['AlphaZero','2017','chess + shogi + Go','removed: game-specific design','#ffe282'],
+    ['MuZero','2019','board games + Atari','removed: the rules (learns a model)','#d6a8ff']
+  ];
+  gens.forEach((g,i)=>{
+    const x=40+i*212;
+    pill(ctx,x,90,190,110,12,g[4]+'10',g[4],1.6);
+    lbl(ctx,g[0],x+95,114,g[4],11.5,800);
+    mlbl(ctx,g[1],x+95,134,'#aac6e2',8);
+    mlbl(ctx,g[2],x+95,156,'#c8e0f2',7.8);
+    pill(ctx,x+12,170,166,20,10,'rgba(234,67,53,.08)','#f28b82',.9);
+    mlbl(ctx,g[3],x+95,180,'#f0b3ac',6.8);
+    if(i<3)arrow(ctx,x+192,145,x+208,145,'#aac6e2',1.6);
+  });
+  lbl(ctx,'a story of removal, like the Beyond-PPO lineage',440,50,'#c8e0f2',10.5,700);
+  mlbl(ctx,'direction of travel: toward the general recipe, propose with a network, verify with search, distill back',440,240,'#aac6e2',8.6);
+};
+</script>
+<script src="./theme-toggle.js"></script>
+</body>
+</html>
