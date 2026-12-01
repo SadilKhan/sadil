@@ -27,7 +27,7 @@
     {
       "role": "Student Researcher",
       "org": "SnT, University of Luxembourg",
-      "logo": "https://www.uni.lu/wp-content/uploads/sites/9/2026/03/01193429/universite-du-luxembourg-logo.svg",
+      "logo": "unilu.svg",
       "location": "Kirchberg, Luxembourg",
       "date": "Jan 2023 – Feb 2024",
       "desc": "3D Shape Modelling with Deep Geometric-Language Models."
@@ -43,7 +43,7 @@
     {
       "role": "Research Intern",
       "org": "Laboratoire Hubert Curien, Université Jean Monnet",
-      "logo": "https://www.jobmania.fr/wp-content/uploads/2019/01/Universite-Jean-Monnet-Saint-Etienne.png",
+      "logo": "ujm.png",
       "location": "Saint-Étienne, France",
       "date": "Apr 2021 – Aug 2021",
       "desc": "Reconstructing historical ornament vignettes under Prof. Rémi Emonet and Prof. Thierry Fournel."
@@ -63,12 +63,12 @@
       "org": "RPTU",
       "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFgVQ6hIlxSbOUTvD_X2_V_JTRvdXUTdWHtw&s",
       "location": "Kaiserslautern, Germany",
-      "date": "2024 – Present"
+      "date": "2024 – 2026"
     },
     {
       "role": "M.Sc. Machine Learning & Data Mining",
       "org": "Université Jean Monnet",
-      "logo": "https://www.jobmania.fr/wp-content/uploads/2019/01/Universite-Jean-Monnet-Saint-Etienne.png",
+      "logo": "ujm.png",
       "location": "Saint-Étienne, France",
       "date": "2020 – 2022"
     },

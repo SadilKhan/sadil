@@ -1,30 +1,45 @@
 /* ============================================================
-   ICELAND TRIP BLOG — Editorial Travel Journal
-   Playfair Display (headings) + Lora (body) + DM Sans (UI)
+   ICELAND TRIP BLOG — travel journal
+   Uses the site font and colour tokens (see layouts/partials/sk-style.html);
+   keeps its own teal/blue travel accents.
    ============================================================ */
 
 /* ── Variables ── */
 :root {
-  --ic-ink:       #1a1c22;
-  --ic-ink-2:     #3d4150;
-  --ic-ink-3:     #6b7280;
-  --ic-cream:     #faf8f4;
-  --ic-warm:      #f0ebe0;
-  --ic-border:    #e5dfd4;
+  --ic-ink:       var(--ink);
+  --ic-ink-2:     var(--ink);
+  --ic-ink-3:     var(--muted);
+  --ic-cream:     var(--paper);
+  --ic-warm:      var(--paper2);
+  --ic-border:    var(--rule);
+  --ic-card:      #fffdf9;
   --ic-blue:      #2563a8;
   --ic-teal:      #0e7a6e;
   --ic-gold:      #c8860a;
   --ic-camp:      #166534;
-  --ic-camp-bg:   #f0fdf4;
-  --ic-tip-bg:    #fffbeb;
+  --ic-camp-bg:   #eef7ef;
+  --ic-camp-hover:#e1f1e3;
+  --ic-tip-bg:    #fbf3df;
+  --ic-tip-ink:   #92400e;
   --ic-tip-border:#d97706;
-  --ic-radius:    14px;
+  --ic-radius:    16px;
   --ic-ease:      cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.dark-mode {
+  --ic-card:      #1d1d1a;
+  --ic-blue:      #7fb0e8;
+  --ic-teal:      #5cc2b4;
+  --ic-gold:      #e3a740;
+  --ic-camp:      #8fd19e;
+  --ic-camp-bg:   #18241a;
+  --ic-camp-hover:#1d2c20;
+  --ic-tip-bg:    #2a2316;
+  --ic-tip-ink:   #f0c27a;
 }
 
 /* ── Wrapper ── */
 .ic-wrap {
-  font-family: 'Lora', Georgia, serif;
+  font-family: var(--sans);
   color: var(--ic-ink);
   max-width: 780px;
   margin: 0 auto;
@@ -54,7 +69,7 @@
 
 .ic-hero__badge {
   display: inline-block;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -68,7 +83,7 @@
 }
 
 .ic-hero__title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--sans);
   font-size: clamp(3.5rem, 10vw, 6rem);
   font-weight: 900;
   color: #ffffff;
@@ -79,7 +94,7 @@
 }
 
 .ic-hero__sub {
-  font-family: 'Lora', serif;
+  font-family: var(--sans);
   font-style: italic;
   font-size: 1.1rem;
   color: rgba(255,255,255,0.72);
@@ -103,7 +118,7 @@
 }
 
 .ic-stat__num {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--sans);
   font-size: 1.8rem;
   font-weight: 700;
   color: #ffffff;
@@ -111,7 +126,7 @@
 }
 
 .ic-stat__lbl {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -200,7 +215,7 @@
 
 .ic-day__num {
   display: inline-block;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -213,7 +228,7 @@
 }
 
 .ic-day__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--sans);
   font-size: clamp(1.4rem, 4vw, 1.9rem);
   font-weight: 700;
   color: var(--ic-ink);
@@ -227,7 +242,7 @@
 }
 
 .ic-day__tagline {
-  font-family: 'Lora', serif;
+  font-family: var(--sans);
   font-style: italic;
   font-size: 0.97rem;
   color: var(--ic-ink-3);
@@ -256,7 +271,7 @@
   display: grid;
   grid-template-columns: 40px 1fr;
   gap: 0 12px;
-  background: #fff;
+  background: var(--ic-card);
   padding: 1.1rem 1.2rem 1.1rem 1rem;
   align-items: start;
 
@@ -276,7 +291,7 @@
   background: var(--ic-camp-bg);
 }
 
-.ic-stop--camp:hover { background: #dcfce7; }
+.ic-stop--camp:hover { background: var(--ic-camp-hover); }
 
 .ic-stop__icon {
   font-size: 1.3rem;
@@ -290,7 +305,7 @@
 }
 
 .ic-stop__name {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 1rem;
   font-weight: 600;
   color: var(--ic-ink);
@@ -311,7 +326,7 @@
 
 /* ── Badges ── */
 .ic-badge {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -361,7 +376,7 @@
 }
 
 .ic-fig figcaption {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 11.5px;
   color: var(--ic-ink-3);
   text-align: center;
@@ -417,7 +432,7 @@
 }
 
 .ic-slide__btn:hover {
-  background: #fff;
+  background: var(--ic-card);
   transform: translateY(-60%) scale(1.08);
 }
 
@@ -449,7 +464,7 @@
 }
 
 .ic-slide__caption {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 11.5px;
   color: var(--ic-ink-3);
   text-align: center;
@@ -478,9 +493,9 @@
 }
 
 .ic-tip p {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 0.92rem;
-  color: #92400e;
+  color: var(--ic-tip-ink);
   margin: 0;
   line-height: 1.6;
 }
@@ -533,3 +548,25 @@
   .ic-hero__sub { font-size: 0.95rem; }
   .ic-day__title { font-size: 1.3rem; }
 }
+
+
+/* ── Trip facts strip (replaces the old gradient hero) ── */
+.ic-facts {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 2.6rem;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--ic-border);
+  border-radius: var(--ic-radius);
+  background: var(--ic-warm);
+}
+.ic-fact { display: flex; flex-direction: column; gap: .1rem; }
+.ic-fact__num { font-family: var(--sans); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.03em; color: var(--ic-teal); line-height: 1.1; }
+.ic-fact__lbl { font-family: var(--sans); font-size: 12.5px; color: var(--ic-ink-3); }
+
+/* reveal only when the script is running and motion is welcome; otherwise everything is simply visible */
+@media (prefers-reduced-motion: reduce) {
+  .ic-day, .ic-stop { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+.ic-wrap h2, .ic-wrap h3 { letter-spacing: -0.02em; }
