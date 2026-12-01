@@ -100,9 +100,9 @@ service:
       detail: "3D Computer Vision · RPTU Kaiserslautern"
   students:
     - name: "Jules Damidaux"
-      detail: "Master Thesis · MSc Artificial Intelligence · ENS Paris-Saclay · 2026-"
+      detail: "Master Thesis · MSc Artificial Intelligence · ENS Paris-Saclay · 2026"
     - name: "Hamza Azzouzi"
-      detail: "Master Thesis · MSc Artificial Intelligence · École Polytechnique · 2026-"
+      detail: "Master Thesis · MSc Artificial Intelligence · École Polytechnique · 2026"
     - name: "Benjamin Dinkelmann"
       detail: "Master Thesis · MSc Computer Science · RPTU Kaiserslautern · 2025-2026"
     - name: "Muhammad Usama"

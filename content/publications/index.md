@@ -1,5 +1,5 @@
 ---
-title: My Publications
+title: Publications
 author: "Mohammad Sadil Khan"
 show_post_date: false
 categories: [Publication, Papers, Conferences, Journals]

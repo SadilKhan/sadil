@@ -1,0 +1,14 @@
+{{/* Round logo links for the accounts in config.toml [[params.social]], plus the CV PDF. */}}
+<div class="sk-icons">
+  {{- range site.Params.social }}
+    {{- $i := "" -}}{{- $n := "" -}}{{- $url := .url -}}
+    {{- if eq .icon "github" }}{{ $i = "fa-brands fa-github" }}{{ $n = "GitHub" }}{{ end -}}
+    {{- if eq .icon "linkedin" }}{{ $i = "fa-brands fa-linkedin" }}{{ $n = "LinkedIn" }}{{ end -}}
+    {{- if eq .icon "google-scholar" }}{{ $i = "fa-brands fa-google-scholar" }}{{ $n = "Google Scholar" }}{{ end -}}
+    {{- if eq .icon "youtube" }}{{ $i = "fa-brands fa-youtube" }}{{ $n = "YouTube" }}{{ end -}}
+    {{- with $i }}
+  <a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ $n }}" title="{{ $n }}"><i class="{{ . }}" aria-hidden="true"></i></a>
+    {{- end }}
+  {{- end }}
+  <a href="/cv/resume.pdf" aria-label="CV (PDF)" title="CV (PDF)"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></a>
+</div>

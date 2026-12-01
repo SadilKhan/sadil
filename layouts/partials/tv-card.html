@@ -1,0 +1,21 @@
+{{/* One film card. Context: dict "f" <film from data/films.json> "big" <bool> */}}
+{{- $f := .f -}}
+{{- $kind := "" }}{{ $place := "" -}}
+{{- range $f.tags }}{{ if eq . "cinematic" }}{{ $kind = "Cinematic" }}{{ else if eq . "stories" }}{{ $kind = "Travel story" }}{{ else }}{{ $place = humanize . }}{{ end }}{{ end -}}
+<button class="tv-card{{ if .big }} is-big{{ end }}" type="button"
+  data-yt="{{ $f.youtube }}" data-title="{{ $f.title }}" data-desc="{{ $f.description }}"
+  data-tags="{{ delimit $f.tags " " }}"
+  data-search="{{ lower (printf "%s %s %s" $f.title $f.description (delimit $f.tags " ")) }}">
+  <span class="tv-thumb">
+    <img src="https://i.ytimg.com/vi/{{ $f.youtube }}/maxresdefault.jpg" alt="" decoding="async"
+         onload="if(this.naturalWidth<200){this.onload=null;this.src='https://i.ytimg.com/vi/{{ $f.youtube }}/hqdefault.jpg'}"
+         onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{{ $f.youtube }}/hqdefault.jpg'">
+    <span class="tv-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+  </span>
+  <span class="tv-body" style="display:block">
+    <span class="tv-meta"><span class="tv-kind">{{ $kind }}</span>{{ with $place }}<span>{{ . }}</span>{{ end }}</span>
+    <span class="tv-title" style="display:block">{{ $f.title }}</span>
+    <span class="tv-desc">{{ $f.description }}</span>
+    {{ if .big }}<span class="tv-watch">Play the film <i class="fa-solid fa-play" aria-hidden="true" style="font-size:11px"></i></span>{{ end }}
+  </span>
+</button>

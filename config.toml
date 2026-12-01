@@ -1,7 +1,7 @@
 baseURL = "/"
 theme = "hugo-apero"
 languageCode = "en"
-title = "Home"
+title = "Mohammad Sadil Khan"
 author = "Mohammad Sadil Khan"
 copyright = "" # set to override the auto generated copyright using org info and now year
 googleAnalytics = "G-WSFM8WQJW6"
@@ -120,11 +120,6 @@ allowHTML = true
   tag = "tags"
 
 [menu]
-  [[menu.header]]
-    name = "About"
-    title = "About me"
-    url = "/about/"
-    weight = 1
   [[menu.header]]
     name = "Blogs"
     title = "Blogs"

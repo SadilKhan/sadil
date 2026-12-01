@@ -1,5 +1,5 @@
 ---
-title: My Publications
+title: Publications
 description: ""
 layout: list
 ---

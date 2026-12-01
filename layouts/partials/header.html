@@ -1,341 +1,45 @@
-{{ $page := . }}
+{{/* Site menu: separate floating pills, shared by every page. Opens the .sk wrapper that footer.html closes. */}}
+{{- $here := .RelPermalink -}}
+{{- $items := slice (dict "url" "/" "name" "Home" "on" .IsHome) -}}
+{{- range site.Menus.header -}}
+  {{- $name := .Name }}{{ if eq .Name "Blogs" }}{{ $name = "Writing" }}{{ else if eq .Name "Video" }}{{ $name = "Films" }}{{ end -}}
+  {{- $items = $items | append (dict "url" .URL "name" $name "on" (and (ne .URL "/") (hasPrefix $here .URL))) -}}
+{{- end -}}
 
-{{ if not .IsHome }}
-{{ partial "mathjax_support.html" . }}
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-<style>
-:root {
-  --nav-accent: #0ea5e9;
-  --nav-accent2: #14b8a6;
-  --nav-bdr: rgba(128,128,128,0.1);
-}
-.sk-nav {
-  /* Fixed to the viewport so the nav position is identical on every layout
-     (the theme wraps each page in a different grid-container variant).
-     Offset down so it doesn't collide with the dark-mode toggle that sits
-     at the very top of the body via display:table; margin:0 auto. */
-  position: fixed !important;
-  top: 42px !important;
-  left: 0 !important;
-  right: 0 !important;
-  width: 100% !important;
-  z-index: 9999 !important;
-  font-family: 'DM Sans', sans-serif !important;
-  background: transparent !important;
-  border-bottom: 1px solid transparent !important;
-  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-/* Spacer that reserves the nav's footprint in the document flow.
-   Sized so (toggle ~30 + spacer) covers (nav top 42 + nav height 56) = 98.
-   Rendered only when this partial runs, so the home page (which overrides
-   the header block to empty) is unaffected. */
-.sk-nav-spacer { height: 70px; flex-shrink: 0; }
-.sk-nav.scrolled {
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  background: rgba(255,255,255,0.92) !important;
-  border-bottom: 1px solid var(--nav-bdr) !important;
-  box-shadow: 0 2px 20px rgba(0,0,0,0.07) !important;
-}
-.dark .sk-nav.scrolled,
-[data-theme="dark"] .sk-nav.scrolled {
-  background: rgba(15,18,28,0.92) !important;
-}
-/* The inner row — brand LEFT, nav RIGHT */
-.sk-nav-inner {
-  max-width: 1100px !important;
-  width: 100% !important;
-  margin: 0 auto !important;
-  padding: 0 2.5rem !important;
-  height: 56px !important;
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 1.2rem !important;
-  box-sizing: border-box !important;
-}
-/* Brand — always left */
-.sk-brand {
-  font-size: 0.92rem !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.02em !important;
-  text-decoration: none !important;
-  color: inherit !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.45rem !important;
-  flex-shrink: 0 !important;
-  flex-grow: 0 !important;
-}
-.sk-brand-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--nav-accent), var(--nav-accent2));
-  flex-shrink: 0;
-  display: inline-block;
-}
-.sk-brand img { height: 26px; width: auto; }
-/* Nav wrapper — pushed to the RIGHT */
-.sk-nav-right {
-  display: flex !important;
-  align-items: center !important;
-  flex-shrink: 0 !important;
-  padding-left: 0 !important;
-}
-/* Link list */
-.sk-links {
-  display: flex !important;
-  align-items: center !important;
-  gap: 0 !important;
-  list-style: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  flex-wrap: nowrap !important;
-}
-.sk-links li { display: list-item !important; }
-.sk-links a {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 0.28rem !important;
-  padding: 0.35rem 0.68rem !important;
-  border-radius: 7px !important;
-  font-size: 0.78rem !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.01em !important;
-  color: inherit !important;
-  text-decoration: none !important;
-  opacity: 0.58 !important;
-  transition: opacity 0.18s, background 0.18s, color 0.18s !important;
-  white-space: nowrap !important;
-}
-.sk-links a:hover {
-  opacity: 1 !important;
-  background: rgba(14,165,233,0.07) !important;
-  color: var(--nav-accent) !important;
-}
-.sk-links a.sk-active {
-  opacity: 1 !important;
-  color: var(--nav-accent) !important;
-  background: rgba(14,165,233,0.09) !important;
-  font-weight: 600 !important;
-}
-.sk-links a.sk-search-btn {
-  padding: 0.35rem 0.55rem !important;
-  opacity: 0.45 !important;
-}
-.sk-links a.sk-search-btn:hover { opacity: 1 !important; }
-/* Hamburger */
-.sk-burger {
-  display: none !important;
-  flex-direction: column !important;
-  gap: 5px !important;
-  cursor: pointer !important;
-  padding: 6px !important;
-  border: none !important;
-  background: none !important;
-  border-radius: 7px !important;
-  transition: background 0.18s !important;
-  margin-left: 0.5rem !important;
-}
-.sk-burger:hover { background: rgba(14,165,233,0.08) !important; }
-.sk-burger span {
-  display: block !important;
-  width: 20px !important;
-  height: 2px !important;
-  border-radius: 2px !important;
-  background: currentColor !important;
-  opacity: 0.65 !important;
-  transition: transform 0.25s ease, opacity 0.25s ease, width 0.25s ease !important;
-  transform-origin: center !important;
-}
-.sk-burger.sk-open span:nth-child(1) { transform: translateY(7px) rotate(45deg) !important; opacity: 1 !important; }
-.sk-burger.sk-open span:nth-child(2) { opacity: 0 !important; width: 0 !important; }
-.sk-burger.sk-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg) !important; opacity: 1 !important; }
-/* Mobile drawer — always in DOM so we can animate it; collapsed by max-height. */
-.sk-drawer {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 0.2rem !important;
-  padding: 0 1.1rem !important;
-  border-top: 0 solid transparent !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-  color: #0f172a !important;
-  backdrop-filter: blur(16px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
-  max-height: 0;
-  opacity: 0;
-  visibility: hidden;
-  overflow: hidden;
-  transition:
-    max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.22s ease,
-    padding 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    border-top-width 0.22s ease,
-    visibility 0s linear 0.32s !important;
-}
-.sk-drawer.sk-open {
-  max-height: calc(100vh - 96px) !important; /* viewport minus toggle band + nav */
-  opacity: 1 !important;
-  visibility: visible !important;
-  overflow-y: auto !important;
-  padding: 0.55rem 1.1rem 0.85rem !important;
-  border-top: 1px solid var(--nav-bdr) !important;
-  transition:
-    max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.22s ease,
-    padding 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    border-top-width 0.22s ease,
-    visibility 0s linear 0s !important;
-}
-/* Dark-mode drawer background */
-body.dark-mode .sk-drawer,
-.dark .sk-drawer,
-[data-theme="dark"] .sk-drawer {
-  background: rgba(15, 18, 28, 0.96) !important;
-  color: #e2e8f0 !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
-}
-
-.sk-drawer a {
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.65rem !important;
-  min-height: 44px !important;
-  padding: 0.55rem 0.85rem !important;
-  border-radius: 10px !important;
-  font-size: 0.95rem !important;
-  font-weight: 500 !important;
-  color: inherit !important;
-  text-decoration: none !important;
-  opacity: 0.78 !important;
-  transition: opacity 0.18s, background 0.18s, color 0.18s, transform 0.18s !important;
-}
-.sk-drawer a i { width: 18px; text-align: center; font-size: 0.92rem; opacity: 0.85; }
-.sk-drawer a:hover, .sk-drawer a.sk-active {
-  opacity: 1 !important;
-  background: rgba(14, 165, 233, 0.10) !important;
-  color: var(--nav-accent) !important;
-}
-.sk-drawer a:active { transform: scale(0.98) !important; }
-.sk-drawer a.sk-active i { opacity: 1; }
-.sk-drawer::-webkit-scrollbar { width: 6px; }
-.sk-drawer::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.18); border-radius: 3px; }
-
-@media (max-width: 740px) {
-  .sk-links { display: none !important; }
-  .sk-burger { display: flex !important; }
-  .sk-nav-inner { padding: 0 1.2rem !important; }
-  /* On mobile the nav-bar's transparent state can sit over light content;
-     keep it readable by giving it a frosted background even when not scrolled. */
-  .sk-nav { background: rgba(255, 255, 255, 0.82) !important; backdrop-filter: blur(14px) saturate(160%) !important; -webkit-backdrop-filter: blur(14px) saturate(160%) !important; }
-  body.dark-mode .sk-nav,
-  .dark .sk-nav,
-  [data-theme="dark"] .sk-nav { background: rgba(15, 18, 28, 0.82) !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sk-drawer { transition: none !important; }
-  .sk-drawer.sk-open { transition: none !important; }
-}
-</style>
-
-<header class="sk-nav" id="sk-nav" role="banner">
-  <div class="sk-nav-inner">
-
-    <!-- LEFT: Home / brand -->
-    <a class="sk-brand" href="{{ .Site.BaseURL }}" title="Home">
-      {{ if .Site.Params.logo }}
-        <img src="{{ .Site.Params.logo | relURL }}" alt="{{ .Site.Title }}">
-      {{ else }}
-        <span class="sk-brand-dot"></span>
-        <i class="fa-solid fa-house" style="font-size:0.72rem;"></i>
-        {{ .Site.Title }}
-      {{ end }}
-    </a>
-
-    <!-- RIGHT: all other links -->
-    <div class="sk-nav-right">
-      <ul class="sk-links">
-        {{ range .Site.Menus.header }}
-          {{ if not (eq .Name "Home") }}
-            {{ $active := or ($page.IsMenuCurrent "header" .) ($page.HasMenuCurrent "header" .) }}
-            {{ $active = or $active (eq $page.Section (trim .URL "/")) }}
-            {{ $active = or $active (eq $page.RelPermalink .URL) }}
-            <li>
-              <a href="{{ .URL }}" title="{{ .Title }}"
-                 class="{{ if $active }}sk-active{{ end }}{{ if eq .Name "Search" }} sk-search-btn{{ end }}">
-                {{ if eq .Name "About" }}<i class="fa-solid fa-user"></i>
-                {{ else if eq .Name "Blogs" }}<i class="fa-solid fa-pen-nib"></i>
-                {{ else if eq .Name "Projects" }}<i class="fa-solid fa-diagram-project"></i>
-                {{ else if eq .Name "Publications" }}<i class="fa-solid fa-file-lines"></i>
-                {{ else if eq .Name "CV" }}<i class="fa-solid fa-id-card"></i>
-                {{ else if eq .Name "Video" }}<i class="fa-solid fa-film"></i>
-                {{ else if eq .Name "Contact" }}<i class="fa-solid fa-paper-plane"></i>
-                {{ else if eq .Name "Search" }}<i class="fa-solid fa-magnifying-glass"></i>
-                {{ else }}<i class="fa-solid fa-link"></i>
-                {{ end }}
-                {{ if not (eq .Name "Search") }}{{ .Name }}{{ end }}
-              </a>
-            </li>
-          {{ end }}
-        {{ end }}
-      </ul>
-      <button class="sk-burger" id="sk-burger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-  </div>
-
-  <!-- Mobile drawer -->
-  <div class="sk-drawer" id="sk-drawer">
-    {{ range .Site.Menus.header }}
-      {{ $active := or ($page.IsMenuCurrent "header" .) ($page.HasMenuCurrent "header" .) }}
-      {{ $active = or $active (eq $page.Section (trim .URL "/")) }}
-      {{ $active = or $active (eq $page.RelPermalink .URL) }}
-      <a href="{{ .URL }}" title="{{ .Title }}" class="{{ if $active }}sk-active{{ end }}">
-        {{ if eq .Name "Home" }}<i class="fa-solid fa-house"></i>
-        {{ else if eq .Name "About" }}<i class="fa-solid fa-user"></i>
-        {{ else if eq .Name "Blogs" }}<i class="fa-solid fa-pen-nib"></i>
-        {{ else if eq .Name "Projects" }}<i class="fa-solid fa-diagram-project"></i>
-        {{ else if eq .Name "Publications" }}<i class="fa-solid fa-file-lines"></i>
-        {{ else if eq .Name "CV" }}<i class="fa-solid fa-id-card"></i>
-        {{ else if eq .Name "Video" }}<i class="fa-solid fa-film"></i>
-        {{ else if eq .Name "Contact" }}<i class="fa-solid fa-paper-plane"></i>
-        {{ else if eq .Name "Search" }}<i class="fa-solid fa-magnifying-glass"></i>
-        {{ else }}<i class="fa-solid fa-link"></i>
-        {{ end }}
-        {{ .Name }}
-      </a>
-    {{ end }}
-  </div>
-</header>
-
-<div class="sk-nav-spacer" aria-hidden="true"></div>
+<script>try { if (localStorage.getItem('darkMode')) document.body.classList.add('dark-mode'); } catch (e) {}</script>
+<div class="sk-navwrap" id="sk-navwrap">
+  <nav class="sk-nav" aria-label="Site">
+    <ul class="sk-nav-links" id="sk-nav-links">
+      {{- range $items }}
+      <li><a href="{{ .url }}"{{ if .on }} aria-current="page"{{ end }}>{{ .name }}</a></li>
+      {{- end }}
+    </ul>
+    <div class="sk-nav-tools">{{ partial "sk-theme.html" . }}</div>
+  </nav>
+</div>
 
 <script>
-(function() {
-  var nav    = document.getElementById('sk-nav');
-  var burger = document.getElementById('sk-burger');
-  var drawer = document.getElementById('sk-drawer');
-  window.addEventListener('scroll', function() {
-    if (window.scrollY > 10) { nav.classList.add('scrolled'); }
-    else { nav.classList.remove('scrolled'); }
-  });
-  burger.addEventListener('click', function() {
-    burger.classList.toggle('sk-open');
-    drawer.classList.toggle('sk-open');
+(function () {
+  var wrap = document.getElementById('sk-navwrap');
+  function onScroll() { wrap.classList.toggle('is-scrolled', window.scrollY > 8); }
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  // on phones the pills scroll sideways: start with the current page in view
+  var list = document.getElementById('sk-nav-links'), cur = list.querySelector('[aria-current]');
+  if (cur && list.scrollWidth > list.clientWidth) {
+    var lr = list.getBoundingClientRect(), cr = cur.getBoundingClientRect();
+    if (cr.right > lr.right - 28) list.scrollLeft += cr.left - lr.left - 20;
+  }
+
+  // a sticky search bar (Publications, Writing, Films) paints the strip behind the menu once it sticks
+  document.addEventListener('DOMContentLoaded', function () {
+    var bar = document.querySelector('.sk-bar');
+    if (!bar) return;
+    var navh = function () { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh')) || 84; };
+    var stuck = function () { bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= navh() + 1); };
+    stuck(); window.addEventListener('scroll', stuck, { passive: true }); window.addEventListener('resize', stuck); window.addEventListener('load', stuck);
   });
 })();
 </script>
-
-{{ end }}
+<div class="sk">
+  <main class="sk-main">

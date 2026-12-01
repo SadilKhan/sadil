@@ -1,5 +1,5 @@
 ---
-title: My Blogs
+title: Writing
 description: |
   Blogs on Computer Vision, Deep Learning and Programming.
 author: "Mohammad Sadil Khan"

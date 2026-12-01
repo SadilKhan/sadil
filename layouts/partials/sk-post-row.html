@@ -1,0 +1,8 @@
+{{- $href := or .Params.link .RelPermalink -}}
+<li class="sk-row">
+  <span class="sk-meta">{{ .Date.Format "Jan 2006" }}{{ with .Params.read_time }}<br>{{ . }} min read{{ end }}</span>
+  <a href="{{ $href }}">
+    <div class="sk-item-title">{{ .Title }}</div>
+    {{ with .Params.subtitle }}<div class="sk-item-sub">{{ . }}</div>{{ end }}
+  </a>
+</li>

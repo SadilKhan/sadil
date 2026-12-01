@@ -1,7 +1,7 @@
 ---
 title: "Iceland Trip"
 weight: 1
-subtitle: ""
+subtitle: "Seven days. One campervan. An entire island of fire and ice."
 excerpt: In August 2025, we took a week-long campervan trip around Iceland — from *Golden Circle hot springs* to *South Coast waterfalls*, *glacier lagoons*, *Eastfjords fishing villages*, and the *wildlife of the north and Snæfellsnes*.
 date: 2025-08-24
 draft: false
@@ -9,30 +9,22 @@ commentable: true
 layout: single-post
 show-related: true
 show_post_thumbnail: true
-custom_hero: true
+custom_hero: false
 ---
 
 <link rel="stylesheet" href="iceland.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
 <div class="ic-wrap">
 
   <!-- ═══════════════════════════════════════════
        HERO
   ═══════════════════════════════════════════ -->
-  <header class="ic-hero">
-    <div class="ic-hero__badge">August 2025 · Campervan Journey</div>
-    <h1 class="ic-hero__title">Iceland</h1>
-    <p class="ic-hero__sub">Seven days. One campervan. An entire island of fire and ice.</p>
-    <div class="ic-hero__stats">
-      <div class="ic-stat"><span class="ic-stat__num">7</span><span class="ic-stat__lbl">Days</span></div>
-      <div class="ic-stat__div"></div>
-      <div class="ic-stat"><span class="ic-stat__num">~2 400</span><span class="ic-stat__lbl">km driven</span></div>
-      <div class="ic-stat__div"></div>
-      <div class="ic-stat"><span class="ic-stat__num">∞</span><span class="ic-stat__lbl">Waterfalls</span></div>
-    </div>
-  </header>
+  <div class="ic-facts" role="list">
+    <div class="ic-fact" role="listitem"><span class="ic-fact__num">7</span><span class="ic-fact__lbl">days</span></div>
+    <div class="ic-fact" role="listitem"><span class="ic-fact__num">~2,400</span><span class="ic-fact__lbl">km driven</span></div>
+    <div class="ic-fact" role="listitem"><span class="ic-fact__num">1</span><span class="ic-fact__lbl">campervan</span></div>
+    <div class="ic-fact" role="listitem"><span class="ic-fact__num">&infin;</span><span class="ic-fact__lbl">waterfalls</span></div>
+  </div>
 
   <!-- intro prose -->
   <div class="ic-intro">

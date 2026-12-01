@@ -1,0 +1,43 @@
+{{/* CV timeline. Context: a list of cv.json entries (role, org, logo, location, date, desc). */}}
+{{- $months := dict "jan" 1 "feb" 2 "mar" 3 "apr" 4 "may" 5 "jun" 6 "jul" 7 "aug" 8 "sep" 9 "oct" 10 "nov" 11 "dec" 12 -}}
+<ol class="cv-line">
+  {{ range . }}
+  {{- $raw := trim .date " " -}}
+  {{- $parts := split $raw "–" -}}
+  {{- $from := trim (index $parts 0) " " -}}
+  {{- $to := "" }}{{ if gt (len $parts) 1 }}{{ $to = trim (index $parts 1) " " }}{{ end -}}
+  {{- $now := or (eq $to "") (eq (lower $to) "present") -}}
+
+  {{- /* duration in months when both ends have "Mon YYYY" */ -}}
+  {{- $dur := "" -}}
+  {{- $f := split $from " " -}}
+  {{- $t := cond $now (split (now.Format "Jan 2006") " ") (split $to " ") -}}
+  {{- if and (eq (len $f) 2) (eq (len $t) 2) -}}
+    {{- $fm := index $months (lower (index $f 0)) -}}{{- $tm := index $months (lower (index $t 0)) -}}
+    {{- if and $fm $tm -}}
+      {{- $n := add (sub (mul (sub (int (index $t 1)) (int (index $f 1))) 12) $fm) $tm 1 -}}
+      {{- if lt $n 12 }}{{ $dur = printf "%d mo" $n }}{{ else }}{{ $y := div $n 12 }}{{ $m := mod $n 12 }}{{ $dur = printf "%d yr%s" $y (cond (gt $m 0) (printf " %d mo" $m) "") }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $logo := .logo -}}
+  {{- if and $logo (not (hasPrefix $logo "http")) }}{{ $logo = printf "/cv/%s" $logo }}{{ end -}}
+  {{- $initials := "" }}{{ range first 2 (split (replace .org "," "") " ") }}{{ $initials = printf "%s%s" $initials (substr . 0 1) }}{{ end -}}
+  <li class="cv-item">
+    <div class="cv-when">
+      <span class="cv-dates">{{ $from }} &ndash; {{ if $now }}Present{{ else }}{{ $to }}{{ end }}</span>
+      {{ with $dur }}<span class="cv-dur">{{ . }}</span>{{ end }}
+    </div>
+    <div class="cv-mark" aria-hidden="true">
+      <span class="cv-logo" data-initials="{{ $initials }}">
+        {{ with $logo }}<img src="{{ . }}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth)this.parentNode.classList.add('has-img')" onerror="this.remove()">{{ end }}
+      </span>
+    </div>
+    <div class="cv-what">
+      <h3 class="cv-role">{{ .role }}</h3>
+      <div class="cv-org">{{ .org }}{{ with .location }}<span class="cv-loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ . }}</span>{{ end }}</div>
+      {{ with .desc }}<p class="cv-desc">{{ . }}</p>{{ end }}
+    </div>
+  </li>
+  {{ end }}
+</ol>

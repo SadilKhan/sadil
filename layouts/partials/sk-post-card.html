@@ -1,0 +1,23 @@
+{{/* One post as a thumbnail card. Context: dict "page" <post> "topic" <topic title> "big" <bool> */}}
+{{- $p := .page -}}
+{{- $href := or $p.Params.link $p.RelPermalink -}}
+{{- $thumb := "" -}}
+{{- with $p.Resources.GetMatch "featured*" -}}
+  {{- if eq .MediaType.SubType "svg" }}{{ $thumb = .RelPermalink }}{{ else }}{{ $thumb = (.Resize "960x webp q72").RelPermalink }}{{ end -}}
+{{- end -}}
+{{- $mins := or $p.Params.read_time $p.ReadingTime -}}
+<a class="wr-card{{ if .big }} is-big{{ end }}" href="{{ $href }}"
+   data-search="{{ lower (printf "%s %s %s %s" $p.Title (or $p.Params.subtitle "") (or $p.Params.excerpt "") (or .topic "")) }}">
+  <div class="wr-thumb">
+    {{ with $thumb }}<img src="{{ . }}" alt="" loading="lazy" decoding="async">{{ end }}
+  </div>
+  <div class="wr-body">
+    <div class="wr-meta">
+      {{ with .topic }}<span class="wr-topic">{{ . }}</span>{{ end }}
+      <span>{{ $p.Date.Format "Jan 2006" }}</span><span>{{ $mins }} min read</span>
+    </div>
+    <h3 class="wr-title">{{ $p.Title }}</h3>
+    {{ with $p.Params.subtitle }}<p class="wr-sub">{{ . }}</p>{{ end }}
+    {{ if .big }}{{ with $p.Params.excerpt }}<p class="wr-excerpt">{{ . }}</p>{{ end }}<span class="wr-read">Read the post <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>{{ end }}
+  </div>
+</a>

@@ -1,620 +1,189 @@
-{{/*
-  layouts/blog/list.html
-  ──────────────────────────────────────────────────────────────
-  Hub page — shows sub-sections as cards.
-  Hero banner matches list-series.html style.
-  ──────────────────────────────────────────────────────────────
-*/}}
 {{ define "main" }}
+{{- $here := . -}}
+{{- $isRoot := eq .RelPermalink "/blog/" -}}
+{{- $parent := .Parent -}}
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+{{- /* Topics = leaf sections under this page (AI Notebook's subsections are flattened in),
+       or this page itself when it is a leaf. Biggest topic first. */ -}}
+{{- $topics := slice -}}
+{{- range .Sections -}}
+  {{- if .Sections }}{{ range .Sections }}{{ $topics = $topics | append (dict "p" . "n" (len .RegularPages)) }}{{ end -}}
+  {{- else }}{{ $topics = $topics | append (dict "p" . "n" (len .RegularPages)) }}{{ end -}}
+{{- end -}}
+{{- $leaf := not $topics -}}
+{{- if $leaf }}{{ $topics = slice (dict "p" . "n" (len .RegularPages)) }}{{ end -}}
+{{- $topics = sort $topics "n" "desc" -}}
+{{- $all := .RegularPagesRecursive.ByDate.Reverse -}}
+{{- $latest := index $all 0 -}}
 
 <style>
-  html, body, body.water-theme {
-    background: var(--bs-paper) !important;
-  }
+/* featured (latest) post */
+.wr-feature { padding: .4rem 0 3rem; }
+.wr-card.is-big { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2.4rem; align-items: center; }
+.wr-card.is-big .wr-thumb { margin: 0; }
+body .sk .wr-card.is-big .wr-title { font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.03em; line-height: 1.15; }
+body .sk .wr-excerpt { margin: .9rem 0 0; font-size: .95rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.wr-read { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.2rem; font-size: 14px; font-weight: 600; color: var(--accent); }
+.wr-read i { font-size: 12px; transition: transform .2s; }
+.wr-card:hover .wr-read i { transform: translateX(3px); }
 
-  body, .grid-container, .grid-container.single, .page-main {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-  }
+/* note under the bar (AI Notebook disclosure) */
+body .sk .wr-note { margin: 1.6rem 0 0; font-size: 13.5px; color: var(--muted); max-width: 52em; text-align: left; }
+.wr-note b { color: var(--ink); font-weight: 600; }
 
-  .grid-container, .grid-container.single { display: block !important; }
-  .page-main { padding: 0 !important; }
+/* topic sections */
+.wr-topic-sec { padding: 3rem 0 .4rem; }
+.wr-topic-sec[hidden] { display: none; }
+.wr-topic-head { display: flex; align-items: baseline; gap: .8rem; margin-bottom: 1.5rem; }
+body .sk .wr-topic-head h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
+.wr-topic-head h2 a:hover { color: var(--accent); }
+.wr-topic-head .wr-n { font-size: 13px; color: var(--muted); }
+.wr-topic-head .wr-all { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.wr-topic-head .wr-all:hover { text-decoration: underline; }
 
-  .post-meta, .post-footer, .article-content > dl, .see-also { display: none !important; }
+/* cards */
+.wr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem 1.8rem; }
+.wr-card { display: block; min-width: 0; }
+.wr-card[hidden] { display: none; }
+.wr-thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0d1017;
+  border: 1px solid var(--rule);
+  margin-bottom: 1rem;
+  transition: border-color .2s, box-shadow .25s, transform .25s;
+}
+.wr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.wr-card:hover .wr-thumb { border-color: var(--accent); box-shadow: 0 14px 34px -20px rgba(29,28,26,.45); }
+.wr-card:hover .wr-thumb img { transform: scale(1.035); }
+.wr-meta { display: flex; flex-wrap: wrap; gap: .2rem .9rem; font-size: 12.5px; color: var(--muted); }
+.wr-topic { color: var(--accent); font-weight: 600; }
+body .sk .wr-title { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; margin: .4rem 0 0; transition: color .15s; }
+.wr-card:hover .wr-title { color: var(--accent); }
+body .sk .wr-sub { margin: .35rem 0 0; font-size: .9rem; line-height: 1.55; color: var(--muted); text-align: left; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-  :root {
-    --bs-paper: #faf7f2;
-    --bs-cream: #f1ebe0;
-    --bs-ink: #1a1311;
-    --bs-ink-soft: #5b4f47;
-    --bs-ink-muted: #8d8076;
-    --bs-rule: rgba(26, 19, 17, 0.10);
-    --bs-rule-strong: rgba(26, 19, 17, 0.22);
-    --bs-accent: #b8421e;
-    --bs-accent-deep: #8c2d12;
-    --bs-card: #ffffff;
-    --bs-hero-ink: #f8f1e8;
-    --bs-overlay-from: rgba(15, 11, 9, 0.86);
-    --bs-overlay-mid: rgba(15, 11, 9, 0.50);
-    --bs-overlay-to: rgba(15, 11, 9, 0.08);
-    --bs-card-shadow: 0 1px 2px rgba(26, 19, 17, 0.05), 0 14px 36px rgba(26, 19, 17, 0.08);
-    --bs-card-shadow-hover: 0 2px 4px rgba(26, 19, 17, 0.07), 0 24px 56px rgba(26, 19, 17, 0.12);
-    --bs-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --bs-serif: 'Fraunces', Georgia, serif;
-    --bs-sans: 'DM Sans', system-ui, sans-serif;
-    --bs-mono: 'JetBrains Mono', ui-monospace, monospace;
-  }
+.wr-empty { padding: 4rem 0; text-align: center; color: var(--muted); }
+.wr-empty button { color: var(--accent); background: none; border: 0; font: inherit; cursor: pointer; text-decoration: underline; }
 
-  body.dark-mode {
-    --bs-paper: #100c0a;
-    --bs-cream: #1d1714;
-    --bs-ink: #f3eadf;
-    --bs-ink-soft: #b8ada1;
-    --bs-ink-muted: #7d7167;
-    --bs-rule: rgba(243, 234, 223, 0.12);
-    --bs-rule-strong: rgba(243, 234, 223, 0.24);
-    --bs-accent: #e8855a;
-    --bs-accent-deep: #f0a484;
-    --bs-card: #1a1411;
-    --bs-card-shadow: 0 1px 2px rgba(0,0,0,0.45), 0 14px 36px rgba(0,0,0,0.55);
-    --bs-card-shadow-hover: 0 2px 4px rgba(0,0,0,0.50), 0 24px 56px rgba(0,0,0,0.65);
-  }
+/* search morph (same motion as Publications) */
+::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.22,1,.36,1); }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(*):only-child { animation: wrOut .22s ease both; }
+::view-transition-new(*):only-child { animation: wrIn .34s cubic-bezier(.22,1,.36,1) both; }
+@keyframes wrOut { to { opacity: 0; transform: scale(.94); } }
+@keyframes wrIn { from { opacity: 0; transform: translateY(10px) scale(.97); } }
 
-  .bs-stage {
-    background: var(--bs-paper);
-    color: var(--bs-ink);
-    font-family: var(--bs-sans);
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
-    overflow: hidden;
-  }
-
-  /* ───── HERO ───── */
-  .bs-hero {
-    position: relative;
-    min-height: clamp(440px, 78vh, 720px);
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-    color: var(--bs-hero-ink);
-  }
-
-  .bs-hero__bg {
-    position: absolute;
-    inset: 0;
-    background: #100c0a;
-    overflow: hidden;
-  }
-
-  .hero-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.10);
-    filter: saturate(0.92) contrast(0.96);
-    animation: bsZoom 18s var(--bs-ease) forwards;
-  }
-
-  /* Show the right tree variant for each mode */
-  .hero-img--light { display: none; }
-  body:not(.dark-mode) .hero-img--dark  { display: none; }
-  body:not(.dark-mode) .hero-img--light { display: block; }
-
-  @keyframes bsZoom { to { transform: scale(1.0); } }
-
-  .bs-hero__veil {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 70% 60% at 25% 90%, var(--bs-overlay-from) 0%, transparent 62%),
-      linear-gradient(to top, var(--bs-overlay-from) 0%, var(--bs-overlay-mid) 48%, var(--bs-overlay-to) 100%);
-  }
-
-  .bs-hero__grain {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.022) 1px, transparent 0);
-    background-size: 4px 4px;
-    pointer-events: none;
-    mix-blend-mode: overlay;
-    opacity: 0.55;
-  }
-
-  .bs-hero__inner {
-    position: relative;
-    z-index: 1;
-    width: min(1200px, 100% - 4rem);
-    margin: 0 auto;
-    padding: 7rem 0 4.4rem;
-  }
-
-  .bs-hero__back {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    color: rgba(248, 241, 232, 0.60);
-    font-family: var(--bs-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    text-decoration: none;
-    margin-bottom: 2.6rem;
-    transition: color 220ms var(--bs-ease), gap 220ms var(--bs-ease);
-  }
-
-  .bs-hero__back svg { width: 14px; height: 14px; opacity: 0.75; }
-  .bs-hero__back:hover { color: var(--bs-hero-ink); text-decoration: none; gap: 13px; }
-
-  .bs-hero__kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 1.6rem;
-  }
-
-  .bs-hero__kicker-line {
-    width: 36px;
-    height: 1px;
-    background: var(--bs-accent);
-  }
-
-  .bs-hero__kicker-text {
-    font-family: var(--bs-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--bs-accent);
-  }
-
-  .bs-hero__title {
-    font-family: var(--bs-serif);
-    font-size: clamp(2.8rem, 7.2vw, 6.2rem);
-    font-weight: 800;
-    font-optical-sizing: auto;
-    line-height: 0.96;
-    letter-spacing: -0.035em;
-    color: #ffffff;
-    margin: 0 0 1.4rem;
-    text-shadow: 0 4px 32px rgba(0,0,0,0.30);
-  }
-
-  .bs-hero__lede {
-    font-family: var(--bs-serif);
-    font-size: clamp(1.05rem, 1.6vw, 1.32rem);
-    font-style: italic;
-    font-weight: 400;
-    line-height: 1.55;
-    color: rgba(248, 241, 232, 0.85);
-    max-width: 640px;
-    margin: 0 0 3.2rem;
-  }
-
-  .bs-hero__stats {
-    display: flex;
-    align-items: stretch;
-    border-top: 1px solid rgba(248, 241, 232, 0.18);
-    border-bottom: 1px solid rgba(248, 241, 232, 0.18);
-    padding: 1.1rem 0;
-    max-width: 760px;
-  }
-
-  .bs-stat {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 0 1.6rem;
-    border-right: 1px solid rgba(248, 241, 232, 0.13);
-    min-width: 0;
-  }
-
-  .bs-stat:first-child { padding-left: 0; }
-  .bs-stat:last-child { border-right: 0; padding-right: 0; }
-
-  .bs-stat__num {
-    font-family: var(--bs-serif);
-    font-size: 2.1rem;
-    font-weight: 600;
-    line-height: 1;
-    color: #ffffff;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .bs-stat__lbl {
-    font-family: var(--bs-mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(248, 241, 232, 0.52);
-  }
-
-  .bs-hero__scroll {
-    position: absolute;
-    bottom: 1.4rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    z-index: 2;
-    color: rgba(248, 241, 232, 0.45);
-    font-family: var(--bs-mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.20em;
-    text-transform: uppercase;
-  }
-
-  .bs-hero__scroll svg {
-    width: 12px;
-    height: 14px;
-    animation: bsBounce 2.4s ease-in-out infinite;
-  }
-
-  @keyframes bsBounce {
-    0%, 100% { transform: translateY(0); opacity: 0.45; }
-    50% { transform: translateY(4px); opacity: 0.80; }
-  }
-
-  /* ───── Card grid ───── */
-  .bs-grid-section {
-    width: min(1200px, 100% - 4rem);
-    margin: 0 auto;
-    padding: 5rem 0 6rem;
-  }
-
-  .bs-grid-section__head {
-    display: flex;
-    align-items: baseline;
-    gap: 1.4rem;
-    margin-bottom: 3rem;
-  }
-
-  .bs-grid-section__tag {
-    font-family: var(--bs-mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--bs-accent);
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-
-  .bs-grid-section__tag::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--bs-accent);
-  }
-
-  .bs-grid-section__rule {
-    flex: 1;
-    height: 1px;
-    background: var(--bs-rule);
-  }
-
-  .series-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.75rem;
-  }
-
-  .series-card {
-    border-radius: 14px;
-    overflow: hidden;
-    background: var(--bs-card);
-    border: 1.5px solid var(--bs-rule);
-    box-shadow: var(--bs-card-shadow);
-    transition: transform 280ms var(--bs-ease), box-shadow 280ms var(--bs-ease), border-color 280ms var(--bs-ease);
-    color: inherit;
-    text-decoration: none;
-    display: block;
-  }
-
-  .series-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--bs-card-shadow-hover);
-    border-color: var(--bs-accent);
-    text-decoration: none;
-  }
-
-  .series-card__thumb {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    background: var(--bs-cream);
-  }
-
-  .series-card__thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 500ms var(--bs-ease);
-  }
-
-  .series-card:hover .series-card__thumb img {
-    transform: scale(1.05);
-  }
-
-  .series-card__thumb-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    font-size: 3rem;
-    font-weight: 800;
-    color: rgba(255,255,255,0.6);
-    font-family: var(--bs-serif);
-  }
-
-  .series-card__body {
-    padding: 1.3rem 1.5rem 1.5rem;
-  }
-
-  .series-card__title {
-    font-family: var(--bs-serif);
-    font-size: 1.35rem;
-    font-weight: 700;
-    font-optical-sizing: auto;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-    margin: 0 0 0.55rem;
-    color: var(--bs-ink);
-    transition: color 220ms var(--bs-ease);
-  }
-
-  .series-card:hover .series-card__title { color: var(--bs-accent); }
-
-  .series-card__desc {
-    font-family: var(--bs-sans);
-    font-size: 0.88rem;
-    color: var(--bs-ink-soft);
-    line-height: 1.65;
-    margin: 0 0 0.9rem;
-  }
-
-  .series-card__meta {
-    font-family: var(--bs-mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--bs-ink-muted);
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .series-card__tag {
-    background: var(--bs-cream);
-    color: var(--bs-ink-soft);
-    border-radius: 20px;
-    padding: 2px 9px;
-    font-size: 9px;
-    font-weight: 600;
-  }
-
-  /* ───── Reveal ───── */
-  .bs-reveal {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 720ms var(--bs-ease), transform 720ms var(--bs-ease);
-  }
-
-  .bs-reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ───── Responsive ───── */
-  @media (max-width: 980px) {
-    .bs-hero__inner { padding: 5.5rem 0 3.6rem; }
-    .bs-hero__stats { max-width: 100%; flex-wrap: wrap; }
-    .bs-stat { padding: 0 1.1rem; }
-    .bs-stat__num { font-size: 1.65rem; }
-    .bs-grid-section { width: min(100% - 2.5rem, 920px); padding: 4rem 0 5rem; }
-    .series-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-  }
-
-  @media (max-width: 620px) {
-    .bs-hero { min-height: 380px; }
-    .bs-hero__inner { padding: 4rem 0 2.6rem; }
-    .bs-hero__title { font-size: 2.6rem; }
-    .bs-hero__lede { font-size: 0.98rem; }
-    .bs-hero__stats { padding: 0.9rem 0; gap: 0; }
-    .bs-stat {
-      flex: 1 1 50%;
-      border-right: 0;
-      padding: 0.5rem 0;
-    }
-    .bs-stat:nth-child(odd) { border-right: 1px solid rgba(248, 241, 232, 0.13); padding-right: 0.9rem; }
-    .bs-stat:nth-child(even) { padding-left: 0.9rem; }
-    .bs-stat__num { font-size: 1.4rem; }
-    .bs-grid-section { width: calc(100% - 1.8rem); padding: 3rem 0 4rem; }
-    .series-grid { grid-template-columns: 1fr; gap: 1.25rem; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-img { animation: none; transform: none; }
-    .bs-hero__scroll svg { animation: none; }
-    .bs-reveal { opacity: 1; transform: none; transition: none; }
-  }
+@media (max-width: 980px) {
+  .wr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wr-card.is-big { grid-template-columns: 1fr; gap: 0; }
+  .wr-card.is-big .wr-thumb { margin-bottom: 1.1rem; }
+}
+@media (max-width: 560px) {
+  .wr-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .wr-topic-head { flex-wrap: wrap; row-gap: .2rem; }
+  .wr-topic-head .wr-all { display: none; }
+}
 </style>
 
-<div class="bs-stage">
+<div class="sk-head" style="border-bottom:0;padding-bottom:2.4rem">
+  {{ if and $parent (not $isRoot) (ne $parent.Kind "home") }}<a class="sk-crumb" href="{{ $parent.RelPermalink }}">&larr; {{ if eq $parent.RelPermalink "/blog/" }}Writing{{ else }}{{ $parent.Title }}{{ end }}</a>{{ end }}
+  <h1 class="sk-title">{{ if $isRoot }}Writing{{ else }}{{ .Title }}{{ end }}</h1>
+  {{ with .Description }}<p class="sk-lede">{{ . }}</p>{{ end }}
+</div><!-- /sk-head -->
 
-  {{/* ────────── HERO ────────── */}}
-  {{ $bgDark  := "" }}
-  {{ $bgLight := "" }}
-  {{ range .Resources.ByType "image" }}
-    {{ if eq .Name "featured-light.svg" }}{{ $bgLight = .RelPermalink }}
-    {{ else if findRE "^featured" .Name }}{{ $bgDark  = .RelPermalink }}
-    {{ end }}
-  {{ end }}
+{{ if and (not $leaf) $latest }}
+<section class="wr-feature" aria-label="Latest post">
+  {{- $lt := "" -}}{{- range $topics }}{{ if in .p.RegularPages $latest }}{{ $lt = .p.Title }}{{ end }}{{ end -}}
+  {{ partial "sk-post-card.html" (dict "page" $latest "topic" (printf "Latest · %s" $lt) "big" true) }}
+</section>
+{{ end }}
 
-  <header class="bs-hero">
-    <div class="bs-hero__bg">
-      {{ if $bgDark  }}<img class="hero-img hero-img--dark"  src="{{ $bgDark }}"  alt="" aria-hidden="true" loading="eager"/>{{ end }}
-      {{ if $bgLight }}<img class="hero-img hero-img--light" src="{{ $bgLight }}" alt="" aria-hidden="true" loading="eager"/>{{ end }}
-    </div>
-    <div class="bs-hero__veil"></div>
-    <div class="bs-hero__grain"></div>
-
-    <div class="bs-hero__inner">
-      <a href="/blog/" class="bs-hero__back">
-        <svg viewBox="0 0 16 16" fill="none">
-          <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        All Series
-      </a>
-
-      <div class="bs-hero__kicker">
-        <span class="bs-hero__kicker-line"></span>
-        <span class="bs-hero__kicker-text">The Notebook</span>
-      </div>
-
-      <h1 class="bs-hero__title">{{ .Title }}</h1>
-
-      {{ with .Description }}
-        <p class="bs-hero__lede">{{ . }}</p>
-      {{ end }}
-
-      <div class="bs-hero__stats">
-        {{ $totalPosts := 0 }}
-        {{ range .Sections }}
-          {{ $totalPosts = add $totalPosts (len .RegularPages) }}
-          {{ range .Sections }}{{ $totalPosts = add $totalPosts (len .RegularPages) }}{{ end }}
-        {{ end }}
-        <div class="bs-stat">
-          <span class="bs-stat__num">{{ len .Sections }}</span>
-          <span class="bs-stat__lbl">{{ if eq (len .Sections) 1 }}Topic{{ else }}Topics{{ end }}</span>
-        </div>
-        <div class="bs-stat">
-          <span class="bs-stat__num">{{ $totalPosts }}</span>
-          <span class="bs-stat__lbl">{{ if eq $totalPosts 1 }}Post{{ else }}Posts{{ end }}</span>
-        </div>
-        {{ $totalRead := 0 }}
-        {{ range .Sections }}
-          {{ range .RegularPages }}{{ $totalRead = add $totalRead (or .Params.read_time .ReadingTime) }}{{ end }}
-          {{ range .Sections }}{{ range .RegularPages }}{{ $totalRead = add $totalRead (or .Params.read_time .ReadingTime) }}{{ end }}{{ end }}
-        {{ end }}
-        {{ if $totalRead }}
-        <div class="bs-stat">
-          <span class="bs-stat__num">~{{ $totalRead }}m</span>
-          <span class="bs-stat__lbl">Total Read</span>
-        </div>
-        {{ end }}
-      </div>
-    </div>
-
-    <div class="bs-hero__scroll" aria-hidden="true">
-      <span>Explore</span>
-      <svg viewBox="0 0 12 14" fill="none">
-        <path d="M6 1V13M1 8L6 13L11 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
-  </header>
-
-  {{/* ────────── CARD GRID ────────── */}}
-  {{ if .Sections }}
-  <div class="bs-grid-section">
-    <div class="bs-grid-section__head bs-reveal">
-      <span class="bs-grid-section__tag">Topics</span>
-      <span class="bs-grid-section__rule"></span>
-    </div>
-    <div class="series-grid">
-      {{ range $i, $sec := .Sections }}
-      {{ $img := "" }}
-      {{ range $sec.Resources.ByType "image" }}
-        {{ if findRE "^featured" .Name }}{{ $img = .RelPermalink }}{{ end }}
-      {{ end }}
-      {{ if not $img }}
-        {{ range $sec.Resources.ByType "image" }}
-          {{ if findRE "featured" .Name }}{{ $img = .RelPermalink }}{{ end }}
-        {{ end }}
-      {{ end }}
-      {{ if not $img }}
-        {{ range $sec.Resources.ByType "image" }}
-          {{ if not $img }}{{ $img = .RelPermalink }}{{ end }}
-        {{ end }}
-      {{ end }}
-      <a href="{{ $sec.RelPermalink }}" class="series-card bs-reveal" style="transition-delay: {{ mul $i 100 }}ms">
-        <div class="series-card__thumb">
-          {{ if $img }}
-            <img src="{{ $img }}" alt="{{ $sec.Title }}" loading="lazy"/>
-          {{ else }}
-            <div class="series-card__thumb-placeholder">
-              <span>{{ substr $sec.Title 0 1 }}</span>
-            </div>
-          {{ end }}
-        </div>
-        <div class="series-card__body">
-          <h2 class="series-card__title">{{ $sec.Title }}</h2>
-          {{ with $sec.Description }}
-            <p class="series-card__desc">{{ . | truncate 110 }}</p>
-          {{ end }}
-          <div class="series-card__meta">
-            {{ $secPosts := len $sec.RegularPages }}{{ range $sec.Sections }}{{ $secPosts = add $secPosts (len .RegularPages) }}{{ end }}{{ $secPosts }} post{{ if ne $secPosts 1 }}s{{ end }}
-            {{ with index $sec.Params "categories" }}
-              &nbsp;·&nbsp;
-              {{ range first 2 . }}
-                <span class="series-card__tag">{{ . }}</span>
-              {{ end }}
-            {{ end }}
-          </div>
-        </div>
-      </a>
-      {{ end }}
-    </div>
+<div class="sk-bar">
+  <div class="sk-bar-row">
+    <label class="sk-search">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" id="wr-q" placeholder="Search posts" autocomplete="off" spellcheck="false" aria-label="Search posts">
+    </label>
   </div>
-  {{ else }}
-  <div class="bs-grid-section">
-    <p style="font-family: var(--bs-serif); font-style: italic; color: var(--bs-ink-muted); text-align: center; padding: 4rem 0; font-size: 1.1rem;">No topics found.</p>
+  {{ if gt (len $topics) 1 }}
+  <div class="sk-bar-row">
+    <div class="sk-chips" role="group" aria-label="Filter by topic">
+      <button class="sk-chip" type="button" data-topic="" aria-pressed="true">All</button>
+      {{ range $topics }}<button class="sk-chip" type="button" data-topic="{{ .p.Title | urlize }}" aria-pressed="false">{{ .p.Title }} <span style="opacity:.55">{{ .n }}</span></button>{{ end }}
+    </div>
+    <span class="sk-count" id="wr-count" aria-live="polite"></span>
   </div>
   {{ end }}
-
 </div>
+
+{{ if $isRoot }}{{ with site.GetPage "/blog/ai_blogs" }}{{ with .Description }}
+<p class="wr-note"><b>About the AI Notebook.</b> {{ . }}</p>
+{{ end }}{{ end }}{{ end }}
+
+{{ range $i, $t := $topics }}
+<section class="wr-topic-sec" data-topic="{{ $t.p.Title | urlize }}">
+  {{ if not $leaf }}
+  <div class="wr-topic-head" style="view-transition-name: wr-topic-{{ $i }}">
+    <h2><a href="{{ $t.p.RelPermalink }}">{{ $t.p.Title }}</a></h2>
+    <span class="wr-n">{{ $t.n }} post{{ if ne $t.n 1 }}s{{ end }}</span>
+    <a class="wr-all" href="{{ $t.p.RelPermalink }}">Open topic &rarr;</a>
+  </div>
+  {{ end }}
+  <div class="wr-grid">
+    {{ range $t.p.RegularPages.ByDate.Reverse }}
+    {{ partial "sk-post-card.html" (dict "page" . "topic" "") }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+<p class="wr-empty" id="wr-empty" hidden>No posts match that search. <button type="button" id="wr-reset">Clear filters</button></p>
 
 <script>
 (function () {
-  if (!('IntersectionObserver' in window)) {
-    document.querySelectorAll('.bs-reveal').forEach(function (el) { el.classList.add('is-visible'); });
-    return;
+  var q = document.getElementById('wr-q');
+  var chips = document.querySelectorAll('[data-topic].sk-chip');
+  var secs = document.querySelectorAll('.wr-topic-sec');
+  var cards = document.querySelectorAll('.wr-topic-sec .wr-card');
+  var count = document.getElementById('wr-count');
+  var empty = document.getElementById('wr-empty');
+  var topic = '', lastKey = '';
+  var canMorph = !!document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cards.forEach(function (c, i) { c.style.viewTransitionName = 'wr-card-' + i; });
+  var plural = function (n) { return n + (n === 1 ? ' post' : ' posts'); };
+
+  function match(c) {
+    var terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    var sec = c.closest('.wr-topic-sec');
+    return terms.every(function (t) { return c.dataset.search.indexOf(t) > -1; }) && (!topic || sec.dataset.topic === topic);
   }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.10, rootMargin: '0px 0px -5% 0px' });
-  document.querySelectorAll('.bs-reveal').forEach(function (el) { io.observe(el); });
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (c) { var ok = match(c); c.hidden = !ok; if (ok) shown++; });
+    secs.forEach(function (s) { s.hidden = !s.querySelector('.wr-card:not([hidden])'); });
+    if (count) count.textContent = (q.value.trim() || topic) ? plural(shown) + ' of ' + cards.length : plural(cards.length);
+    empty.hidden = shown > 0;
+  }
+  function key() { return Array.prototype.map.call(cards, function (c) { return match(c) ? 1 : 0; }).join(''); }
+  function run() {
+    var k = key();
+    if (canMorph && k !== lastKey) { document.startViewTransition(apply); setTimeout(apply, 250); } else apply();
+    lastKey = k;
+  }
+  function setTopic(t) {
+    topic = t;
+    chips.forEach(function (o) { o.setAttribute('aria-pressed', o.dataset.topic === t ? 'true' : 'false'); });
+    run();
+  }
+  q.addEventListener('input', run);
+  chips.forEach(function (b) { b.addEventListener('click', function () { setTopic(b.dataset.topic); }); });
+  document.getElementById('wr-reset').addEventListener('click', function () { q.value = ''; setTopic(''); q.focus(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    if (e.key === 'Escape' && document.activeElement === q && q.value) { q.value = ''; run(); }
+  });
+  lastKey = key();
+  apply();
 })();
 </script>
-
 {{ end }}

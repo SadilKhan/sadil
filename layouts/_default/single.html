@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="sk-head">
+  <h1 class="sk-title">{{ .Title }}</h1>
+  {{ with .Description }}<p class="sk-lede">{{ . }}</p>{{ end }}
+</div><!-- /sk-head -->
+<article class="sk-prose" style="margin:3rem auto 0">{{ .Content }}</article>
+{{ end }}

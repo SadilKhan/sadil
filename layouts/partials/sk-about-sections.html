@@ -1,0 +1,84 @@
+{{/* Home page body below the intro: research, students, teaching, reviewing. Context: the /about page. */}}
+{{- $service := .Params.service -}}
+
+{{ with .Content }}
+<section class="sk-sec">
+  <h2 class="sk-label">Background</h2>
+  <div class="sk-prose">{{ . }}</div>
+</section>
+{{ end }}
+
+{{ with .Params.research }}
+<section class="sk-sec">
+  <h2 class="sk-label">Research</h2>
+  <div class="hm-areas">
+    {{ range $i, $a := . }}
+    <article class="hm-area">
+      <div class="hm-area-head">
+        <span class="hm-area-icon" aria-hidden="true"><i class="fa-solid {{ $a.icon | default "fa-flask" }}"></i></span>
+        <h3 class="hm-area-title">{{ $a.title }}</h3>
+      </div>
+      <ul class="hm-papers">
+        {{ range $a.publications }}
+        <li>
+          <a href="{{ .url }}" target="_blank" rel="noopener">
+            <span class="hm-paper-name">{{ .title }}</span>
+            {{ with .venue }}<span class="hm-paper-venue{{ if or (in . "Spotlight") (in . "Highlight") }} is-accent{{ end }}">{{ replace (replace . " Spotlight" " · Spotlight") " Highlight" " · Highlight" }}</span>{{ end }}
+          </a>
+        </li>
+        {{ end }}
+      </ul>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ with $service.students }}
+<section class="sk-sec">
+  <h2 class="sk-label">Students</h2>
+  <div>
+    <p class="hm-sec-note">Master&rsquo;s theses I&rsquo;ve supervised.</p>
+    <ul class="hm-people">
+      {{ range . }}
+      {{- $parts := split .detail " · " -}}
+      {{- $years := "" -}}{{- $where := slice -}}
+      {{- range $parts }}
+        {{- if findRE `^\d{4}` . }}{{ $years = . }}{{ else if ne . "Master Thesis" }}{{ $where = $where | append . }}{{ end -}}
+      {{- end -}}
+      {{- if hasSuffix $years "-" }}{{ $years = printf "%s – now" (strings.TrimSuffix "-" $years) }}{{ else }}{{ $years = replace $years "-" " – " }}{{ end -}}
+      <li>
+        <div class="hm-person-name">{{ .name }}</div>
+        <div class="hm-person-where">{{ delimit $where " · " }}</div>
+        <div class="hm-person-years">{{ $years }}</div>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
+
+{{ with $service.teaching }}
+<section class="sk-sec">
+  <h2 class="sk-label">Teaching</h2>
+  <ul class="hm-people">
+    {{ range . }}
+    <li>
+      <div class="hm-person-name">{{ .title }}</div>
+      <div class="hm-person-where">{{ .detail }}</div>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+
+{{ with $service.reviewers }}
+<section class="sk-sec">
+  <h2 class="sk-label">Reviewing</h2>
+  <div>
+    <ul class="hm-venues">
+      {{ range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}

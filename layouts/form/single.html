@@ -1,0 +1,235 @@
+{{ define "main" }}
+{{- $action := printf "https://formspree.io/f/%s" .Params.formspree_form_id -}}
+<style>
+.ct-wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3.5rem; padding: 3rem 0 1rem; align-items: start; }
+
+/* form card */
+.ct-card { border: 1px solid var(--rule); border-radius: 22px; padding: 2rem 2rem 1.8rem; background: var(--paper2); position: relative; }
+.ct-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+body .sk .ct-card .sk-field input, body .sk .ct-card .sk-field textarea { background: var(--paper) !important; margin: 0; }
+.sk-field .ct-hint { display: flex; justify-content: space-between; margin-top: .4rem; font-size: 12px; font-weight: 400; color: var(--muted); }
+.sk-field.is-bad input, .sk-field.is-bad textarea { border-color: #c2410c; }
+.sk-field .ct-err { display: none; margin-top: .35rem; font-size: 12.5px; font-weight: 500; color: #c2410c; }
+.sk-field.is-bad .ct-err { display: block; }
+body.dark-mode .sk-field.is-bad input, body.dark-mode .sk-field.is-bad textarea { border-color: #f08a5d; }
+body.dark-mode .sk-field .ct-err { color: #f08a5d; }
+
+.ct-topic { border: 0; padding: 0; margin: 0 0 1.2rem; }
+body .sk .ct-topic legend { position: static !important; clip: auto !important; width: auto; height: auto; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: .5rem; padding: 0; }
+.ct-topic .sk-chips { gap: .45rem; }
+.ct-topic input { position: absolute; opacity: 0; pointer-events: none; }
+.ct-topic label { margin: 0; }
+.ct-topic input:checked + .sk-chip { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.ct-topic input:focus-visible + .sk-chip { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.ct-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: .4rem; }
+.ct-note { font-size: 12.5px; color: var(--muted); }
+/* send: the page's one primary action */
+body .sk form .ct-send {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: .7rem;
+  height: 52px; min-width: 190px; padding: 0 1.6rem 0 1.8rem;
+  border: 0; border-radius: 999px;
+  background: var(--accent); color: #fff;
+  font: 700 15px var(--sans); letter-spacing: -0.005em !important; text-transform: none !important; margin: 0 !important;
+  cursor: pointer; overflow: hidden;
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--accent) 80%, transparent), inset 0 1px 0 rgba(255,255,255,.18);
+  transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s, filter .2s;
+}
+body .sk form .ct-send:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 16px 30px -14px color-mix(in srgb, var(--accent) 90%, transparent), inset 0 1px 0 rgba(255,255,255,.18); }
+body .sk form .ct-send:active { transform: translateY(0) scale(.97); }
+body .sk form .ct-send:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.ct-plane { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.18); font-size: 13px; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+body .sk form .ct-send:hover .ct-plane { transform: translate(2px, -2px) rotate(-8deg); }
+body .sk form .ct-send[disabled] { cursor: progress; }
+body .sk form .ct-send.is-busy .ct-plane i { animation: ctFly .9s cubic-bezier(.5,0,.75,0) infinite; }
+@keyframes ctFly {
+  0%   { transform: translate(0, 0); opacity: 1; }
+  55%  { transform: translate(16px, -16px); opacity: 0; }
+  56%  { transform: translate(-16px, 16px); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .ct-send.is-busy .ct-plane i { animation: none; } }
+@media (max-width: 560px) { body .sk form .ct-send { width: 100%; } .ct-foot { flex-direction: column-reverse; align-items: stretch; text-align: center; } }
+
+.ct-status { margin-top: 1rem; font-size: 14px; border-radius: 12px; padding: .8rem 1rem; display: none; }
+.ct-status.is-error { display: block; background: color-mix(in srgb, #c2410c 10%, transparent); color: #9a3412; }
+body.dark-mode .ct-status.is-error { color: #f6b08a; }
+
+/* success state replaces the form */
+.ct-done { display: none; text-align: center; padding: 2.4rem 1rem; }
+.ct-card.is-done form { display: none; }
+.ct-card.is-done .ct-done { display: block; animation: ctIn .45s cubic-bezier(.22,1,.36,1); }
+.ct-done-mark { width: 56px; height: 56px; margin: 0 auto 1.1rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 22px; }
+body .sk .ct-done h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+body .sk .ct-done p { margin: .5rem auto 1.4rem; max-width: 26em; color: var(--muted); text-align: center; }
+@keyframes ctIn { from { opacity: 0; transform: translateY(10px); } }
+
+/* elsewhere */
+.ct-aside h2 { margin: .2rem 0 1rem; }
+body .sk .ct-aside h2 { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ct-links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.ct-links li { border-bottom: 1px solid var(--rule); }
+.ct-links a { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: .9rem; padding: .9rem 0; }
+.ct-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--rule); color: var(--muted); font-size: 16px; transition: color .15s, border-color .15s; }
+.ct-name { font-weight: 600; font-size: .98rem; }
+.ct-handle { display: block; font-size: 12.5px; color: var(--muted); margin-top: .05rem; }
+.ct-go { color: var(--muted); font-size: 12px; transition: transform .2s, color .15s; }
+.ct-links a:hover .ct-ico, .ct-links a:hover .ct-go { color: var(--accent); border-color: var(--accent); }
+.ct-links a:hover .ct-go { transform: translate(2px, -2px); }
+.ct-links a:hover .ct-name { color: var(--accent); }
+
+@media (max-width: 900px) {
+  .ct-wrap { grid-template-columns: 1fr; gap: 2.6rem; }
+}
+@media (max-width: 560px) {
+  .ct-card { padding: 1.4rem 1.2rem; border-radius: 18px; }
+  .ct-row { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="sk-head" style="padding-bottom:2.4rem">
+  <h1 class="sk-title">Contact</h1>
+  <p class="sk-lede">{{ with .Description }}{{ . }}{{ end }}</p>
+</div><!-- /sk-head -->
+
+<div class="ct-wrap">
+  <div class="ct-card" id="ct-card">
+    <form id="ct-form" action="{{ $action }}" method="POST" novalidate>
+      <fieldset class="ct-topic">
+        <legend>What is it about?</legend>
+        <div class="sk-chips">
+          {{ range $i, $t := slice "Research collaboration" "Thesis or internship" "Something else" }}
+          <label><input type="radio" name="topic" value="{{ $t }}"{{ if eq $i 0 }} checked{{ end }}><span class="sk-chip">{{ $t }}</span></label>
+          {{ end }}
+        </div>
+      </fieldset>
+
+      <div class="ct-row">
+        <label class="sk-field" data-field="name">
+          <span>Name</span>
+          <input type="text" name="name" autocomplete="name" required>
+          <span class="ct-err">Please add your name.</span>
+        </label>
+        <label class="sk-field" data-field="email">
+          <span>Email</span>
+          <input type="email" name="_replyto" autocomplete="email" required>
+          <span class="ct-err">Please add an email address I can reply to.</span>
+        </label>
+      </div>
+      <label class="sk-field" data-field="message">
+        <span>Message</span>
+        <textarea name="message" required maxlength="4000" rows="7"></textarea>
+        <span class="ct-err">Please write a short message.</span>
+        <span class="ct-hint"><span></span><span id="ct-chars">0 / 4000</span></span>
+      </label>
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+      <div class="ct-foot">
+        <span class="ct-note">Sent securely through Formspree.</span>
+        <button class="ct-send" type="submit" id="ct-send">
+          <span class="ct-label">Send message</span>
+          <span class="ct-plane" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>
+        </button>
+      </div>
+      <div class="ct-status" id="ct-status" role="alert"></div>
+    </form>
+
+    <div class="ct-done" aria-live="polite">
+      <div class="ct-done-mark"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
+      <h2>Message sent</h2>
+      <p>Thanks for writing. Your message has been delivered.</p>
+      <button class="sk-btn" type="button" id="ct-again">Send another</button>
+    </div>
+  </div>
+
+  <aside class="ct-aside">
+    <h2>Find me elsewhere</h2>
+    <ul class="ct-links">
+      {{- range site.Params.social }}
+        {{- $i := "" }}{{ $n := "" }}{{ $url := .url -}}
+        {{- if eq .icon "github" }}{{ $i = "fa-brands fa-github" }}{{ $n = "GitHub" }}{{ end -}}
+        {{- if eq .icon "linkedin" }}{{ $i = "fa-brands fa-linkedin" }}{{ $n = "LinkedIn" }}{{ end -}}
+        {{- if eq .icon "google-scholar" }}{{ $i = "fa-brands fa-google-scholar" }}{{ $n = "Google Scholar" }}{{ end -}}
+        {{- if eq .icon "youtube" }}{{ $i = "fa-brands fa-youtube" }}{{ $n = "YouTube" }}{{ end -}}
+        {{- with $i }}
+        {{- $u := urls.Parse $url -}}
+        {{- $handle := strings.TrimSuffix "/" (strings.TrimPrefix "www." $u.Host) -}}
+        {{- $p := strings.TrimSuffix "/" $u.Path -}}
+        {{- if and $p (eq $n "GitHub") }}{{ $handle = printf "%s%s" $handle $p }}{{ end }}
+      <li>
+        <a href="{{ $url }}" target="_blank" rel="noopener">
+          <span class="ct-ico"><i class="{{ . }}" aria-hidden="true"></i></span>
+          <span><span class="ct-name">{{ $n }}</span><span class="ct-handle">{{ $handle }}</span></span>
+          <i class="fa-solid fa-arrow-up-right-from-square ct-go" aria-hidden="true"></i>
+        </a>
+      </li>
+        {{- end }}
+      {{- end }}
+      <li>
+        <a href="/cv/resume.pdf" target="_blank" rel="noopener">
+          <span class="ct-ico"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
+          <span><span class="ct-name">CV</span><span class="ct-handle">PDF</span></span>
+          <i class="fa-solid fa-arrow-down ct-go" aria-hidden="true"></i>
+        </a>
+      </li>
+    </ul>
+  </aside>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('ct-form'), card = document.getElementById('ct-card');
+  var send = document.getElementById('ct-send'), status = document.getElementById('ct-status');
+  var msg = form.querySelector('textarea'), chars = document.getElementById('ct-chars');
+  var max = msg.maxLength;
+
+  msg.addEventListener('input', function () { chars.textContent = msg.value.length + ' / ' + max; });
+
+  function check(field) {
+    var el = field.querySelector('input, textarea');
+    var ok = el.value.trim() !== '' && (el.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+    field.classList.toggle('is-bad', !ok);
+    return ok;
+  }
+  var fields = form.querySelectorAll('[data-field]');
+  fields.forEach(function (f) {
+    var el = f.querySelector('input, textarea');
+    el.addEventListener('blur', function () { if (el.value) check(f); });
+    el.addEventListener('input', function () { if (f.classList.contains('is-bad')) check(f); });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true, first = null;
+    fields.forEach(function (f) { if (!check(f)) { ok = false; first = first || f; } });
+    if (!ok) { first.querySelector('input, textarea').focus(); return; }
+
+    status.className = 'ct-status'; status.textContent = '';
+    send.disabled = true; send.classList.add('is-busy');
+    send.querySelector('.ct-label').textContent = 'Sending…';
+
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error((res.j.errors && res.j.errors.map(function (x) { return x.message; }).join(' ')) || 'The message could not be sent.');
+        form.reset(); chars.textContent = '0 / ' + max;
+        card.classList.add('is-done');
+      })
+      .catch(function (err) {
+        status.className = 'ct-status is-error';
+        status.textContent = err.message + ' Please try again in a moment.';
+      })
+      .then(function () {
+        send.disabled = false; send.classList.remove('is-busy');
+        send.querySelector('.ct-label').textContent = 'Send message';
+      });
+  });
+
+  document.getElementById('ct-again').addEventListener('click', function () {
+    card.classList.remove('is-done');
+    form.querySelector('input[name="name"]').focus();
+  });
+})();
+</script>
+{{ end }}

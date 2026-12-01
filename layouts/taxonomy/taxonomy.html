@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="sk-head">
+  <h1 class="sk-title">{{ .Title }}</h1>
+</div><!-- /sk-head -->
+<section class="sk-sec">
+  <h2 class="sk-label">{{ len .Data.Terms }} terms</h2>
+  <div class="sk-chips">
+    {{ range .Data.Terms.ByCount }}<a class="sk-chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} &middot; {{ .Count }}</a>{{ end }}
+  </div>
+</section>
+{{ end }}

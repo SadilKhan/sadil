@@ -1,0 +1,98 @@
+{{ define "main" }}
+{{- $toc := .TableOfContents -}}
+{{- $hasToc := gt (len (findRE "<li" $toc)) 2 -}}
+<style>
+/* facts strip */
+.pj-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.2rem 2rem;
+  margin-top: 2rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper2);
+}
+.pj-fact-k { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pj-fact-v { margin-top: .25rem; font-size: .95rem; font-weight: 600; }
+.pj-fact-v.is-tags { display: flex; flex-wrap: wrap; gap: .35rem; font-weight: 500; }
+.pj-fact-v.is-tags span { font-size: 12.5px; padding: .15rem .6rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper); }
+
+.pj-hero { margin: 2.4rem 0 0; }
+.pj-hero img { width: 100%; display: block; border-radius: var(--radius); border: 1px solid var(--rule); }
+.pj-hero figcaption { margin-top: .7rem; font-size: 13px; color: var(--muted); text-align: center; }
+
+/* article + sticky contents */
+.pj-body { display: grid; grid-template-columns: minmax(0, 44rem) 1fr; gap: 3.5rem; margin-top: 3rem; align-items: start; }
+.pj-body.no-toc { grid-template-columns: minmax(0, 44rem); justify-content: center; }
+.pj-toc { position: sticky; top: calc(var(--navh) + 1.5rem); font-size: 13.5px; border-left: 1px solid var(--rule); padding-left: 1.1rem; }
+.pj-toc-k { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .7rem; }
+.pj-toc ul { list-style: none; margin: 0; padding: 0; }
+.pj-toc li { margin: 0 0 .55rem; line-height: 1.4; }
+.pj-toc a { color: var(--muted); transition: color .15s; display: block; }
+.pj-toc a:hover { color: var(--ink); }
+.pj-toc a.is-active { color: var(--accent); font-weight: 600; }
+.pj-toc code { font-family: inherit; font-size: inherit; background: none; padding: 0; }
+
+@media (max-width: 1020px) {
+  .pj-body { grid-template-columns: minmax(0, 44rem); justify-content: center; }
+  .pj-toc { display: none; }
+}
+</style>
+
+<div class="sk-head">
+  <a class="sk-crumb" href="/projects/">&larr; Projects</a>
+  <h1 class="sk-title">{{ .Title }}</h1>
+  {{ with .Params.subtitle }}<p class="sk-lede">{{ . }}</p>{{ end }}
+  {{ with .Params.links }}
+  <div class="sk-head-actions">
+    {{ range $i, $l := . }}
+    <a class="sk-btn{{ if eq $i 0 }} is-solid{{ end }}" href="{{ $l.url }}" target="_blank" rel="noopener">
+      {{- if in $l.url "github.com" }}<i class="fa-brands fa-github" aria-hidden="true"></i> {{ else if hasSuffix (lower $l.url) ".pdf" }}<i class="fa-regular fa-file-pdf" aria-hidden="true"></i> {{ end }}{{ $l.name }}</a>
+    {{ end }}
+  </div>
+  {{ end }}
+  <div class="pj-facts">
+    <div><div class="pj-fact-k">Year</div><div class="pj-fact-v">{{ .Date.Format "2006" }}</div></div>
+    {{ with .Params.role }}<div><div class="pj-fact-k">Role</div><div class="pj-fact-v">{{ . }}</div></div>{{ end }}
+    <div><div class="pj-fact-k">Read</div><div class="pj-fact-v">{{ .ReadingTime }} min</div></div>
+    {{ with .Params.tags }}<div style="grid-column: span 2"><div class="pj-fact-k">Stack &amp; ideas</div><div class="pj-fact-v is-tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div></div>{{ end }}
+  </div>
+</div><!-- /sk-head -->
+
+{{ with .Resources.GetMatch "featured*" }}
+<figure class="pj-hero">
+  <img src="{{ (.Resize "2000x webp q80").RelPermalink }}" alt="{{ with $.Params.featured_image_caption }}{{ . }}{{ end }}">
+  {{ with $.Params.featured_image_caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{ end }}
+
+<div class="pj-body{{ if not $hasToc }} no-toc{{ end }}">
+  <article class="sk-prose" style="max-width:none">{{ .Content }}</article>
+  {{ if $hasToc }}
+  <aside class="pj-toc" aria-label="On this page">
+    <div class="pj-toc-k">On this page</div>
+    {{ $toc | replaceRE `<a href="#([^"]+)">` `<a href="#$1" data-id="$1">` | safeHTML }}
+  </aside>
+  {{ end }}
+</div>
+
+{{ if $hasToc }}
+<script>
+(function () {
+  var links = document.querySelectorAll('.pj-toc a[data-id]');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var byId = {};
+  links.forEach(function (a) { byId[a.dataset.id] = a; });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove('is-active'); });
+      var a = byId[e.target.id]; if (a) a.classList.add('is-active');
+    });
+  }, { rootMargin: '0px 0px -70% 0px' });
+  Object.keys(byId).forEach(function (id) { var h = document.getElementById(id); if (h) io.observe(h); });
+})();
+</script>
+{{ end }}
+{{ end }}

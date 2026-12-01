@@ -1,0 +1,81 @@
+{{/*
+  Light/dark switch that matches the menu pills.
+  Storage contract (shared with static/blog/ai_blogs/theme-toggle.js):
+  localStorage "darkMode" present = dark, absent = light. body.dark-mode carries the theme.
+*/}}
+<button class="sk-theme" id="sk-theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch theme">
+  <svg class="sk-theme-ico" viewBox="0 0 24 24" aria-hidden="true">
+    <mask id="sk-theme-cut">
+      <rect x="0" y="0" width="24" height="24" fill="#fff"/>
+      <circle class="sk-theme-bite" cx="24" cy="4" r="7" fill="#000"/>
+    </mask>
+    <circle class="sk-theme-disc" cx="12" cy="12" r="5" mask="url(#sk-theme-cut)" fill="currentColor"/>
+    <g class="sk-theme-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="12" y1="1.5" x2="12" y2="3.5"/><line x1="12" y1="20.5" x2="12" y2="22.5"/>
+      <line x1="1.5" y1="12" x2="3.5" y2="12"/><line x1="20.5" y1="12" x2="22.5" y2="12"/>
+      <line x1="4.6" y1="4.6" x2="6" y2="6"/><line x1="18" y1="18" x2="19.4" y2="19.4"/>
+      <line x1="4.6" y1="19.4" x2="6" y2="18"/><line x1="18" y1="6" x2="19.4" y2="4.6"/>
+    </g>
+  </svg>
+</button>
+
+<style>
+.sk-theme {
+  position: relative;
+  display: grid; place-items: center;
+  width: 38px; height: 38px; padding: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--rule) 95%, transparent);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  backdrop-filter: saturate(1.6) blur(14px);
+  box-shadow: 0 6px 18px -14px rgba(29,28,26,.45);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .2s, transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s, background-color .2s;
+}
+.sk-theme:hover { border-color: color-mix(in srgb, var(--ink) 22%, transparent); transform: translateY(-2px); box-shadow: 0 10px 22px -14px rgba(29,28,26,.55); }
+.sk-theme:active { transform: scale(.94); }
+.sk-theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sk-theme-ico { width: 18px; height: 18px; overflow: visible; }
+
+/* sun → moon: the disc grows, a "bite" slides in to carve the crescent, rays retract and spin away */
+.sk-theme-disc { transform-origin: 12px 12px; transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+.sk-theme-bite { transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.sk-theme-rays { transform-origin: 12px 12px; transition: transform .5s cubic-bezier(.22,1,.36,1), opacity .3s ease; }
+body.dark-mode .sk-theme-disc { transform: scale(1.75); }
+body.dark-mode .sk-theme-bite { transform: translate(-7.5px, 3.5px); }
+body.dark-mode .sk-theme-rays { transform: rotate(-45deg) scale(.4); opacity: 0; }
+body.dark-mode .sk-theme { color: #e9e5dc; box-shadow: 0 8px 20px -14px rgba(0,0,0,.8); }
+
+/* while switching, every colour fades instead of jumping */
+html.sk-theming, html.sk-theming *, html.sk-theming *::before, html.sk-theming *::after {
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease, stroke .45s ease, box-shadow .45s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-theme-disc, .sk-theme-bite, .sk-theme-rays { transition: none; }
+  html.sk-theming, html.sk-theming * { transition: none !important; }
+}
+</style>
+
+<script>
+(function () {
+  var btn = document.getElementById('sk-theme');
+  function sync() {
+    var dark = document.body.classList.contains('dark-mode');
+    btn.setAttribute('aria-checked', dark ? 'true' : 'false');
+    btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  }
+  var t = 0;
+  btn.addEventListener('click', function () {
+    var root = document.documentElement;
+    root.classList.add('sk-theming');
+    clearTimeout(t); t = setTimeout(function () { root.classList.remove('sk-theming'); }, 500);
+    var dark = !document.body.classList.contains('dark-mode');
+    document.body.classList.toggle('dark-mode', dark);
+    if (dark) localStorage.setItem('darkMode', 'true'); else localStorage.removeItem('darkMode');
+    sync();
+  });
+  sync();
+})();
+</script>
