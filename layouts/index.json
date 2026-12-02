@@ -1,0 +1,58 @@
+{{- /* Site-wide search index for the menu search (layouts/partials/sk-search.html).
+       One entry per thing worth finding: k = kind, t = title, s = subtitle, u = url, w = extra words. */ -}}
+{{- $idx := slice -}}
+
+{{- /* main pages */ -}}
+{{- $idx = $idx | append (dict "k" "Page" "t" "Home" "s" "About, research, students, teaching" "u" "/" "w" "about bio research") -}}
+{{- range site.Menus.header -}}
+  {{- $name := .Name }}{{ if eq .Name "Blogs" }}{{ $name = "Writing" }}{{ else if eq .Name "Video" }}{{ $name = "Films" }}{{ end -}}
+  {{- $idx = $idx | append (dict "k" "Page" "t" $name "s" (.Title | default "") "u" .URL "w" "") -}}
+{{- end -}}
+
+{{- /* writing */ -}}
+{{- range (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+  {{- $topic := "" }}{{ with .Parent }}{{ $topic = .Title }}{{ end -}}
+  {{- $idx = $idx | append (dict "k" "Writing" "t" .Title "s" (or .Params.subtitle $topic) "u" (or .Params.link .RelPermalink) "w" (printf "%s %s %s" $topic (delimit (or .Params.categories slice) " ") (.Date.Format "2006"))) -}}
+{{- end -}}
+
+{{- /* writing topics */ -}}
+{{- with site.GetPage "/blog" -}}
+  {{- range .Sections -}}
+    {{- $idx = $idx | append (dict "k" "Topic" "t" .Title "s" (printf "%d posts" (len .RegularPagesRecursive)) "u" .RelPermalink "w" "") -}}
+    {{- range .Sections }}{{ $idx = $idx | append (dict "k" "Topic" "t" .Title "s" (printf "%d posts" (len .RegularPages)) "u" .RelPermalink "w" "") }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* publications */ -}}
+{{- range os.ReadFile "content/publications/publications.json" | transform.Unmarshal -}}
+  {{- $u := "/publications/" -}}
+  {{- range slice .paperLink .arxiv .project }}{{ if and (eq $u "/publications/") . (ne . "None") }}{{ $u = . }}{{ end }}{{ end -}}
+  {{- $idx = $idx | append (dict "k" "Paper" "t" .title "s" (replace .conference "Arxiv" "arXiv") "u" $u "w" (printf "%s %v %s" (replace (replace .authors "{dagger}" "") "*" "") .year .categories)) -}}
+{{- end -}}
+
+{{- /* projects */ -}}
+{{- with site.GetPage "/projects" -}}
+  {{- range .Pages -}}
+    {{- $idx = $idx | append (dict "k" "Project" "t" .Title "s" (or .Params.subtitle "") "u" .RelPermalink "w" (delimit (or .Params.tags slice) " ")) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* films */ -}}
+{{- range site.Data.films.films -}}
+  {{- $idx = $idx | append (dict "k" "Film" "t" .title "s" .description "u" (printf "https://www.youtube.com/watch?v=%s" .youtube) "w" (delimit .tags " ")) -}}
+{{- end -}}
+
+{{- /* research areas (home page) */ -}}
+{{- with site.GetPage "/about" -}}
+  {{- range .Params.research -}}
+    {{- $papers := slice }}{{ range .publications }}{{ $papers = $papers | append .title }}{{ end -}}
+    {{- $idx = $idx | append (dict "k" "Research" "t" .title "s" (delimit $papers " · ") "u" "/#research" "w" (or .summary "")) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* CV */ -}}
+{{- $cv := os.ReadFile "content/cv/cv.json" | transform.Unmarshal -}}
+{{- range $cv.experience }}{{ $idx = $idx | append (dict "k" "CV" "t" (printf "%s, %s" .role .org) "s" (printf "%s · %s" .date .location) "u" "/cv/" "w" (or .desc "")) }}{{ end -}}
+{{- range $cv.education }}{{ $idx = $idx | append (dict "k" "CV" "t" (printf "%s, %s" .role .org) "s" (printf "%s · %s" .date .location) "u" "/cv/" "w" "education") }}{{ end -}}
+
+{{- $idx | jsonify -}}

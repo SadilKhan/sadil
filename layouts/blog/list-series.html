@@ -103,7 +103,7 @@ body .sk .wr-sub { margin: .35rem 0 0; font-size: .9rem; line-height: 1.55; colo
   <div class="sk-bar-row">
     <label class="sk-search">
       <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-      <input type="search" id="wr-q" placeholder="Search posts" autocomplete="off" spellcheck="false" aria-label="Search posts">
+      <input type="search" id="wr-q" data-suggest="{{ $sg := slice }}{{ range first 5 $all }}{{ $sg = $sg | append (lower .Title) }}{{ end }}{{ delimit $sg "|" }}" placeholder="Search posts" autocomplete="off" spellcheck="false" aria-label="Search posts">
     </label>
   </div>
   {{ if gt (len $topics) 1 }}

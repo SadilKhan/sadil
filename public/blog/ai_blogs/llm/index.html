@@ -413,6 +413,15 @@ body .sk .sk-item-text { font-size: .95rem; margin: .4rem 0 0; }
 }
 .sk-search input::placeholder { color: var(--muted); }
 .sk-search input:focus { border-color: var(--accent); background: var(--paper); }
+ 
+.sk-search input { transition: border-color .2s, background-color .2s, box-shadow .35s cubic-bezier(.22,1,.36,1); }
+.sk-search input:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent), 0 10px 26px -16px color-mix(in srgb, var(--accent) 60%, transparent); }
+.sk-search i { transition: color .2s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.sk-search:focus-within i { color: var(--accent); transform: translateY(-50%) rotate(-12deg) scale(1.12); }
+.sk-search.is-typing input::placeholder { color: color-mix(in srgb, var(--muted) 85%, var(--accent)); }
+@media (prefers-reduced-motion: reduce) {
+  .sk-search input, .sk-search i { transition: none; }
+}
 .sk-search input::-webkit-search-cancel-button { cursor: pointer; }
 .sk-count { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
 
@@ -512,6 +521,212 @@ body .sk .sk-prose h3 { font-size: 1.2rem; font-weight: 600; margin: 2rem 0 .6re
       <li><a href="/contact/">Contact</a></li>
     </ul>
     <div class="sk-nav-tools">
+      
+<button class="sk-gs-btn" id="sk-gs-btn" type="button" aria-haspopup="dialog" aria-label="Search the site">
+  <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+  <span class="sk-gs-btn-label">Search</span>
+  <kbd class="sk-gs-kbd" aria-hidden="true">⌘K</kbd>
+</button>
+
+<dialog class="sk-gs" id="sk-gs" aria-label="Search the site">
+  <div class="sk-gs-box">
+    <div class="sk-gs-field">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="sk-gs-q" type="search" placeholder="Search papers, posts, projects, films…" autocomplete="off" spellcheck="false"
+             role="combobox" aria-expanded="true" aria-controls="sk-gs-list" aria-autocomplete="list">
+      <button class="sk-gs-esc" type="button" id="sk-gs-close" aria-label="Close search">Esc</button>
+    </div>
+    <div class="sk-gs-body">
+      <ul class="sk-gs-list" id="sk-gs-list" role="listbox" aria-label="Results"></ul>
+      <p class="sk-gs-empty" id="sk-gs-empty" hidden></p>
+    </div>
+    <div class="sk-gs-foot" aria-hidden="true">
+      <span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to open</span><span><kbd>esc</kbd> to close</span>
+    </div>
+  </div>
+</dialog>
+
+<style>
+ 
+.sk-gs-btn {
+  display: inline-flex; align-items: center; gap: .55rem;
+  height: 38px; padding: 0 .55rem 0 .95rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--rule) 95%, transparent);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px);
+  box-shadow: 0 6px 18px -14px rgba(29,28,26,.45);
+  color: var(--muted); font: 500 14px var(--sans); cursor: pointer;
+  transition: color .2s, border-color .2s, transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s;
+}
+.sk-gs-btn:hover { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 22%, transparent); transform: translateY(-2px); box-shadow: 0 10px 22px -14px rgba(29,28,26,.55); }
+.sk-gs-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sk-gs-btn i { font-size: 13px; }
+.sk-gs-kbd, .sk-gs kbd {
+  font: 600 11px var(--sans); color: var(--muted);
+  padding: .15rem .4rem; border-radius: 6px;
+  border: 1px solid var(--rule); background: var(--paper2);
+}
+.sk-gs-kbd { margin-left: .15rem; }
+
+ 
+.sk-gs { border: 0; padding: 0; margin: 12vh auto 0; width: min(640px, calc(100vw - 2rem)); background: transparent; overflow: visible; font-family: var(--sans); color: var(--ink); }
+.sk-gs::backdrop { background: rgba(20,19,17,.38); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+body.dark-mode .sk-gs::backdrop { background: rgba(0,0,0,.55); }
+.sk-gs[open] .sk-gs-box { animation: gsIn .32s cubic-bezier(.22,1,.36,1); }
+.sk-gs[open]::backdrop { animation: gsFade .25s ease; }
+@keyframes gsIn { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
+@keyframes gsFade { from { opacity: 0; } }
+.sk-gs-box {
+  border: 1px solid var(--rule); border-radius: 22px;
+  background: var(--paper);
+  box-shadow: 0 40px 80px -30px rgba(29,28,26,.55), 0 0 0 1px rgba(255,255,255,.04) inset;
+  overflow: hidden;
+}
+.sk-gs-field { display: flex; align-items: center; gap: .8rem; padding: 0 1rem 0 1.25rem; border-bottom: 1px solid var(--rule); }
+.sk-gs-field > i { color: var(--accent); font-size: 16px; }
+.sk-gs-field input {
+  flex: 1; min-width: 0; height: 60px; border: 0; outline: none; background: transparent;
+  font: 500 17px var(--sans); color: var(--ink);
+}
+.sk-gs-field input::placeholder { color: var(--muted); }
+.sk-gs-field input::-webkit-search-cancel-button { display: none; }
+.sk-gs-esc { font: 600 11px var(--sans); color: var(--muted); padding: .25rem .5rem; border-radius: 6px; border: 1px solid var(--rule); background: var(--paper2); cursor: pointer; }
+.sk-gs-body { max-height: min(56vh, 460px); overflow-y: auto; overscroll-behavior: contain; padding: .5rem; }
+.sk-gs-list { list-style: none; margin: 0; padding: 0; }
+.sk-gs-group { padding: .7rem .75rem .35rem; font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.sk-gs-item a {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: .8rem;
+  padding: .55rem .75rem; border-radius: 12px; color: var(--ink); text-decoration: none;
+  animation: gsItem .28s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--n, 0) * 18ms);
+}
+@keyframes gsItem { from { opacity: 0; transform: translateY(4px); } }
+.sk-gs-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--paper2); border: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+.sk-gs-t { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sk-gs-s { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: .1rem; }
+.sk-gs-go { color: var(--muted); font-size: 12px; opacity: 0; transition: opacity .15s, transform .2s; }
+.sk-gs-item[aria-selected="true"] a { background: color-mix(in srgb, var(--accent) 10%, var(--paper)); }
+.sk-gs-item[aria-selected="true"] .sk-gs-ico { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, var(--rule)); }
+.sk-gs-item[aria-selected="true"] .sk-gs-go { opacity: 1; transform: translateX(2px); }
+.sk-gs mark { background: color-mix(in srgb, var(--accent) 20%, transparent); color: inherit; border-radius: 3px; padding: 0 .06em; }
+.sk-gs-empty { padding: 2.2rem 1rem; text-align: center !important; color: var(--muted); margin: 0; }
+.sk-gs-foot { display: flex; gap: 1.2rem; padding: .7rem 1.25rem; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
+.sk-gs-foot kbd { margin-right: .2rem; }
+
+@media (max-width: 860px) {
+  .sk-gs-btn { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .sk-gs-btn-label, .sk-gs-kbd { display: none; }
+  .sk-gs-btn:hover { transform: none; }
+  .sk-gs { margin-top: 10px; }
+  .sk-gs-body { max-height: calc(100svh - 160px); }
+  .sk-gs-foot { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-gs[open] .sk-gs-box, .sk-gs[open]::backdrop, .sk-gs-item a { animation: none; }
+}
+</style>
+
+<script>
+(function () {
+  var btn = document.getElementById('sk-gs-btn'), dlg = document.getElementById('sk-gs');
+  var q = document.getElementById('sk-gs-q'), list = document.getElementById('sk-gs-list'), empty = document.getElementById('sk-gs-empty');
+  var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  if (!isMac) btn.querySelector('.sk-gs-kbd').textContent = 'Ctrl K';
+  var data = null, loading = null, sel = 0, flat = [];
+  var ORDER = ['Page', 'Paper', 'Writing', 'Topic', 'Project', 'Research', 'Film', 'CV'];
+  var ICON = { Page: 'fa-solid fa-compass', Paper: 'fa-regular fa-file-lines', Writing: 'fa-solid fa-pen-nib', Topic: 'fa-solid fa-layer-group',
+               Project: 'fa-solid fa-cube', Research: 'fa-solid fa-flask', Film: 'fa-solid fa-film', CV: 'fa-solid fa-briefcase' };
+  var LABEL = { Page: 'Pages', Paper: 'Publications', Writing: 'Writing', Topic: 'Topics', Project: 'Projects', Research: 'Research', Film: 'Films', CV: 'CV' };
+
+  function load() {
+    if (data) return Promise.resolve(data);
+    if (!loading) loading = fetch('/index.json').then(function (r) { return r.json(); }).then(function (d) { data = d; return d; });
+    return loading;
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function mark(text, terms) {
+    if (!terms.length) return esc(text);
+    var re = new RegExp('(' + terms.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
+    return String(text).split(re).map(function (p, i) { return i % 2 ? '<mark>' + esc(p) + '</mark>' : esc(p); }).join('');
+  }
+  function score(e, terms) {
+    var t = e.t.toLowerCase(), s = (e.s || '').toLowerCase(), w = (e.w || '').toLowerCase(), k = e.k.toLowerCase(), total = 0;
+    for (var i = 0; i < terms.length; i++) {
+      var x = terms[i];
+      if (t.indexOf(x) === 0) total += 12; else if (t.indexOf(' ' + x) > -1) total += 9; else if (t.indexOf(x) > -1) total += 6;
+      else if (s.indexOf(x) > -1) total += 3; else if (w.indexOf(x) > -1 || k.indexOf(x) > -1) total += 1;
+      else return 0;
+    }
+    return total;
+  }
+  function render() {
+    var terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    var hits;
+    if (!terms.length) {
+      hits = data.filter(function (e) { return e.k === 'Page'; }).concat(data.filter(function (e) { return e.k === 'Writing'; }).slice(0, 3), data.filter(function (e) { return e.k === 'Paper'; }).slice(0, 3));
+    } else {
+      hits = data.map(function (e) { return { e: e, s: score(e, terms) }; }).filter(function (x) { return x.s > 0; })
+                 .sort(function (a, b) { return b.s - a.s; }).slice(0, 40).map(function (x) { return x.e; });
+    }
+    var groups = {};
+    hits.forEach(function (e) { (groups[e.k] = groups[e.k] || []).push(e); });
+    var html = '', n = 0; flat = [];
+    
+    var order = terms.length ? hits.map(function (e) { return e.k; }).filter(function (k, i, a) { return a.indexOf(k) === i; }) : ORDER;
+    order.forEach(function (k) {
+      if (!groups[k]) return;
+      html += '<li class="sk-gs-group" role="presentation">' + (terms.length ? LABEL[k] : (k === 'Page' ? 'Go to' : 'Recent ' + LABEL[k].toLowerCase())) + '</li>';
+      groups[k].slice(0, terms.length ? 8 : 7).forEach(function (e) {
+        var ext = /^https?:/.test(e.u);
+        html += '<li class="sk-gs-item" role="option" id="sk-gs-o' + n + '" aria-selected="false" style="--n:' + n + '">' +
+          '<a href="' + esc(e.u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+          '<span class="sk-gs-ico"><i class="' + ICON[e.k] + '" aria-hidden="true"></i></span>' +
+          '<span><span class="sk-gs-t">' + mark(e.t, terms) + '</span>' + (e.s ? '<span class="sk-gs-s">' + mark(e.s, terms) + '</span>' : '') + '</span>' +
+          '<i class="fa-solid ' + (ext ? 'fa-arrow-up-right-from-square' : 'fa-arrow-right') + ' sk-gs-go" aria-hidden="true"></i></a></li>';
+        flat.push(e); n++;
+      });
+    });
+    list.innerHTML = html;
+    empty.hidden = n > 0;
+    if (!n) empty.textContent = 'Nothing matches "' + q.value.trim() + '". Try a paper name, a topic or a place.';
+    select(0);
+  }
+  function select(i) {
+    var items = list.querySelectorAll('.sk-gs-item');
+    if (!items.length) { q.removeAttribute('aria-activedescendant'); return; }
+    sel = (i + items.length) % items.length;
+    items.forEach(function (el, k) { el.setAttribute('aria-selected', k === sel ? 'true' : 'false'); });
+    q.setAttribute('aria-activedescendant', items[sel].id);
+    items[sel].scrollIntoView({ block: 'nearest' });
+  }
+  function open() {
+    if (dlg.open) return;
+    var sheetBtn = document.getElementById('sk-burger');
+    if (sheetBtn && sheetBtn.getAttribute('aria-expanded') === 'true') sheetBtn.click();
+    dlg.showModal(); q.value = ''; q.focus();
+    load().then(render).catch(function () { empty.hidden = false; empty.textContent = 'Search is unavailable right now.'; });
+  }
+  function close() { if (dlg.open) dlg.close(); }
+
+  btn.addEventListener('click', open);
+  document.getElementById('sk-gs-close').addEventListener('click', close);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  q.addEventListener('input', function () { if (data) render(); });
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); select(sel + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); select(sel - 1); }
+    else if (e.key === 'Enter') {
+      var a = list.querySelectorAll('.sk-gs-item a')[sel];
+      if (a) { e.preventDefault(); if (a.target === '_blank') { window.open(a.href, '_blank', 'noopener'); } else { location.href = a.href; } close(); }
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); dlg.open ? close() : open(); }
+  });
+  btn.addEventListener('mouseenter', function () { load().catch(function () {}); }, { once: true });
+})();
+</script>
+
       
 <button class="sk-theme" id="sk-theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch theme">
   <svg class="sk-theme-ico" viewBox="0 0 24 24" aria-hidden="true">
@@ -630,6 +845,30 @@ html.sk-theming, html.sk-theming *, html.sk-theming *::before, html.sk-theming *
 
   
   document.addEventListener('DOMContentLoaded', function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.sk-search input[data-suggest]').forEach(function (input) {
+      var base = input.placeholder, words = input.dataset.suggest.split('|'), w = 0, c = 0, dir = 1, t = 0;
+      var box = input.closest('.sk-search');
+      function idle() { return !input.value && document.activeElement !== input; }
+      function tick() {
+        if (!idle()) { input.placeholder = base; box.classList.remove('is-typing'); t = setTimeout(tick, 1200); return; }
+        var word = 'Try: ' + words[w];
+        box.classList.add('is-typing');
+        c += dir;
+        input.placeholder = word.slice(0, c) + (c < word.length ? '▍' : '');
+        var wait = 55;
+        if (dir > 0 && c >= word.length) { dir = -1; wait = 1600; }
+        else if (dir < 0 && c <= 5) { dir = 1; w = (w + 1) % words.length; wait = 300; }
+        else if (dir < 0) { wait = 28; }
+        t = setTimeout(tick, wait);
+      }
+      t = setTimeout(tick, 1400);
+      input.addEventListener('focus', function () { input.placeholder = base; box.classList.remove('is-typing'); });
+    });
+  });
+
+  
+  document.addEventListener('DOMContentLoaded', function () {
     var bar = document.querySelector('.sk-bar');
     if (!bar) return;
     var navh = function () { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh')) || 84; };
@@ -723,7 +962,7 @@ body .sk .wr-sub { margin: .35rem 0 0; font-size: .9rem; line-height: 1.55; colo
   <div class="sk-bar-row">
     <label class="sk-search">
       <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-      <input type="search" id="wr-q" placeholder="Search posts" autocomplete="off" spellcheck="false" aria-label="Search posts">
+      <input type="search" id="wr-q" data-suggest="llm sampling|positional encoding|normalization methods|attention &amp; flashattention|llm parallelism" placeholder="Search posts" autocomplete="off" spellcheck="false" aria-label="Search posts">
     </label>
   </div>
   

@@ -343,6 +343,15 @@ body .sk .sk-item-text { font-size: .95rem; margin: .4rem 0 0; }
 }
 .sk-search input::placeholder { color: var(--muted); }
 .sk-search input:focus { border-color: var(--accent); background: var(--paper); }
+/* search box motion: soft accent glow on focus, the magnifier nudges, results-typing placeholder (see header.html) */
+.sk-search input { transition: border-color .2s, background-color .2s, box-shadow .35s cubic-bezier(.22,1,.36,1); }
+.sk-search input:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent), 0 10px 26px -16px color-mix(in srgb, var(--accent) 60%, transparent); }
+.sk-search i { transition: color .2s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.sk-search:focus-within i { color: var(--accent); transform: translateY(-50%) rotate(-12deg) scale(1.12); }
+.sk-search.is-typing input::placeholder { color: color-mix(in srgb, var(--muted) 85%, var(--accent)); }
+@media (prefers-reduced-motion: reduce) {
+  .sk-search input, .sk-search i { transition: none; }
+}
 .sk-search input::-webkit-search-cancel-button { cursor: pointer; }
 .sk-count { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
 

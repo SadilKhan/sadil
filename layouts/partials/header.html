@@ -19,6 +19,7 @@
       {{- end }}
     </ul>
     <div class="sk-nav-tools">
+      {{ partial "sk-search.html" . }}
       {{ partial "sk-theme.html" . }}
       <button class="sk-burger" id="sk-burger" type="button" aria-expanded="false" aria-controls="sk-sheet" aria-label="Open menu">
         <span></span><span></span><span></span>
@@ -53,6 +54,30 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
   document.addEventListener('click', function (e) { if (wrap.classList.contains('is-open') && !wrap.contains(e.target)) setOpen(false); });
   window.addEventListener('resize', function () { if (window.innerWidth > 860 && wrap.classList.contains('is-open')) setOpen(false); });
+
+  // page search boxes: while empty and idle, the placeholder types out example searches
+  document.addEventListener('DOMContentLoaded', function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.sk-search input[data-suggest]').forEach(function (input) {
+      var base = input.placeholder, words = input.dataset.suggest.split('|'), w = 0, c = 0, dir = 1, t = 0;
+      var box = input.closest('.sk-search');
+      function idle() { return !input.value && document.activeElement !== input; }
+      function tick() {
+        if (!idle()) { input.placeholder = base; box.classList.remove('is-typing'); t = setTimeout(tick, 1200); return; }
+        var word = 'Try: ' + words[w];
+        box.classList.add('is-typing');
+        c += dir;
+        input.placeholder = word.slice(0, c) + (c < word.length ? '▍' : '');
+        var wait = 55;
+        if (dir > 0 && c >= word.length) { dir = -1; wait = 1600; }
+        else if (dir < 0 && c <= 5) { dir = 1; w = (w + 1) % words.length; wait = 300; }
+        else if (dir < 0) { wait = 28; }
+        t = setTimeout(tick, wait);
+      }
+      t = setTimeout(tick, 1400);
+      input.addEventListener('focus', function () { input.placeholder = base; box.classList.remove('is-typing'); });
+    });
+  });
 
   // a sticky search bar (Publications, Writing, Films) paints the strip behind the menu once it sticks
   document.addEventListener('DOMContentLoaded', function () {

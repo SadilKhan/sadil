@@ -126,7 +126,7 @@ body .sk .pub-key { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: .
   <div class="sk-bar-row">
     <label class="sk-search">
       <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-      <input type="search" id="pub-q" placeholder="Search papers" autocomplete="off" spellcheck="false" aria-label="Search publications">
+      <input type="search" id="pub-q" data-suggest="NURBS|CVPR 2024|point cloud|Text2CAD|Usama" placeholder="Search papers" autocomplete="off" spellcheck="false" aria-label="Search publications">
     </label>
     {{ with $scholar }}<a class="sk-btn pub-scholar" href="{{ . }}" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i><span class="pub-scholar-label">Scholar</span></a>{{ end }}
   </div>
