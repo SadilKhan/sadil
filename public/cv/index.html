@@ -176,28 +176,21 @@ body .sk p {
 .sk-nav-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 body.dark-mode .sk-nav-links a { box-shadow: 0 8px 20px -14px rgba(0,0,0,.8); }
 .sk-navwrap.is-scrolled .sk-nav-links a:not([aria-current]) { background: color-mix(in srgb, var(--paper) 94%, transparent); }
-.sk-nav-tools { display: flex; align-items: center; flex: none; margin-left: 6px; }
+.sk-nav-tools { display: flex; align-items: center; flex: none; margin-left: 6px; list-style: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+ 
 @media (max-width: 860px) {
-  :root { --navh: 66px; }
-  .sk-navwrap { top: 10px; }
-  .sk-navwrap ~ .sk { padding-top: 70px; }
-  .sk-nav { padding: 0 0 0 0; gap: 0; justify-content: flex-start; }
-  .sk-nav-links {
-    flex: 1 1 auto; min-width: 0;
-    overflow-x: auto; scrollbar-width: none;
-    padding: 4px 8px 12px 1.2rem;               
-    scroll-snap-type: x proximity;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-            mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-  }
-  .sk-nav-links::-webkit-scrollbar { display: none; }
-  .sk-nav-links li { scroll-snap-align: start; }
-  .sk-nav-links a { padding: .45rem .9rem; font-size: 13.5px; }
+  :root { --navh: 0px; }
+  .sk-navwrap { position: relative; top: 0; height: auto; padding: 14px .75rem 0; pointer-events: auto; }
+  .sk-navwrap ~ .sk { padding-top: 0; }
+  .sk-nav { padding: 0; }
+  .sk-nav-links { flex-wrap: wrap; justify-content: center; gap: 8px 5px; max-width: 380px; }
+  .sk-nav-links a { padding: .5rem .8rem; font-size: 13.5px; }
   .sk-nav-links a:hover { transform: none; }
-  .sk-nav-tools { margin: 0 1rem 8px 2px; }
+  .sk-nav-tools { margin-left: 2px; }
 }
+
 
  
 .sk-head { padding: 5rem 0 3rem; border-bottom: 1px solid var(--rule); }
@@ -451,8 +444,7 @@ body .sk .sk-prose h3 { font-size: 1.2rem; font-weight: 600; margin: 2rem 0 .6re
       <li><a href="/cv/" aria-current="page">CV</a></li>
       <li><a href="/travel_video/">Films</a></li>
       <li><a href="/contact/">Contact</a></li>
-    </ul>
-    <div class="sk-nav-tools">
+      <li class="sk-nav-tools">
 <button class="sk-theme" id="sk-theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch theme">
   <svg class="sk-theme-ico" viewBox="0 0 24 24" aria-hidden="true">
     <mask id="sk-theme-cut">
@@ -529,7 +521,8 @@ html.sk-theming, html.sk-theming *, html.sk-theming *::before, html.sk-theming *
   sync();
 })();
 </script>
-</div>
+</li>
+    </ul>
   </nav>
 </div>
 
@@ -538,13 +531,6 @@ html.sk-theming, html.sk-theming *, html.sk-theming *::before, html.sk-theming *
   var wrap = document.getElementById('sk-navwrap');
   function onScroll() { wrap.classList.toggle('is-scrolled', window.scrollY > 8); }
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
-
-  
-  var list = document.getElementById('sk-nav-links'), cur = list.querySelector('[aria-current]');
-  if (cur && list.scrollWidth > list.clientWidth) {
-    var lr = list.getBoundingClientRect(), cr = cur.getBoundingClientRect();
-    if (cr.right > lr.right - 28) list.scrollLeft += cr.left - lr.left - 20;
-  }
 
   
   document.addEventListener('DOMContentLoaded', function () {

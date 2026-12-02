@@ -13,8 +13,8 @@
       {{- range $items }}
       <li><a href="{{ .url }}"{{ if .on }} aria-current="page"{{ end }}>{{ .name }}</a></li>
       {{- end }}
+      <li class="sk-nav-tools">{{ partial "sk-theme.html" . }}</li>
     </ul>
-    <div class="sk-nav-tools">{{ partial "sk-theme.html" . }}</div>
   </nav>
 </div>
 
@@ -23,13 +23,6 @@
   var wrap = document.getElementById('sk-navwrap');
   function onScroll() { wrap.classList.toggle('is-scrolled', window.scrollY > 8); }
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
-
-  // on phones the pills scroll sideways: start with the current page in view
-  var list = document.getElementById('sk-nav-links'), cur = list.querySelector('[aria-current]');
-  if (cur && list.scrollWidth > list.clientWidth) {
-    var lr = list.getBoundingClientRect(), cr = cur.getBoundingClientRect();
-    if (cr.right > lr.right - 28) list.scrollLeft += cr.left - lr.left - 20;
-  }
 
   // a sticky search bar (Publications, Writing, Films) paints the strip behind the menu once it sticks
   document.addEventListener('DOMContentLoaded', function () {
