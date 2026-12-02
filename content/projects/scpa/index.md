@@ -51,7 +51,7 @@ show_related: true
   font-style: italic;
   line-height: 1.5;
 }
-.sc-fig figcaption strong { color: #c9773a; font-style: normal; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.74rem; }
+.sc-fig figcaption strong { color: #3d4fb0; font-style: normal; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.74rem; }
 </style>
 
 A **Swedish-style crossword** is the variant you see in Scandinavian newspapers: clues live *inside* the grid as little inset boxes — no separate numbered clue list. Highlighted squares spell out a hidden phrase at the bottom. It is compact, self-contained, and surprisingly fiddly to build well.
@@ -79,7 +79,7 @@ This project rebuilds one from scratch in Java Swing as a single-player desktop 
     .sc-text { font-family: 'DM Sans', sans-serif; }
     .sc-h    { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; fill: #8a857d; text-transform: uppercase; }
     .sc-body { font-size: 10.5px; fill: #555; }
-    .sc-letter { font-family: 'DM Serif Display', Georgia, serif; font-size: 17px; fill: #1c1a17; text-anchor: middle; }
+    .sc-letter { font-family: 'DM Serif Display', Georgia, serif; font-size: 17px; fill: #191c24; text-anchor: middle; }
 
     .sc-cell-w { fill: #ffffff; stroke: rgba(15,15,15,0.18); stroke-width: 1; }
     .sc-cell-k { fill: #1a1715; stroke: rgba(15,15,15,0.18); }
@@ -88,10 +88,10 @@ This project rebuilds one from scratch in Java Swing as a single-player desktop 
 
     .sc-clue { fill: #e8eee0; }
     .sc-clue-t { font-family: 'DM Sans', sans-serif; font-size: 6.6px; fill: #5a4f43; }
-    .sc-arrow { stroke: #c9773a; stroke-width: 1.3; fill: none; stroke-linecap: round; }
+    .sc-arrow { stroke: #3d4fb0; stroke-width: 1.3; fill: none; stroke-linecap: round; }
 
-    .sc-highlight { fill: rgba(201,119,58,0.18); stroke: #c9773a; stroke-width: 1.5; }
-    .sc-cursor { fill: #1c1a17; }
+    .sc-highlight { fill: rgba(201,119,58,0.18); stroke: #3d4fb0; stroke-width: 1.5; }
+    .sc-cursor { fill: #191c24; }
 
     .sc-kbd { fill: #fffdf8; stroke: rgba(15,15,15,0.10); stroke-width: 1; }
     .sc-key { fill: #ffffff; stroke: rgba(15,15,15,0.12); }
@@ -150,7 +150,7 @@ This project rebuilds one from scratch in Java Swing as a single-player desktop 
   <rect class="sc-bg" x="0" y="0" width="720" height="400"/>
   <rect class="sc-chrome" x="14" y="14" width="692" height="372" rx="10"/>
   <rect class="sc-bar" x="14" y="14" width="692" height="22" rx="10"/>
-  <circle cx="30" cy="25" r="3.6" fill="#c9773a"/>
+  <circle cx="30" cy="25" r="3.6" fill="#3d4fb0"/>
   <circle cx="42" cy="25" r="3.6" fill="#e6d6a0"/>
   <circle cx="54" cy="25" r="3.6" fill="#8c9b6a"/>
   <text class="sc-text sc-h" x="360" y="29" text-anchor="middle">Swedish Crossword · Java Swing</text>
@@ -240,7 +240,7 @@ This project rebuilds one from scratch in Java Swing as a single-player desktop 
     <rect class="sc-cell-g" x="160" y="0" width="30" height="30"/>
     <rect class="sc-cell-g" x="192" y="0" width="30" height="30"/>
     <g>
-      <rect x="232" y="0" width="58" height="30" rx="6" fill="#c9773a"/>
+      <rect x="232" y="0" width="58" height="30" rx="6" fill="#3d4fb0"/>
       <text class="sc-text" font-size="11" font-weight="700" fill="#fff" x="261" y="20" text-anchor="middle">Check</text>
     </g>
   </g>
@@ -283,7 +283,7 @@ This project rebuilds one from scratch in Java Swing as a single-player desktop 
         <rect class="sc-key" x="72"  y="0" width="22" height="22" rx="4"/><text class="sc-key-text" x="83" y="15">V</text>
         <rect class="sc-key" x="96"  y="0" width="22" height="22" rx="4"/><text class="sc-key-text" x="107" y="15">B</text>
         <rect class="sc-key" x="120" y="0" width="22" height="22" rx="4"/><text class="sc-key-text" x="131" y="15">N</text>
-        <rect class="sc-key" x="144" y="0" width="22" height="22" rx="4" fill="#c9773a" stroke="#a25e2c"/>
+        <rect class="sc-key" x="144" y="0" width="22" height="22" rx="4" fill="#3d4fb0" stroke="#a25e2c"/>
         <text class="sc-key-text" x="155" y="15" fill="#fff">⌫</text>
       </g>
       <text class="sc-clue-t" x="0" y="118" fill="#8a857d">Pops up on click · disposed on next click</text>
@@ -319,12 +319,12 @@ Most of the design pressure lives in the squares themselves. The grid is uniform
 <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four square types side by side: Regular accepts any letter, Black is a blocker, Blue offers a random-key hint keyboard, Gray collects the solution phrase.">
   <style>
     .sq-text { font-family: 'DM Sans', sans-serif; }
-    .sq-h    { font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; fill: #1c1a17; text-transform: uppercase; }
+    .sq-h    { font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; fill: #191c24; text-transform: uppercase; }
     .sq-sub  { font-size: 9.5px; fill: #8a857d; }
     .sq-body { font-size: 10.5px; fill: #4a443c; }
-    .sq-letter { font-family: 'DM Serif Display', Georgia, serif; font-size: 26px; fill: #1c1a17; text-anchor: middle; }
+    .sq-letter { font-family: 'DM Serif Display', Georgia, serif; font-size: 26px; fill: #191c24; text-anchor: middle; }
     .sq-mini-key { stroke: rgba(15,15,15,0.15); fill: #fff; }
-    .sq-mini-key-on { stroke: #c9773a; fill: #ffe4cf; }
+    .sq-mini-key-on { stroke: #3d4fb0; fill: #ffe4cf; }
     .sq-mini-key-disabled { stroke: rgba(15,15,15,0.10); fill: #e8eee0; }
     .sq-card { fill: #fff; stroke: rgba(15,15,15,0.10); }
 
@@ -400,8 +400,8 @@ Most of the design pressure lives in the squares themselves. The grid is uniform
     <text class="sq-text sq-body" x="80" y="124" text-anchor="middle">Permanent blocker.</text>
     <text class="sq-text sq-body" x="80" y="138" text-anchor="middle">Non-interactive —</text>
     <text class="sq-text sq-body" x="80" y="152" text-anchor="middle">may carry a clue arrow.</text>
-    <path d="M62 178 L78 178" stroke="#c9773a" stroke-width="1.5" fill="none"/>
-    <path d="M74 174 L80 178 L74 182" stroke="#c9773a" stroke-width="1.5" fill="none"/>
+    <path d="M62 178 L78 178" stroke="#3d4fb0" stroke-width="1.5" fill="none"/>
+    <path d="M74 174 L80 178 L74 182" stroke="#3d4fb0" stroke-width="1.5" fill="none"/>
     <text class="sq-text sq-sub" x="88" y="182">clue</text>
   </g>
 
@@ -454,7 +454,7 @@ Most of the design pressure lives in the squares themselves. The grid is uniform
       <rect x="22" y="0" width="10" height="14" fill="#cfd2cb" stroke="rgba(15,15,15,0.20)"/>
       <rect x="33" y="0" width="10" height="14" fill="#cfd2cb" stroke="rgba(15,15,15,0.20)"/>
       <rect x="44" y="0" width="10" height="14" fill="#cfd2cb" stroke="rgba(15,15,15,0.20)"/>
-      <rect x="58" y="0" width="36" height="14" fill="#c9773a" rx="3"/>
+      <rect x="58" y="0" width="36" height="14" fill="#3d4fb0" rx="3"/>
       <text class="sq-text" font-size="8" font-weight="700" fill="#fff" x="76" y="11" text-anchor="middle">Check</text>
     </g>
   </g>
@@ -474,23 +474,23 @@ Boards are not hard-coded. The game reads a small `.txt` file that describes the
 <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Data flow from the welcome window through Config and InfoExtractor, fanning out into the three game panels.">
   <defs>
     <marker id="ar-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#c9773a"/>
+      <path d="M0 0 L10 5 L0 10 Z" fill="#3d4fb0"/>
     </marker>
     <radialGradient id="pulse-grad" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#c9773a"/>
-      <stop offset="1" stop-color="#c9773a" stop-opacity="0"/>
+      <stop offset="0" stop-color="#3d4fb0"/>
+      <stop offset="1" stop-color="#3d4fb0" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <style>
     .ar-box { fill: #fff; stroke: rgba(15,15,15,0.14); stroke-width: 1; }
-    .ar-box-prim { fill: #1c1a17; }
+    .ar-box-prim { fill: #191c24; }
     .ar-pkg { fill: #e8eee0; stroke: rgba(15,15,15,0.10); stroke-dasharray: 3 4; }
     .ar-text { font-family: 'DM Sans', sans-serif; }
-    .ar-title { font-size: 11px; font-weight: 700; fill: #1c1a17; }
+    .ar-title { font-size: 11px; font-weight: 700; fill: #191c24; }
     .ar-title-w { fill: #fff; }
     .ar-sub { font-size: 9.5px; fill: #8a857d; }
-    .ar-tag { font-size: 8.5px; font-weight: 700; letter-spacing: 0.20em; fill: #c9773a; text-transform: uppercase; }
-    .ar-arrow { stroke: #c9773a; stroke-width: 1.4; fill: none; }
+    .ar-tag { font-size: 8.5px; font-weight: 700; letter-spacing: 0.20em; fill: #3d4fb0; text-transform: uppercase; }
+    .ar-arrow { stroke: #3d4fb0; stroke-width: 1.4; fill: none; }
     .ar-dashed { stroke: rgba(15,15,15,0.25); stroke-width: 1; fill: none; stroke-dasharray: 4 4; }
 
     @keyframes ar-pulse {
@@ -595,11 +595,11 @@ Boards are not hard-coded. The game reads a small `.txt` file that describes the
   <path class="ar-arrow" d="M214 260 L488 230" marker-end="url(#ar-head)" stroke-dasharray="2 3" opacity="0.55"/>
 
   <!-- Pulse dots travelling along the data path -->
-  <circle class="ar-flow"  r="4" fill="#c9773a"/>
-  <circle class="ar-flow-2" r="4" fill="#c9773a"/>
-  <circle class="ar-flow-3a" r="4" fill="#c9773a"/>
-  <circle class="ar-flow-3b" r="4" fill="#c9773a"/>
-  <circle class="ar-flow-3c" r="4" fill="#c9773a"/>
+  <circle class="ar-flow"  r="4" fill="#3d4fb0"/>
+  <circle class="ar-flow-2" r="4" fill="#3d4fb0"/>
+  <circle class="ar-flow-3a" r="4" fill="#3d4fb0"/>
+  <circle class="ar-flow-3b" r="4" fill="#3d4fb0"/>
+  <circle class="ar-flow-3c" r="4" fill="#3d4fb0"/>
 
   <!-- Footer hint -->
   <text class="ar-text ar-sub" x="40" y="340">Three packages, one direction: the txt input is parsed once, and the UI is assembled top-down.</text>
@@ -622,12 +622,12 @@ The first version of the code created keyboards but never disposed of them, so t
   <style>
     .kb-text { font-family: 'DM Sans', sans-serif; }
     .kb-h    { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; fill: #8a857d; text-transform: uppercase; }
-    .kb-tag  { font-size: 9.5px; font-weight: 700; letter-spacing: 0.18em; fill: #c9773a; text-transform: uppercase; }
+    .kb-tag  { font-size: 9.5px; font-weight: 700; letter-spacing: 0.18em; fill: #3d4fb0; text-transform: uppercase; }
     .kb-body { font-size: 11px; fill: #4a443c; }
     .kb-cell { stroke: rgba(15,15,15,0.20); }
     .kb-cell-w { fill: #fff; }
-    .kb-cell-on { fill: rgba(201,119,58,0.20); stroke: #c9773a; stroke-width: 1.5; }
-    .kb-letter { font-family: 'DM Serif Display', Georgia, serif; font-size: 18px; fill: #1c1a17; text-anchor: middle; }
+    .kb-cell-on { fill: rgba(201,119,58,0.20); stroke: #3d4fb0; stroke-width: 1.5; }
+    .kb-letter { font-family: 'DM Serif Display', Georgia, serif; font-size: 18px; fill: #191c24; text-anchor: middle; }
     .kb-kbd { fill: #fff; stroke: rgba(15,15,15,0.10); }
     .kb-key { fill: #fafafa; stroke: rgba(15,15,15,0.10); }
     .kb-key-label { font-family: 'DM Sans'; font-size: 8px; fill: #2a2620; text-anchor: middle; font-weight: 600; }
@@ -715,9 +715,9 @@ The first version of the code created keyboards but never disposed of them, so t
 
   <!-- Trash poof showing disposal -->
   <g class="kb-trash">
-    <circle r="14" fill="rgba(201,119,58,0.18)" stroke="#c9773a" stroke-width="1.4"/>
-    <path d="M-6 -2 L6 2 M-6 2 L6 -2" stroke="#c9773a" stroke-width="1.6" stroke-linecap="round"/>
-    <text class="kb-text" font-size="9" font-weight="700" fill="#c9773a" x="0" y="32" text-anchor="middle">dispose()</text>
+    <circle r="14" fill="rgba(201,119,58,0.18)" stroke="#3d4fb0" stroke-width="1.4"/>
+    <path d="M-6 -2 L6 2 M-6 2 L6 -2" stroke="#3d4fb0" stroke-width="1.6" stroke-linecap="round"/>
+    <text class="kb-text" font-size="9" font-weight="700" fill="#3d4fb0" x="0" y="32" text-anchor="middle">dispose()</text>
   </g>
 
   <!-- Footnote -->
@@ -736,19 +736,19 @@ The four square types are unified by an abstract base class. `TextBox` is respon
 <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Class inheritance diagram. Abstract TextBox is the parent of four concrete textboxes. PlainKeyboard is extended by RandomKeyboard.">
   <defs>
     <marker id="inh" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
-      <path d="M0 0 L11 6 L0 12 Z" fill="#f1f4ec" stroke="#1c1a17" stroke-width="1.2"/>
+      <path d="M0 0 L11 6 L0 12 Z" fill="#f1f4ec" stroke="#191c24" stroke-width="1.2"/>
     </marker>
   </defs>
   <style>
     .ih-box { fill: #fff; stroke: rgba(15,15,15,0.16); stroke-width: 1; }
-    .ih-box-a { fill: #1c1a17; }
+    .ih-box-a { fill: #191c24; }
     .ih-text { font-family: 'DM Sans', sans-serif; }
-    .ih-title { font-size: 11.5px; font-weight: 700; fill: #1c1a17; }
+    .ih-title { font-size: 11.5px; font-weight: 700; fill: #191c24; }
     .ih-title-w { fill: #fff; }
     .ih-sub { font-size: 9.5px; fill: #8a857d; }
-    .ih-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; fill: #c9773a; text-transform: uppercase; }
+    .ih-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; fill: #3d4fb0; text-transform: uppercase; }
     .ih-mod { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; fill: rgba(255,255,255,0.55); text-transform: uppercase; }
-    .ih-line { stroke: #1c1a17; stroke-width: 1; fill: none; }
+    .ih-line { stroke: #191c24; stroke-width: 1; fill: none; }
 
     @keyframes ih-draw {
       from { stroke-dashoffset: 240; }
