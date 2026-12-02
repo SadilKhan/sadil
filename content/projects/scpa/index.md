@@ -40,7 +40,7 @@ show_related: true
   height: auto;
   display: block;
   border-radius: 12px;
-  background: #faf7f1;
+  background: #f1f4ec;
   box-shadow: 0 1px 2px rgba(15,15,15,0.04), 0 12px 32px rgba(15,15,15,0.07);
 }
 .sc-fig figcaption {
@@ -66,7 +66,7 @@ This project rebuilds one from scratch in Java Swing as a single-player desktop 
   <defs>
     <linearGradient id="sc-bezel" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#eee8db"/>
+      <stop offset="1" stop-color="#e2e9d9"/>
     </linearGradient>
     <filter id="sc-soft" x="-10%" y="-10%" width="120%" height="120%">
       <feGaussianBlur stdDeviation="1.2"/>
@@ -74,8 +74,8 @@ This project rebuilds one from scratch in Java Swing as a single-player desktop 
   </defs>
   <style>
     .sc-bg { fill: url(#sc-bezel); }
-    .sc-chrome { fill: #f4eee2; stroke: rgba(15,15,15,0.10); stroke-width: 1; }
-    .sc-bar  { fill: #e8e3d9; }
+    .sc-chrome { fill: #e8eee0; stroke: rgba(15,15,15,0.10); stroke-width: 1; }
+    .sc-bar  { fill: #dde3d4; }
     .sc-text { font-family: 'DM Sans', sans-serif; }
     .sc-h    { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; fill: #8a857d; text-transform: uppercase; }
     .sc-body { font-size: 10.5px; fill: #555; }
@@ -84,9 +84,9 @@ This project rebuilds one from scratch in Java Swing as a single-player desktop 
     .sc-cell-w { fill: #ffffff; stroke: rgba(15,15,15,0.18); stroke-width: 1; }
     .sc-cell-k { fill: #1a1715; stroke: rgba(15,15,15,0.18); }
     .sc-cell-b { fill: #cfe4f2; stroke: rgba(15,15,15,0.18); }
-    .sc-cell-g { fill: #d6cfc2; stroke: rgba(15,15,15,0.18); }
+    .sc-cell-g { fill: #cfd2cb; stroke: rgba(15,15,15,0.18); }
 
-    .sc-clue { fill: #f4eee2; }
+    .sc-clue { fill: #e8eee0; }
     .sc-clue-t { font-family: 'DM Sans', sans-serif; font-size: 6.6px; fill: #5a4f43; }
     .sc-arrow { stroke: #c9773a; stroke-width: 1.3; fill: none; stroke-linecap: round; }
 
@@ -325,7 +325,7 @@ Most of the design pressure lives in the squares themselves. The grid is uniform
     .sq-letter { font-family: 'DM Serif Display', Georgia, serif; font-size: 26px; fill: #1c1a17; text-anchor: middle; }
     .sq-mini-key { stroke: rgba(15,15,15,0.15); fill: #fff; }
     .sq-mini-key-on { stroke: #c9773a; fill: #ffe4cf; }
-    .sq-mini-key-disabled { stroke: rgba(15,15,15,0.10); fill: #f4eee2; }
+    .sq-mini-key-disabled { stroke: rgba(15,15,15,0.10); fill: #e8eee0; }
     .sq-card { fill: #fff; stroke: rgba(15,15,15,0.10); }
 
     @keyframes sq-cycle {
@@ -354,7 +354,7 @@ Most of the design pressure lives in the squares themselves. The grid is uniform
     }
   </style>
 
-  <rect fill="#faf7f1" x="0" y="0" width="720" height="260"/>
+  <rect fill="#f1f4ec" x="0" y="0" width="720" height="260"/>
 
   <!-- Card 1: Regular -->
   <g class="sq-card-1" transform="translate(20, 30)">
@@ -443,17 +443,17 @@ Most of the design pressure lives in the squares themselves. The grid is uniform
     <rect class="sq-card" x="0" y="0" width="140" height="200" rx="10"/>
     <text class="sq-text sq-h" x="70" y="22" text-anchor="middle">Gray</text>
     <text class="sq-text sq-sub" x="70" y="36" text-anchor="middle">GrayTextbox</text>
-    <rect x="45" y="50" width="50" height="50" fill="#d6cfc2" stroke="rgba(15,15,15,0.25)"/>
+    <rect x="45" y="50" width="50" height="50" fill="#cfd2cb" stroke="rgba(15,15,15,0.25)"/>
     <text class="sq-letter" x="70" y="84">S</text>
     <text class="sq-text sq-body" x="70" y="124" text-anchor="middle">Lives in the bottom row.</text>
     <text class="sq-text sq-body" x="70" y="138" text-anchor="middle">Reveals the hidden</text>
     <text class="sq-text sq-body" x="70" y="152" text-anchor="middle">solution phrase.</text>
     <g transform="translate(14, 168)">
-      <rect x="0"  y="0" width="10" height="14" fill="#d6cfc2" stroke="rgba(15,15,15,0.20)"/>
-      <rect x="11" y="0" width="10" height="14" fill="#d6cfc2" stroke="rgba(15,15,15,0.20)"/>
-      <rect x="22" y="0" width="10" height="14" fill="#d6cfc2" stroke="rgba(15,15,15,0.20)"/>
-      <rect x="33" y="0" width="10" height="14" fill="#d6cfc2" stroke="rgba(15,15,15,0.20)"/>
-      <rect x="44" y="0" width="10" height="14" fill="#d6cfc2" stroke="rgba(15,15,15,0.20)"/>
+      <rect x="0"  y="0" width="10" height="14" fill="#cfd2cb" stroke="rgba(15,15,15,0.20)"/>
+      <rect x="11" y="0" width="10" height="14" fill="#cfd2cb" stroke="rgba(15,15,15,0.20)"/>
+      <rect x="22" y="0" width="10" height="14" fill="#cfd2cb" stroke="rgba(15,15,15,0.20)"/>
+      <rect x="33" y="0" width="10" height="14" fill="#cfd2cb" stroke="rgba(15,15,15,0.20)"/>
+      <rect x="44" y="0" width="10" height="14" fill="#cfd2cb" stroke="rgba(15,15,15,0.20)"/>
       <rect x="58" y="0" width="36" height="14" fill="#c9773a" rx="3"/>
       <text class="sq-text" font-size="8" font-weight="700" fill="#fff" x="76" y="11" text-anchor="middle">Check</text>
     </g>
@@ -484,7 +484,7 @@ Boards are not hard-coded. The game reads a small `.txt` file that describes the
   <style>
     .ar-box { fill: #fff; stroke: rgba(15,15,15,0.14); stroke-width: 1; }
     .ar-box-prim { fill: #1c1a17; }
-    .ar-pkg { fill: #f4eee2; stroke: rgba(15,15,15,0.10); stroke-dasharray: 3 4; }
+    .ar-pkg { fill: #e8eee0; stroke: rgba(15,15,15,0.10); stroke-dasharray: 3 4; }
     .ar-text { font-family: 'DM Sans', sans-serif; }
     .ar-title { font-size: 11px; font-weight: 700; fill: #1c1a17; }
     .ar-title-w { fill: #fff; }
@@ -530,7 +530,7 @@ Boards are not hard-coded. The game reads a small `.txt` file that describes the
     }
   </style>
 
-  <rect fill="#faf7f1" width="720" height="360"/>
+  <rect fill="#f1f4ec" width="720" height="360"/>
 
   <!-- Package: ui -->
   <rect class="ar-pkg" x="40" y="40" width="190" height="280" rx="10"/>
@@ -666,7 +666,7 @@ The first version of the code created keyboards but never disposed of them, so t
     }
   </style>
 
-  <rect fill="#faf7f1" width="720" height="280"/>
+  <rect fill="#f1f4ec" width="720" height="280"/>
 
   <!-- Header -->
   <text class="kb-text kb-tag" x="40" y="36">TextBoxListener · one keyboard at a time</text>
@@ -736,7 +736,7 @@ The four square types are unified by an abstract base class. `TextBox` is respon
 <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Class inheritance diagram. Abstract TextBox is the parent of four concrete textboxes. PlainKeyboard is extended by RandomKeyboard.">
   <defs>
     <marker id="inh" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
-      <path d="M0 0 L11 6 L0 12 Z" fill="#faf7f1" stroke="#1c1a17" stroke-width="1.2"/>
+      <path d="M0 0 L11 6 L0 12 Z" fill="#f1f4ec" stroke="#1c1a17" stroke-width="1.2"/>
     </marker>
   </defs>
   <style>
@@ -773,7 +773,7 @@ The four square types are unified by an abstract base class. `TextBox` is respon
     }
   </style>
 
-  <rect fill="#faf7f1" width="720" height="360"/>
+  <rect fill="#f1f4ec" width="720" height="360"/>
 
   <!-- Left column: TextBox hierarchy -->
   <text class="ih-text ih-tag" x="40" y="34">Square hierarchy</text>
@@ -812,7 +812,7 @@ The four square types are unified by an abstract base class. `TextBox` is respon
 
   <g class="ih-pop-5">
     <rect class="ih-box" x="360" y="162" width="100" height="64" rx="6"/>
-    <rect x="360" y="162" width="100" height="6" rx="6" fill="#d6cfc2"/>
+    <rect x="360" y="162" width="100" height="6" rx="6" fill="#cfd2cb"/>
     <text class="ih-text ih-title" x="372" y="190">GrayTextbox</text>
     <text class="ih-text ih-sub"   x="372" y="208">solution row</text>
   </g>
