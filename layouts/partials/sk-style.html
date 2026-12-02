@@ -34,8 +34,8 @@ html { background: var(--paper) !important; }
 body { background: transparent !important; color: var(--ink) !important; }
 
 /* ── Backdrop: two-stop gradient, top to bottom, mixed from the palette ──
-   Light: accent (rust) washed into paper. Dark: a deep blue washed into ink. Bottom is always the page colour. */
-:root { --grad-top: color-mix(in srgb, var(--accent) 16%, var(--paper)); --grad-bot: var(--paper); }
+   Light: a soft sage green washed into paper. Dark: a deep blue washed into ink. */
+:root { --grad-top: color-mix(in srgb, #6fa77e 24%, var(--paper)); --grad-bot: color-mix(in srgb, #6fa77e 8%, var(--paper)); }   /* light: soft sage wash */
 body.dark-mode { --grad-top: color-mix(in srgb, #4f7fd0 20%, var(--paper)); --grad-bot: color-mix(in srgb, #4f7fd0 6%, var(--paper)); }   /* dark: deep blue wash into ink */
 body::before {
   content: "";
