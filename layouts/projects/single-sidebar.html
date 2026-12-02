@@ -62,7 +62,7 @@
 
 {{ with .Resources.GetMatch "featured*" }}
 <figure class="pj-hero">
-  <img src="{{ (.Resize "2000x webp q80").RelPermalink }}" alt="{{ with $.Params.featured_image_caption }}{{ . }}{{ end }}">
+  <img src="{{ (.Resize "2000x q80").RelPermalink }}" alt="{{ with $.Params.featured_image_caption }}{{ . }}{{ end }}">
   {{ with $.Params.featured_image_caption }}<figcaption>{{ . }}</figcaption>{{ end }}
 </figure>
 {{ end }}

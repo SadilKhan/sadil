@@ -47,7 +47,7 @@ body .sk .pj-sub { margin: .8rem 0 0; font-size: .98rem; color: var(--muted); }
   {{- $img := .Resources.GetMatch "featured*" -}}
   <article class="pj-row">
     <a class="pj-shot" href="{{ .RelPermalink }}" aria-label="Read about {{ .Title }}">
-      {{ with $img }}<img src="{{ (.Resize "1100x webp q78").RelPermalink }}" alt="{{ with $.Params.featured_image_caption }}{{ . }}{{ end }}" loading="lazy">{{ end }}
+      {{ with $img }}<img src="{{ (.Resize "1100x q78").RelPermalink }}" alt="{{ with $.Params.featured_image_caption }}{{ . }}{{ end }}" loading="lazy">{{ end }}
     </a>
     <div>
       <div class="pj-meta">

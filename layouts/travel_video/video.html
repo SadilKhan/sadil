@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- $films := hugo.Data.films.films -}}
+{{- $films := site.Data.films.films -}}
 {{- $kinds := dict "cinematic" "Cinematic" "stories" "Travel stories" -}}
 {{- $places := slice -}}
 {{- range $films }}{{ range .tags }}{{ if and (not (index $kinds .)) (not (in $places .)) }}{{ $places = $places | append . }}{{ end }}{{ end }}{{ end -}}

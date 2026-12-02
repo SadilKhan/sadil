@@ -23,7 +23,7 @@
   {{ with .Resources.GetMatch "featured*" }}
   {{- $src := .RelPermalink -}}
   {{- $src2 := "" -}}
-  {{- if ne .MediaType.SubType "svg" }}{{ $src = (.Resize "1400x webp q74").RelPermalink }}{{ $src2 = (.Resize "2200x webp q70").RelPermalink }}{{ end -}}
+  {{- if ne .MediaType.SubType "svg" }}{{ $src = (.Resize "1400x q74").RelPermalink }}{{ $src2 = (.Resize "2200x q70").RelPermalink }}{{ end -}}
   <figure class="post-hero">
     <img src="{{ $src }}"{{ with $src2 }} srcset="{{ $src }} 1400w, {{ . }} 2200w" sizes="(max-width: 1100px) 100vw, 1040px"{{ end }} alt="" fetchpriority="high">
   </figure>

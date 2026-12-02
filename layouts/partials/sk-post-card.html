@@ -3,7 +3,7 @@
 {{- $href := or $p.Params.link $p.RelPermalink -}}
 {{- $thumb := "" -}}
 {{- with $p.Resources.GetMatch "featured*" -}}
-  {{- if eq .MediaType.SubType "svg" }}{{ $thumb = .RelPermalink }}{{ else }}{{ $thumb = (.Resize "960x webp q72").RelPermalink }}{{ end -}}
+  {{- if eq .MediaType.SubType "svg" }}{{ $thumb = .RelPermalink }}{{ else }}{{ $thumb = (.Resize "960x q72").RelPermalink }}{{ end -}}
 {{- end -}}
 {{- $mins := or $p.Params.read_time $p.ReadingTime -}}
 <a class="wr-card{{ if .big }} is-big{{ end }}" href="{{ $href }}"
