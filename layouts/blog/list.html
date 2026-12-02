@@ -148,6 +148,13 @@ body .sk .wr-sub { margin: .35rem 0 0; font-size: .9rem; line-height: 1.55; colo
   var count = document.getElementById('wr-count');
   var empty = document.getElementById('wr-empty');
   var topic = '', lastKey = '';
+  // when the search bar is stuck, bring the first result up to just under it
+  var skBar = document.querySelector('.sk-bar');
+  function keepResultsInView(first) {
+    if (!skBar || !skBar.classList.contains('is-stuck') || !first) return;
+    var target = first.getBoundingClientRect().top + window.scrollY - skBar.getBoundingClientRect().bottom - 12;
+    if (window.scrollY > target) window.scrollTo(0, Math.max(0, target));
+  }
   var canMorph = !!document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   cards.forEach(function (c, i) { c.style.viewTransitionName = 'wr-card-' + i; });
   var plural = function (n) { return n + (n === 1 ? ' post' : ' posts'); };
@@ -163,6 +170,7 @@ body .sk .wr-sub { margin: .35rem 0 0; font-size: .9rem; line-height: 1.55; colo
     secs.forEach(function (s) { s.hidden = !s.querySelector('.wr-card:not([hidden])'); });
     if (count) count.textContent = (q.value.trim() || topic) ? plural(shown) + ' of ' + cards.length : plural(cards.length);
     empty.hidden = shown > 0;
+    keepResultsInView(document.querySelector('.wr-topic-sec:not([hidden])') || empty);
   }
   function key() { return Array.prototype.map.call(cards, function (c) { return match(c) ? 1 : 0; }).join(''); }
   function run() {

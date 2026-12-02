@@ -156,6 +156,13 @@ body .sk .tv-info p { text-align: left; margin: .35rem 0 0; font: 400 .95rem/1.5
   var count = document.getElementById('tv-count');
   var empty = document.getElementById('tv-empty');
   var tag = '', lastKey = '';
+  // when the search bar is stuck, bring the first result up to just under it
+  var skBar = document.querySelector('.sk-bar');
+  function keepResultsInView(first) {
+    if (!skBar || !skBar.classList.contains('is-stuck') || !first) return;
+    var target = first.getBoundingClientRect().top + window.scrollY - skBar.getBoundingClientRect().bottom - 12;
+    if (window.scrollY > target) window.scrollTo(0, Math.max(0, target));
+  }
   var canMorph = !!document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   var plural = function (n) { return n + (n === 1 ? ' film' : ' films'); };
   cards.forEach(function (c, i) { c.style.viewTransitionName = 'tv-card-' + i; });
@@ -182,6 +189,7 @@ body .sk .tv-info p { text-align: left; margin: .35rem 0 0; font: 400 .95rem/1.5
     feature.hidden = feature.querySelector('.tv-card').hidden;
     count.textContent = (t.length || tag) ? plural(shown) + ' of ' + cards.length : plural(cards.length);
     empty.hidden = shown > 0;
+    keepResultsInView(feature.hidden ? (document.querySelector('.tv-grid .tv-card:not([hidden])') || empty) : feature);
   }
   function key() { var t = terms(); return Array.prototype.map.call(cards, function (c) { return match(c, t) ? 1 : 0; }).join(''); }
   function run() {
