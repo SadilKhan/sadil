@@ -1,21 +1,37 @@
-{{/* Site menu: separate floating pills, shared by every page. Opens the .sk wrapper that footer.html closes. */}}
+{{/* Site menu, shared by every page. Opens the .sk wrapper that footer.html closes.
+     Desktop: separate floating pills. Phones: a top bar with the page name, theme switch
+     and a three-bar button that opens the full menu. */}}
 {{- $here := .RelPermalink -}}
 {{- $items := slice (dict "url" "/" "name" "Home" "on" .IsHome) -}}
 {{- range site.Menus.header -}}
   {{- $name := .Name }}{{ if eq .Name "Blogs" }}{{ $name = "Writing" }}{{ else if eq .Name "Video" }}{{ $name = "Films" }}{{ end -}}
   {{- $items = $items | append (dict "url" .URL "name" $name "on" (and (ne .URL "/") (hasPrefix $here .URL))) -}}
 {{- end -}}
+{{- $current := "Menu" }}{{ range $items }}{{ if .on }}{{ $current = .name }}{{ end }}{{ end -}}
 
 <script>try { if (localStorage.getItem('darkMode')) document.body.classList.add('dark-mode'); } catch (e) {}</script>
 <div class="sk-navwrap" id="sk-navwrap">
   <nav class="sk-nav" aria-label="Site">
+    <span class="sk-m-current" aria-hidden="true">{{ $current }}</span>
     <ul class="sk-nav-links" id="sk-nav-links">
       {{- range $items }}
       <li><a href="{{ .url }}"{{ if .on }} aria-current="page"{{ end }}>{{ .name }}</a></li>
       {{- end }}
-      <li class="sk-nav-tools">{{ partial "sk-theme.html" . }}</li>
     </ul>
+    <div class="sk-nav-tools">
+      {{ partial "sk-theme.html" . }}
+      <button class="sk-burger" id="sk-burger" type="button" aria-expanded="false" aria-controls="sk-sheet" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
+  <div class="sk-sheet" id="sk-sheet" hidden>
+    <ul>
+      {{- range $i, $it := $items }}
+      <li style="--i: {{ $i }}"><a href="{{ $it.url }}"{{ if $it.on }} aria-current="page"{{ end }}><span>{{ $it.name }}</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+      {{- end }}
+    </ul>
+  </div>
 </div>
 
 <script>
@@ -23,6 +39,20 @@
   var wrap = document.getElementById('sk-navwrap');
   function onScroll() { wrap.classList.toggle('is-scrolled', window.scrollY > 8); }
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  // phone menu: the three-bar button opens a sheet under the bar
+  var btn = document.getElementById('sk-burger'), sheet = document.getElementById('sk-sheet');
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    wrap.classList.toggle('is-open', open);
+    if (open) { sheet.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { sheet.classList.add('is-in'); }); }); }
+    else { sheet.classList.remove('is-in'); setTimeout(function () { if (!wrap.classList.contains('is-open')) sheet.hidden = true; }, 280); }
+  }
+  btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+  document.addEventListener('click', function (e) { if (wrap.classList.contains('is-open') && !wrap.contains(e.target)) setOpen(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 860 && wrap.classList.contains('is-open')) setOpen(false); });
 
   // a sticky search bar (Publications, Writing, Films) paints the strip behind the menu once it sticks
   document.addEventListener('DOMContentLoaded', function () {

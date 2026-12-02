@@ -174,19 +174,78 @@ body .sk p {
 .sk-nav-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 body.dark-mode .sk-nav-links a { box-shadow: 0 8px 20px -14px rgba(0,0,0,.8); }
 .sk-navwrap.is-scrolled .sk-nav-links a:not([aria-current]) { background: color-mix(in srgb, var(--paper) 94%, transparent); }
-.sk-nav-tools { display: flex; align-items: center; flex: none; margin-left: 6px; list-style: none; }
+.sk-nav-tools { display: flex; align-items: center; gap: 8px; flex: none; margin-left: 6px; }
+.sk-m-current, .sk-burger, .sk-sheet { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
  
 @media (max-width: 860px) {
-  :root { --navh: 0px; }
-  .sk-navwrap { position: relative; top: 0; height: auto; padding: 14px .75rem 0; pointer-events: auto; }
+  :root { --navh: 58px; }
+  .sk-navwrap {
+    position: sticky; top: 0; height: auto; overflow: visible;
+    pointer-events: auto;
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    -webkit-backdrop-filter: saturate(1.5) blur(16px);
+    backdrop-filter: saturate(1.5) blur(16px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s, background-color .25s;
+  }
+  .sk-navwrap.is-scrolled, .sk-navwrap.is-open { border-bottom-color: var(--rule); background: color-mix(in srgb, var(--paper) 92%, transparent); }
   .sk-navwrap ~ .sk { padding-top: 0; }
-  .sk-nav { padding: 0; }
-  .sk-nav-links { flex-wrap: wrap; justify-content: center; gap: 8px 5px; max-width: 380px; }
-  .sk-nav-links a { padding: .5rem .8rem; font-size: 13.5px; }
-  .sk-nav-links a:hover { transform: none; }
-  .sk-nav-tools { margin-left: 2px; }
+  .sk-nav { height: var(--navh); padding: 0 1.1rem 0 1.4rem; justify-content: space-between; }
+  .sk-nav-links { display: none; }
+  .sk-m-current { display: block; font-family: var(--sans); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .sk-nav-tools { margin: 0; }
+
+  .sk-burger {
+    display: grid; align-content: center; justify-items: center; gap: 4px;
+    width: 40px; height: 40px; padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    background: var(--ink); color: var(--paper);
+    cursor: pointer;
+    transition: transform .2s;
+  }
+  .sk-burger:active { transform: scale(.94); }
+  .sk-burger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sk-burger span {
+    display: block; width: 16px; height: 2px; border-radius: 2px; background: currentColor;
+    transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .2s;
+  }
+  .is-open .sk-burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .is-open .sk-burger span:nth-child(2) { opacity: 0; transform: scaleX(.3); }
+  .is-open .sk-burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .sk-sheet {
+    display: block;
+    font-family: var(--sans);
+    position: absolute; left: 0; right: 0; top: 100%;
+    padding: .6rem 1rem 1.2rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 24px 40px -28px rgba(29,28,26,.5);
+    opacity: 0; transform: translateY(-6px);
+    transition: opacity .22s ease, transform .3s cubic-bezier(.22,1,.36,1);
+  }
+  .sk-sheet[hidden] { display: none; }
+  .sk-sheet.is-in { opacity: 1; transform: none; }
+  .sk-sheet ul { list-style: none; margin: 0 auto; padding: 0; max-width: 520px; }
+  .sk-sheet a {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: .9rem 1rem; border-radius: 14px;
+    font-size: 18px; font-weight: 600; letter-spacing: -0.015em;
+    color: var(--ink); text-decoration: none;
+    opacity: 0; transform: translateY(-4px);
+    transition: background-color .15s, opacity .3s ease calc(var(--i) * 28ms), transform .3s ease calc(var(--i) * 28ms);
+  }
+  .sk-sheet.is-in a { opacity: 1; transform: none; }
+  .sk-sheet a i { font-size: 13px; color: var(--muted); }
+  .sk-sheet a:active { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  .sk-sheet a[aria-current] { background: var(--ink); color: var(--paper); }
+  .sk-sheet a[aria-current] i { color: var(--paper); }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .sk-sheet, .sk-sheet a, .sk-burger span { transition: none; }
 }
 
 
@@ -434,6 +493,7 @@ body .sk .sk-prose h3 { font-size: 1.2rem; font-weight: 600; margin: 2rem 0 .6re
       <div class="grid-container standard"><script>try { if (localStorage.getItem('darkMode')) document.body.classList.add('dark-mode'); } catch (e) {}</script>
 <div class="sk-navwrap" id="sk-navwrap">
   <nav class="sk-nav" aria-label="Site">
+    <span class="sk-m-current" aria-hidden="true">Menu</span>
     <ul class="sk-nav-links" id="sk-nav-links">
       <li><a href="/">Home</a></li>
       <li><a href="/blog/">Writing</a></li>
@@ -442,7 +502,9 @@ body .sk .sk-prose h3 { font-size: 1.2rem; font-weight: 600; margin: 2rem 0 .6re
       <li><a href="/cv/">CV</a></li>
       <li><a href="/travel_video/">Films</a></li>
       <li><a href="/contact/">Contact</a></li>
-      <li class="sk-nav-tools">
+    </ul>
+    <div class="sk-nav-tools">
+      
 <button class="sk-theme" id="sk-theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch theme">
   <svg class="sk-theme-ico" viewBox="0 0 24 24" aria-hidden="true">
     <mask id="sk-theme-cut">
@@ -519,9 +581,23 @@ html.sk-theming, html.sk-theming *, html.sk-theming *::before, html.sk-theming *
   sync();
 })();
 </script>
-</li>
-    </ul>
+
+      <button class="sk-burger" id="sk-burger" type="button" aria-expanded="false" aria-controls="sk-sheet" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
+  <div class="sk-sheet" id="sk-sheet" hidden>
+    <ul>
+      <li style="--i: 0"><a href="/"><span>Home</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+      <li style="--i: 1"><a href="/blog/"><span>Writing</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+      <li style="--i: 2"><a href="/projects/"><span>Projects</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+      <li style="--i: 3"><a href="/publications/"><span>Publications</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+      <li style="--i: 4"><a href="/cv/"><span>CV</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+      <li style="--i: 5"><a href="/travel_video/"><span>Films</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+      <li style="--i: 6"><a href="/contact/"><span>Contact</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+    </ul>
+  </div>
 </div>
 
 <script>
@@ -529,6 +605,20 @@ html.sk-theming, html.sk-theming *, html.sk-theming *::before, html.sk-theming *
   var wrap = document.getElementById('sk-navwrap');
   function onScroll() { wrap.classList.toggle('is-scrolled', window.scrollY > 8); }
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  
+  var btn = document.getElementById('sk-burger'), sheet = document.getElementById('sk-sheet');
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    wrap.classList.toggle('is-open', open);
+    if (open) { sheet.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { sheet.classList.add('is-in'); }); }); }
+    else { sheet.classList.remove('is-in'); setTimeout(function () { if (!wrap.classList.contains('is-open')) sheet.hidden = true; }, 280); }
+  }
+  btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+  document.addEventListener('click', function (e) { if (wrap.classList.contains('is-open') && !wrap.contains(e.target)) setOpen(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 860 && wrap.classList.contains('is-open')) setOpen(false); });
 
   
   document.addEventListener('DOMContentLoaded', function () {
