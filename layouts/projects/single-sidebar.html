@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- $toc := .TableOfContents -}}
-{{- $hasToc := gt (len (findRE "<li" $toc)) 2 -}}
+{{- $hasToc := and (not .Params.showcase) (gt (len (findRE "<li" $toc)) 2) -}}
 <style>
 /* facts strip */
 .pj-facts {
@@ -19,7 +19,7 @@
 .pj-fact-v.is-tags span { font-size: 12.5px; padding: .15rem .6rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper); }
 
 .pj-hero { margin: 2.4rem 0 0; }
-.pj-hero img { width: 100%; display: block; border-radius: var(--radius); border: 1px solid var(--rule); }
+.pj-hero img { width: auto; max-width: 100%; max-height: 78vh; margin: 0 auto; display: block; border-radius: var(--radius); border: 1px solid var(--rule); }
 .pj-hero figcaption { margin-top: .7rem; font-size: 13px; color: var(--muted); text-align: center; }
 
 /* article + sticky contents */
@@ -41,14 +41,18 @@
 </style>
 
 <div class="sk-head">
-  <a class="sk-crumb" href="/projects/">&larr; Projects</a>
+  <a class="sk-crumb" href="/projects/">&larr; Projects</a>{{ if .Params.coming_soon }} <span class="pj-soon" style="margin-left:.6rem">Coming soon</span>{{ end }}
   <h1 class="sk-title">{{ .Title }}</h1>
   {{ with .Params.subtitle }}<p class="sk-lede">{{ . }}</p>{{ end }}
   {{ with .Params.links }}
   <div class="sk-head-actions">
     {{ range $i, $l := . }}
-    <a class="sk-btn{{ if eq $i 0 }} is-solid{{ end }}" href="{{ $l.url }}" target="_blank" rel="noopener">
-      {{- if in $l.url "github.com" }}<i class="fa-brands fa-github" aria-hidden="true"></i> {{ else if hasSuffix (lower $l.url) ".pdf" }}<i class="fa-regular fa-file-pdf" aria-hidden="true"></i> {{ end }}{{ $l.name }}</a>
+    {{- $icon := "" }}{{ if in $l.url "github.com" }}{{ $icon = "fa-brands fa-github" }}{{ else if hasSuffix (lower $l.url) ".pdf" }}{{ $icon = "fa-regular fa-file-pdf" }}{{ end -}}
+    {{ if $l.disabled }}
+    <span class="sk-btn is-disabled" aria-disabled="true" title="Not public yet">{{ with $icon }}<i class="{{ . }}" aria-hidden="true"></i> {{ end }}{{ $l.name }}</span>
+    {{ else }}
+    <a class="sk-btn{{ if eq $i 0 }} is-solid{{ end }}" href="{{ $l.url }}" target="_blank" rel="noopener">{{ with $icon }}<i class="{{ . }}" aria-hidden="true"></i> {{ end }}{{ $l.name }}</a>
+    {{ end }}
     {{ end }}
   </div>
   {{ end }}
@@ -60,14 +64,16 @@
   </div>
 </div><!-- /sk-head -->
 
-{{ with .Resources.GetMatch "featured*" }}
+{{ $dark := .Resources.GetMatch "featured-dark.*" }}
+{{ with .Resources.GetMatch "featured.*" }}
 <figure class="pj-hero">
-  <img src="{{ (.Resize "2000x q80").RelPermalink }}" alt="{{ with $.Params.featured_image_caption }}{{ . }}{{ end }}">
+  <img{{ if $dark }} class="pj-img-light"{{ end }} src="{{ (.Resize "2000x q80").RelPermalink }}" alt="{{ with $.Params.featured_image_caption }}{{ . }}{{ end }}">
+  {{ with $dark }}<img class="pj-img-dark" src="{{ (.Resize "2000x q80").RelPermalink }}" alt="{{ with $.Params.featured_image_caption }}{{ . }}{{ end }}">{{ end }}
   {{ with $.Params.featured_image_caption }}<figcaption>{{ . }}</figcaption>{{ end }}
 </figure>
 {{ end }}
 
-<div class="pj-body{{ if not $hasToc }} no-toc{{ end }}">
+<div class="pj-body{{ if not $hasToc }} no-toc{{ end }}{{ if .Params.showcase }} is-showcase{{ end }}">
   <article class="sk-prose" style="max-width:none">{{ .Content }}</article>
   {{ if $hasToc }}
   <aside class="pj-toc" aria-label="On this page">

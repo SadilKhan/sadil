@@ -6,8 +6,22 @@
     <description>Recent content in Categories on Mohammad Sadil Khan</description>
     <generator>Hugo</generator>
     <language>en</language>
-    <lastBuildDate>Sun, 24 Aug 2025 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="/categories/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Developer Tools</title>
+      <link>/categories/developer-tools/</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>/categories/developer-tools/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Software</title>
+      <link>/categories/software/</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>/categories/software/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Adventure</title>
       <link>/categories/adventure/</link>
@@ -83,13 +97,6 @@
       <link>/categories/object-oriented-design/</link>
       <pubDate>Fri, 12 Aug 2022 00:00:00 +0000</pubDate>
       <guid>/categories/object-oriented-design/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Software</title>
-      <link>/categories/software/</link>
-      <pubDate>Fri, 12 Aug 2022 00:00:00 +0000</pubDate>
-      <guid>/categories/software/</guid>
       <description></description>
     </item>
   </channel>

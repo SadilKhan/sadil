@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Swift on Mohammad Sadil Khan</title>
+    <link>/tags/swift/</link>
+    <description>Recent content in Swift on Mohammad Sadil Khan</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="/tags/swift/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Pagewise</title>
+      <link>/projects/pagewise/</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>/projects/pagewise/</guid>
+      <description>&lt;p&gt;A native Mac app for PDFs: read in a true dark mode, ask Folio about what you&amp;rsquo;re reading, and use every everyday PDF tool. Everything runs on your Mac.&lt;/p&gt;&#xA;&lt;h2 id=&#34;read-in-a-true-dark-mode&#34;&gt;Read in a true dark mode&lt;a class=&#34;sk-anchor&#34; href=&#34;#read-in-a-true-dark-mode&#34; aria-label=&#34;Link to this section&#34;&gt;#&lt;/a&gt;&lt;/h2&gt;&#xA;&lt;p&gt;Pages turn dark while photos and figures keep their colours. Light and Sepia are one click away, and Pagewise remembers where you left off.&lt;/p&gt;&#xA;&lt;figure class=&#34;pj-show&#34;&gt;&#xA;  &lt;a href=&#34;read-dark.png&#34;&gt;&lt;img src=&#34;read-dark.png&#34; alt=&#34;The BERT paper in Pagewise&#39;s dark reading mode&#34; loading=&#34;lazy&#34;&gt;&lt;/a&gt;&#xA;  &lt;figcaption&gt;Dark mode, with Folio beside the page.&lt;/figcaption&gt;&#xA;&lt;/figure&gt;&#xA;&lt;figure class=&#34;pj-show&#34;&gt;&#xA;  &lt;a href=&#34;read-sepia.png&#34;&gt;&lt;img src=&#34;read-sepia.png&#34; alt=&#34;The BERT paper in Pagewise&#39;s sepia reading mode&#34; loading=&#34;lazy&#34;&gt;&lt;/a&gt;&#xA;  &lt;figcaption&gt;Sepia, for long reads in daylight.&lt;/figcaption&gt;&#xA;&lt;/figure&gt;&#xA;&lt;h2 id=&#34;ask-folio-about-any-paper&#34;&gt;Ask Folio about any paper&lt;a class=&#34;sk-anchor&#34; href=&#34;#ask-folio-about-any-paper&#34; aria-label=&#34;Link to this section&#34;&gt;#&lt;/a&gt;&lt;/h2&gt;&#xA;&lt;p&gt;Paste an arXiv link and Pagewise downloads the paper. Folio answers questions about it, with clickable page citations. It runs on the Claude Code or Codex CLI, or your own API key, and nothing is sent until you choose to share.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Texwise</title>
+      <link>/projects/texwise/</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>/projects/texwise/</guid>
+      <description>&lt;p&gt;A native Mac LaTeX editor with Overleaf&amp;rsquo;s habits: it compiles as you type, you click between the PDF and the source, and you share a link to edit together. Quill, an AI agent, edits and reviews the document with you.&lt;/p&gt;&#xA;&lt;h2 id=&#34;compiles-as-you-type-fast&#34;&gt;Compiles as you type, fast&lt;a class=&#34;sk-anchor&#34; href=&#34;#compiles-as-you-type-fast&#34; aria-label=&#34;Link to this section&#34;&gt;#&lt;/a&gt;&lt;/h2&gt;&#xA;&lt;p&gt;Texwise compiles what&amp;rsquo;s in the editor, saved or not, from a private copy of the project. A precompiled preamble and a single engine pass when cross-references are stable make recompiles about 5× faster.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>LidAwake</title>
+      <link>/projects/lidawake/</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>/projects/lidawake/</guid>
+      <description>&lt;p&gt;A small menu bar app that keeps a MacBook, and its network, running with the lid closed, so Claude Code, an SSH session or a long job keeps going in your bag.&lt;/p&gt;&#xA;&lt;h2 id=&#34;stays-awake-only-while-it-matters&#34;&gt;Stays awake only while it matters&lt;a class=&#34;sk-anchor&#34; href=&#34;#stays-awake-only-while-it-matters&#34; aria-label=&#34;Link to this section&#34;&gt;#&lt;/a&gt;&lt;/h2&gt;&#xA;&lt;p&gt;Closing the lid forces sleep, and &lt;code&gt;caffeinate&lt;/code&gt; can&amp;rsquo;t stop that. LidAwake switches lid-close sleep off while a chosen app is running, keeps Wi-Fi up, and returns to normal sleep two minutes after the last one quits. Below 15% battery it turns itself off.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,5 +1,6 @@
 ---
 date: "2022-08-12T00:00:00Z"
+weight: 5
 title: "Swedish Crossword Puzzle, Built from Scratch in Java"
 subtitle: "A complete redesign of the Swedish-style crossword as a Java Swing desktop game — 19 classes, 2 interfaces, 2 enums, structured as a study in clean OOP."
 summary: "A complete Swedish-style crossword game in Java Swing — 19 classes across three packages, with abstract square hierarchies, an on-screen random-key keyboard for hint squares, and a single-keyboard listener that swaps cleanly as the user clicks around the board."

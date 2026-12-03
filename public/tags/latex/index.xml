@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>LaTeX on Mohammad Sadil Khan</title>
+    <link>/tags/latex/</link>
+    <description>Recent content in LaTeX on Mohammad Sadil Khan</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="/tags/latex/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Texwise</title>
+      <link>/projects/texwise/</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>/projects/texwise/</guid>
+      <description>&lt;p&gt;A native Mac LaTeX editor with Overleaf&amp;rsquo;s habits: it compiles as you type, you click between the PDF and the source, and you share a link to edit together. Quill, an AI agent, edits and reviews the document with you.&lt;/p&gt;&#xA;&lt;h2 id=&#34;compiles-as-you-type-fast&#34;&gt;Compiles as you type, fast&lt;a class=&#34;sk-anchor&#34; href=&#34;#compiles-as-you-type-fast&#34; aria-label=&#34;Link to this section&#34;&gt;#&lt;/a&gt;&lt;/h2&gt;&#xA;&lt;p&gt;Texwise compiles what&amp;rsquo;s in the editor, saved or not, from a private copy of the project. A precompiled preamble and a single engine pass when cross-references are stable make recompiles about 5× faster.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

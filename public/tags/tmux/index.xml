@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tmux on Mohammad Sadil Khan</title>
+    <link>/tags/tmux/</link>
+    <description>Recent content in Tmux on Mohammad Sadil Khan</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="/tags/tmux/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>tmuse</title>
+      <link>/projects/tmuse/</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>/projects/tmuse/</guid>
+      <description>&lt;p&gt;A terminal multiplexer with tmux&amp;rsquo;s keys, commands and config, where every part of the screen also works with the mouse, and Claude is one click away. It runs on macOS and Linux:&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;npm install -g github:SadilKhan/Tmuse&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;everything-is-clickable&#34;&gt;Everything is clickable&lt;a class=&#34;sk-anchor&#34; href=&#34;#everything-is-clickable&#34; aria-label=&#34;Link to this section&#34;&gt;#&lt;/a&gt;&lt;/h2&gt;&#xA;&lt;p&gt;Click to focus a pane, drag a divider to resize, double-click a header to zoom, drag a header onto another pane to swap them. Right-click anywhere for a menu that also shows each action&amp;rsquo;s key binding, so you learn the keys as you go.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

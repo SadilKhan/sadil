@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>IOKit on Mohammad Sadil Khan</title>
+    <link>/tags/iokit/</link>
+    <description>Recent content in IOKit on Mohammad Sadil Khan</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="/tags/iokit/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>LidAwake</title>
+      <link>/projects/lidawake/</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>/projects/lidawake/</guid>
+      <description>&lt;p&gt;A small menu bar app that keeps a MacBook, and its network, running with the lid closed, so Claude Code, an SSH session or a long job keeps going in your bag.&lt;/p&gt;&#xA;&lt;h2 id=&#34;stays-awake-only-while-it-matters&#34;&gt;Stays awake only while it matters&lt;a class=&#34;sk-anchor&#34; href=&#34;#stays-awake-only-while-it-matters&#34; aria-label=&#34;Link to this section&#34;&gt;#&lt;/a&gt;&lt;/h2&gt;&#xA;&lt;p&gt;Closing the lid forces sleep, and &lt;code&gt;caffeinate&lt;/code&gt; can&amp;rsquo;t stop that. LidAwake switches lid-close sleep off while a chosen app is running, keeps Wi-Fi up, and returns to normal sleep two minutes after the last one quits. Below 15% battery it turns itself off.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
