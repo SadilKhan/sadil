@@ -36,8 +36,8 @@ body .sk .pj-sub { margin: .5rem 0 0; font-size: .95rem; line-height: 1.5; color
   {{- $dark := .Resources.GetMatch "featured-dark.*" -}}
   {{- $soon := .Params.coming_soon -}}
   {{- $logo := .Resources.GetMatch "logo.*" -}}
-  {{- $icon := or $logo (eq .Params.shot_style "icon") -}}
-  {{- with $logo }}{{ $img = . }}{{ $dark = false }}{{ end -}}
+  {{- $icon := eq .Params.shot_style "icon" -}}
+  {{- with $logo }}{{ $img = . }}{{ $dark = false }}{{ $icon = true }}{{ end -}}
   <article class="pj-row">
     <a class="pj-shot{{ if $icon }} is-icon{{ end }}" href="{{ .RelPermalink }}" aria-label="Read about {{ .Title }}">
       {{ with $img }}<img{{ if $dark }} class="pj-img-light"{{ end }} src="{{ if eq .MediaType.SubType "svg" }}{{ .RelPermalink }}{{ else }}{{ (.Resize (cond $icon "512x" "1100x q78")).RelPermalink }}{{ end }}" alt="{{ with $.Params.featured_image_caption }}{{ . }}{{ end }}" loading="lazy">{{ end }}
