@@ -2,7 +2,7 @@
 date: "2026-12-02T00:00:00Z"
 weight: 2
 title: "Pagewise"
-subtitle: "I need dark mode while reading PDF and AI for asking questions."
+subtitle: "Dark pages, bright answers."
 author: "Mohammad Sadil Khan"
 tags:
   - Swift

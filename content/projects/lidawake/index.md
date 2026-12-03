@@ -2,7 +2,7 @@
 date: "2026-12-02T00:00:00Z"
 weight: 4
 title: "LidAwake"
-subtitle: "I want Claude working while the laptop is closed."
+subtitle: "Lights out for the lid, not for Claude."
 author: "Mohammad Sadil Khan"
 tags:
   - Swift

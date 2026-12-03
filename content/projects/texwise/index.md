@@ -2,7 +2,7 @@
 date: "2026-12-02T00:00:00Z"
 weight: 3
 title: "Texwise"
-subtitle: "I love Overleaf, but I need fast compilation and AI integration. Don't worry, you can still share with your peers and they can edit."
+subtitle: "Overleaf, turned over a new leaf: instant builds, an AI co-author, still made for sharing."
 author: "Mohammad Sadil Khan"
 tags:
   - Swift

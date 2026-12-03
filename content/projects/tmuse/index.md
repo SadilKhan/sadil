@@ -2,7 +2,7 @@
 date: "2026-12-02T00:00:00Z"
 weight: 1
 title: "tmuse"
-subtitle: "I love tmux, but I need mouse support and AI integration."
+subtitle: "tmux, but it clicks, and Claude picks up when things break."
 author: "Mohammad Sadil Khan"
 categories:
   - Software
